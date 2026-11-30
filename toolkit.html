@@ -56,43 +56,21 @@
       .x-fp-opts input { position: absolute; opacity: 0; width: 1px; height: 1px; }
       .x-fp-opts label:has(input:checked) { background: var(--fill-primary); color: var(--text-primary-on); border-color: var(--fill-primary); }
       .x-fp-opts label:has(input:focus-visible) { outline: 2px solid var(--text-primary); outline-offset: 2px; }
-      .x-fp-res > div { display: grid; align-content: start; gap: 10px; }
-      .x-fp-res > div > * { margin: 0; }
-      .x-fp-res .chip { justify-self: start; }
-      .x-fp-res h4 { font: var(--type-label); color: var(--text-secondary); margin-top: 6px; }
-      .x-fp-res li small { display: block; font: var(--type-caption); color: var(--text-secondary); }
-      .x-fp-res .btn { justify-self: start; }
       html.present .x-fp-switch button { font-size: 24px; min-height: 56px; padding: 0 24px; }
-      html.present .x-fp-res li, html.present .x-fp-res h4 { font-size: 28px; line-height: 1.3; }
-      html.present .x-fp-res li small { font-size: 22px; }
-      /* Find a problem: Kevin Ryan's trends, crush check and pitfalls */
+      /* Find a problem: the last step hands the first problem to Idea Check */
+      .x-wiznav .x-hint { margin: 0; align-self: center; }
+      .x-wiznav [data-inv-idea] { display: none; }
+      html.present .x-wiznav .x-hint { font-size: 22px; line-height: 1.35; }
+      /* Find a problem: Kevin Ryan's trends */
       .x-fp-look { margin-bottom: 20px; max-width: 720px; }
       .x-fp-look ul { margin: 8px 0 0; padding-left: 1.2em; display: grid; gap: 4px; font: var(--type-small); }
       .x-fp-look .x-hint { margin: 0; }
       .x-fp-trow__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; }
       .x-fp-trow__head h3 { margin: 0; }
       .x-fp-trow select.x-in { max-width: 320px; }
-      .x-fp-crush { display: grid; gap: 8px; padding: 12px 14px; border-radius: var(--r-s); border: 1px solid var(--stroke-secondary); background: var(--fill-primary-on); }
-      .x-fp-crush > * { margin: 0; }
-      .x-fp-crush__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font: var(--type-label); }
-      .x-fp-res .x-fp-crush .btn { justify-self: auto; }
-      .x-fp-pits { display: grid; gap: 14px; max-width: 720px; margin-top: 28px; padding: 18px 20px; border-radius: var(--r-m); background: var(--fill-tertiary); }
-      .x-fp-pits > * { margin: 0; }
-      .x-fp-pits h3 { font: var(--type-heading); }
-      .x-fp-pits ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-      .x-fp-pit { display: flex; align-items: flex-start; gap: 12px; min-height: var(--tap); cursor: pointer; }
-      .x-fp-pit input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--fill-primary); }
-      .x-fp-pit > span { display: grid; gap: 4px; min-width: 0; font: var(--type-small); }
-      .x-fp-pit strong { font: var(--type-label); font-weight: var(--weight-medium); }
-      .x-fp-pit .chip { justify-self: start; }
-      .x-fp-pit q, .x-fp-pit em { color: var(--text-secondary); }
-      @media (max-width: 760px) { .x-fp-pits { padding: 16px; } .x-fp-trow select.x-in { max-width: none; } }
-      @media print { .x-fp-pits, .x-fp-crush { break-inside: avoid; } .x-fp-crush .btn { display: none; } }
-      html.present .x-fp-look ul, html.present .x-fp-look .x-hint, html.present .x-fp-pit > span { font-size: 24px; line-height: 1.35; }
-      html.present .x-fp-pit strong, html.present .x-fp-crush__row { font-size: 28px; line-height: 1.3; }
-      html.present .x-fp-pits h3, html.present .x-fp-look h3 { font-size: 40px; line-height: 1.15; }
-      html.present .x-fp-pits { max-width: none; padding: 28px 32px; }
-      html.present .x-fp-pit input { width: 28px; height: 28px; }
+      @media (max-width: 760px) { .x-fp-trow select.x-in { max-width: none; } }
+      html.present .x-fp-look ul, html.present .x-fp-look .x-hint { font-size: 24px; line-height: 1.35; }
+      html.present .x-fp-look h3 { font-size: 40px; line-height: 1.15; }
       html.present .x-fp-trow select.x-in { max-width: none; }
       /* Idea Check: Investor diligence mode (diligence.js); choice pills reuse .x-inv-opts */
       .x-dd-only[hidden] { display: none !important; }
@@ -320,7 +298,7 @@
                 <button type="button" id="x-mode-prog" data-mode="programs" aria-pressed="false">Find programs</button>
               </div>
               <p class="x-ic__dek" data-fp-mode="find" hidden>Spot the startup ideas hiding in work you know.</p>
-              <p class="x-ic__sub" data-fp-mode="find" hidden>Start from your experience or from research about a problem. You'll list the problems you've seen, what they cost and why now, then get an idea card for each, with the ones worth testing first flagged and the investor themes they overlap.</p>
+              <p class="x-ic__sub" data-fp-mode="find" hidden>Start from your experience or from research about a problem. You'll list the problems you've seen, what they cost, the 10-year trends behind them and why now, then send your first problem to Idea Check.</p>
               <p class="x-ic__dek" data-fp-mode="check">Find the holes in your idea before an investor does.</p>
               <p class="x-ic__sub" data-fp-mode="check">Idea Check puts your idea through three validation gates first, then Thiel's seven questions, the Lean Canvas, Techstars' team-first criteria and YC and a16z requests for startups, and gives you a next test, adjacent markets, and investors who back ideas like yours.</p>
               <div class="x-fp-only" data-fp-mode="check">
@@ -468,11 +446,13 @@
             st = Object.assign(blank(), sv);
             if (!Array.isArray(st.trends) || !st.trends.length) st.trends = [{}, {}, {}];
             if (!st.pits || typeof st.pits !== "object") st.pits = {};
+            // Saves from when Results was step 5: open at Why now, now the last step.
+            if (+st.step >= 5) st.step = 4;
           }
         } catch (x) {}
         var save = function () { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (x) {} };
         var t = function (x) { return String(x || "").trim(); };
-        var STEPS = ["Your experience", "Problems you've seen", "10-year trends", "Why now", "Results"];
+        var STEPS = ["Your experience", "Problems you've seen", "10-year trends", "Why now"];
         var NS = STEPS.length;
         var TMAX = 20;
         var CROSS = [["crossed", "Already crossed"], ["soon", "Crossing in 1-3 years"], ["further", "Further out"], ["unsure", "Not sure"]];
@@ -491,7 +471,6 @@
           ["broad", "Starting too broad", "Start narrow.", "It's better to do one thing really well than a bad job on everything."],
           ["customers", "Skipping customers", "Ryan builds no financial model at the idea stage; he interviews people to understand their problems."]
         ];
-        var farOut = function () { return st.trends.some(function (r) { return r && r.cross === "further" && tFilled(r); }); };
         // Trends behind a problem: rows that share a meaningful word with it.
         var TSTOP = /^(that|this|with|from|have|they|them|their|there|what|when|which|will|would|could|more|less|than|then|into|over|some|each|every|does|doing|done|make|makes|need|needs|help|work|time|cost|costs|people|today|still|just|very|much|many|also|about|other|thing|things|being|been|were|your|yours|year|years|lot|lots)$/;
         var words = function (x) {
@@ -540,31 +519,20 @@
           return '<div class="x-field"><label for="' + id + '">' + e(label) + "</label>" + (opt.h ? "<small>" + e(opt.h) + "</small>" : "") + inp + "</div>";
         };
         var head = function (i, sub) { return '<div class="head"><p class="head__eyebrow">Step ' + i + " of " + NS + " · Find a problem</p><h2>" + e(STEPS[i - 1]) + '</h2><p class="head__sub">' + e(sub) + "</p></div>"; };
+        // The last step hands the first filled problem to Idea Check instead of moving on.
+        var lastNext = function () {
+          var p = st.probs.filter(filled)[0];
+          return p ? '<button type="button" class="btn" data-fp-check="' + st.probs.indexOf(p) + '">Check this idea →</button>'
+            : '<p class="x-hint">Add at least one problem in step 2 to check it.</p>';
+        };
         var nav = function (i) {
-          return '<div class="x-wiznav">' + (i > 1 ? '<button type="button" class="btn" data-fp-go="' + (i - 1) + '">← ' + e(STEPS[i - 2]) + "</button>" : "<span></span>") + (i < NS ? '<button type="button" class="btn" data-fp-go="' + (i + 1) + '">' + e(STEPS[i]) + " →</button>" : "") + "</div>";
+          return '<div class="x-wiznav">' + (i > 1 ? '<button type="button" class="btn" data-fp-go="' + (i - 1) + '">← ' + e(STEPS[i - 2]) + "</button>" : "<span></span>") + (i < NS ? '<button type="button" class="btn" data-fp-go="' + (i + 1) + '">' + e(STEPS[i]) + " →</button>" : lastNext()) + "</div>";
         };
         var stepper = function () {
           $("fp-stepper").innerHTML = STEPS.map(function (n, k) { return '<li><button type="button" data-fp-go="' + (k + 1) + '"' + (st.step === k + 1 ? ' aria-current="step"' : "") + ">" + (k + 1) + " · " + e(n) + "</button></li>"; }).join("");
         };
 
-        // Themes: the investor theses and requests for startups already in idea-check.js.
-        var STOP = /^(about|their|there|these|those|which|where|while|with|from|that|this|startups?|companies|plus|other|every|more|less|build|work|make|help|across|world)$/;
-        var GENERIC = /^(ai|operations|workflow|data|enterprise|services|software|model|automation|agents|b2b|saas)$/;
-        var themes = function (p) {
-          var T = window.__nsic && window.__nsic.theses ? window.__nsic.theses() : [];
-          var why = WHY.filter(function (w) { return st.why.indexOf(w[0]) > -1; }).map(function (w) { return w[2]; });
-          var norm = function (x) { return " " + String(x || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ") + " "; };
-          var tr = st.trends.filter(tFilled).map(function (r) { return [r.trend, r.exists, r.second].join(" "); });
-          var ind = norm(st.exp.ind), c = norm([st.exp.ind, p.prob, p.who, p.cost].concat(why, tr).join(" "));
-          var has = function (s, g) { return s.indexOf(" " + g + " ") > -1 || s.indexOf(" " + g + "s ") > -1; };
-          return T.map(function (th) {
-            var hit = [], sc = 0;
-            th.tags.forEach(function (tag) { var g = tag.toLowerCase(); if (has(c, g)) { hit.push(g); sc += (GENERIC.test(g) ? 1 : g.indexOf(" ") > -1 ? 4 : 3) * (has(ind, g) ? 2 : 1); } });
-            (th.title + " " + th.summary).toLowerCase().replace(/[^a-z ]+/g, " ").split(/\s+/).forEach(function (w) { if (w.length > 4 && !STOP.test(w) && c.indexOf(" " + w + " ") > -1) sc += 1; });
-            return { t: th, hit: hit, sc: sc };
-          }).filter(function (m) { return m.hit.some(function (h) { return !GENERIC.test(h); }); }).sort(function (a, b) { return b.sc - a.sc; }).slice(0, 3);
-        };
-        var worth = function (p) { return (p.freq === "weekly" || p.freq === "monthly") && !!t(p.cost); };
+        // The text handed to Idea Check by "Check this idea".
         var freqLabel = function (f) { var o = FREQ.filter(function (x) { return x[0] === f; })[0]; return o ? o[1] : ""; };
         var dot = function (x) { x = t(x); return !x ? "" : /[.!?]$/.test(x) ? x : x + "."; };
         var cardText = function (p) {
@@ -579,7 +547,6 @@
           var m = window.__nsmr ? window.__nsmr.titles(fpText()) : [];
           return m.length ? "Research-backed markets it touches: " + dot(m.join(", ")) : "";
         };
-        var marketsCard = function () { return window.__nsmr && window.__nsmr.cards.length ? window.__nsmr.matchedHTML(fpText(), "fp") : ""; };
         var trendLine = function (p) {
           var tr = trendsFor(p);
           return tr.length ? "Trends behind it: " + dot(tr.map(function (r) { var c = crossLabel(r.cross); return (t(r.trend) || cut(r.exists, 60)) + (c ? " (" + c.toLowerCase() + ")" : ""); }).join("; ")) : "";
@@ -638,51 +605,7 @@
               '<div class="x-form"><fieldset class="x-fp-opts"><legend>Why now</legend>' +
               WHY.map(function (w) { return '<label><input type="checkbox" data-fp-why="' + w[0] + '"' + (st.why.indexOf(w[0]) > -1 ? " checked" : "") + " />" + e(w[1]) + "</label>"; }).join("") +
               "</fieldset></div>" + nav(4);
-          },
-          5: function () {
-            var ps = st.probs.filter(filled);
-            var why = whyLabel();
-            if (!ps.length) return head(5, "One idea card per problem.") + '<p class="x-hint">Add at least one problem in step 2 to see its idea card.</p>' + marketsCard() + pitsCard() + nav(5);
-            var cards = ps.map(function (p) {
-              var ok = worth(p), m = themes(p), k = st.probs.indexOf(p), tr = trendsFor(p), cd = crushDay(p);
-              return "<div>" +
-                '<span class="chip' + (ok ? " chip--solid" : "") + '">' + (ok ? "Worth testing" : "An inconvenience for now") + "</span>" +
-                "<h3>" + e(t(p.prob) || "Problem " + (k + 1)) + "</h3>" +
-                "<ul>" +
-                "<li><small>Who</small>" + e(t(p.who) || "Not said yet") + "</li>" +
-                "<li><small>Today's workaround</small>" + e(t(p.how) || "Not said yet") + "</li>" +
-                "<li><small>What it costs</small>" + e(t(p.cost) || "Not said yet") + "</li>" +
-                "<li><small>How often</small>" + e(freqLabel(p.freq) || "Not said yet") + "</li>" +
-                "<li><small>Why now</small>" + e(why.length ? why.join(", ") : "Not said yet") + "</li>" +
-                "</ul>" +
-                (ok ? "" : '<p class="x-hint">' + (!t(p.cost) ? "Add what it costs to see if it's worth testing." : "Rare problems are hard to sell. Watch whether it comes up more often.") + "</p>") +
-                "<h4>Related investor themes (overlap, not endorsement)</h4>" +
-                (m.length ? "<ul>" + m.map(function (x) { return '<li><a class="link" href="' + e(x.t.url) + '" target="_blank" rel="noopener">' + e(x.t.title) + "</a><small>" + e(x.t.src) + "</small></li>"; }).join("") + "</ul>"
-                  : '<p class="x-hint">No close theme match; that can be fine. Plenty of good businesses aren\'t on anyone\'s list.</p>') +
-                (tr.length ? "<h4>Trends behind it</h4><ul>" + tr.map(function (r) { var c = crossLabel(r.cross); return "<li>" + e(t(r.trend) || cut(r.exists, 80)) + (c ? "<small>" + e(c) + "</small>" : "") + "</li>"; }).join("") + "</ul>" : "") +
-                '<div class="x-fp-crush"><h4>Business crush check</h4>' +
-                '<p class="x-hint">Kevin Ryan\'s test: if an idea sticks with you for two weeks and keeps growing, with new features, people and uses, it\'s worth pursuing.</p>' +
-                '<div class="x-fp-crush__row">' + (cd ? '<span class="chip' + (cd > 14 ? " chip--solid" : "") + '">' + e(cd > 14 ? "Two weeks in" : "Day " + cd + " of 14") + "</span>" +
-                  '<button type="button" class="btn" data-fp-crush="' + k + '" aria-pressed="true">Stop tracking</button>'
-                  : '<button type="button" class="btn" data-fp-crush="' + k + '" aria-pressed="false">Still thinking about it?</button>') + "</div>" +
-                (cd > 14 ? "<p>" + e(crushText(p)) + "</p>" : cd ? '<p class="x-hint">Marked ' + e(new Date(Date.parse(p.crush)).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })) + ". Come back as it grows.</p>" : "") +
-                "</div>" +
-                "<p><strong>Next step:</strong> Talk to 5 people who have this problem about the last time it happened. Don't pitch.</p>" +
-                '<button type="button" class="btn" data-fp-check="' + k + '">Check this idea</button>' +
-                "</div>";
-            }).join("");
-            return head(5, "One idea card per problem. Frequent problems with a stated cost are worth testing first.") + '<div class="cards x-fp-res">' + cards + "</div>" + marketsCard() + pitsCard() + nav(5);
           }
-        };
-        var pitsCard = function () {
-          var far = farOut();
-          return '<div class="x-fp-pits" role="group" aria-labelledby="fp-pits-h"><h3 id="fp-pits-h">Common pitfalls</h3><p class="x-hint">Check each one off once you\'ve thought it through.</p><ul>' +
-            PITS.map(function (x) {
-              var gap = x[0] === "early" && far;
-              return '<li><label class="x-fp-pit"><input type="checkbox" data-fp-pit="' + x[0] + '"' + (st.pits[x[0]] ? " checked" : "") + " /><span><strong>" + e(x[1]) + "</strong>" +
-                (gap ? '<span class="chip chip--solid">Gap: a trend is further out</span>' : "") +
-                e(x[2]) + (x[3] ? " <q>" + e(x[3]) + "</q>" : "") + "</span></label></li>";
-            }).join("") + "</ul></div>";
         };
 
         var render = function () { if (!views[st.step]) st.step = 1; stepper(); $("fp-stage").innerHTML = views[st.step](); };
@@ -839,8 +762,7 @@
           }
         });
         check.addEventListener("change", function (ev) {
-          var x = ev.target, w = x.getAttribute("data-fp-why"), pit = x.getAttribute("data-fp-pit");
-          if (pit) { st.pits[pit] = !!x.checked; save(); return; }
+          var x = ev.target, w = x.getAttribute("data-fp-why");
           if (!w) return;
           if (x.checked) st.why = w === "none" ? ["none"] : st.why.filter(function (y) { return y !== "none" && y !== w; }).concat([w]);
           else st.why = st.why.filter(function (y) { return y !== w; });
@@ -867,10 +789,6 @@
               st.trends.splice(ti, 1); save(); render();
               var nf = $("fp-t" + Math.min(ti, st.trends.length - 1) + "-trend"); if (nf) nf.focus();
             }
-          }
-          else if (b.hasAttribute("data-fp-crush")) {
-            var ci = +b.getAttribute("data-fp-crush"), cp = st.probs[ci];
-            if (cp) { if (cp.crush) delete cp.crush; else cp.crush = new Date().toISOString(); save(); render(); var nb = check.querySelector('[data-fp-crush="' + ci + '"]'); if (nb) nb.focus(); }
           }
           else if (b.id === "fp-reset") { if (confirm("Clear every Find a problem answer?")) { st = blank(); save(); render(); } }
           else if (b.id === "fp-text-go") {
