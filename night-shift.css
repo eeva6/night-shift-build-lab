@@ -61,6 +61,7 @@
 .x-figs.x-figs--three { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); }
 .x-figs--three > div { display: grid; align-content: start; gap: 12px; min-width: 0; }
 .x-figs--three > div > * { margin: 0; }
+.x-figs.x-figs--three > .x-fig--wide { grid-column: 1 / -1; }
 .x-figs.x-figs--three .x-big { font-size: clamp(56px, 7vw, 104px); }
 .x-figs--three .x-big small { font-size: clamp(17px, 1.6vw, 22px); max-width: none; }
 .x-figs .fineprint a { overflow-wrap: anywhere; }
