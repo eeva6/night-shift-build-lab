@@ -24,7 +24,7 @@
     if (t.isContentEditable) return true;
     return /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
   }
-  var LINK = /^([a-z0-9_-]+\.html)(?:\?present=1)?(#.*)?$/i;
+  var LINK = /^((?:https:\/\/eeva6\.github\.io\/night-shift-build-lab\/)?[a-z0-9_-]+\.html)(?:\?present=1)?(#.*)?$/i;
   function fixLinks() {
     var on = root.classList.contains("present");
     var links = doc.querySelectorAll("a[href]");
