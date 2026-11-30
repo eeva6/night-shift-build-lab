@@ -10,10 +10,12 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
     />
+    <script>document.documentElement.classList.add("js");</script>
     <link rel="stylesheet" href="hark.css" />
     <link rel="stylesheet" href="hark-hero.css" />
+    <link rel="stylesheet" href="idea-check.css" />
+    <link rel="stylesheet" href="night-shift.css" />
     <style>
-      .x-back { display: flex; align-items: center; min-height: var(--tap); margin-bottom: 12px; }
       .x-detail > h3 { font: var(--type-heading); margin-bottom: 14px; }
       .x-detail + .x-detail { margin-top: clamp(40px, 5vw, 64px); }
       .x-act { margin-top: 12px; }
@@ -21,8 +23,20 @@
   </head>
   <body>
     <div class="page" id="top">
-      <header class="x-back">
-        <a class="btn" href="index.html">← Night Shift</a>
+      <header class="x-site glass" id="x-site">
+        <a class="x-brand" href="index.html">Night Shift</a>
+        <nav class="x-nav" id="x-nav" aria-label="Primary">
+          <a href="program.html">Program</a>
+          <a href="toolkit.html">Founder Toolkit</a>
+          <a href="investors.html">For Investors</a>
+          <a href="about.html">About</a>
+          <a class="x-apply" href="apply.html">Apply</a>
+        </nav>
+        <div class="x-tools">
+          <button type="button" class="x-present" id="x-present" aria-pressed="false" title="Large text (P)"><b aria-hidden="true">Aa</b><span>Large text</span></button>
+          <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to dark theme"></button>
+          <button type="button" class="x-menu" aria-expanded="false" aria-controls="x-nav">Menu</button>
+        </div>
       </header>
       <main class="main">
         <section class="hero">
@@ -100,13 +114,24 @@
               <div><h3>Partners</h3><p>Take founders after first traction, fund a cohort, or host a Build Night.</p><p class="x-act"><a class="btn" href="mailto:?subject=Night%20Shift%3A%20Partner%20interest">Partner with us</a></p></div>
             </div>
           </div>
+          <p class="fineprint x-block-gap">Pilot proposed for the 2026 JumpStart Challenge. All amounts, targets and partners are proposals.</p>
         </section>
       </main>
       <footer class="foot">
-        <p>Pilot proposed for the 2026 JumpStart Challenge. All amounts, targets and partners are proposals.</p>
+        <nav aria-label="Site">
+          <a href="index.html">Home</a>
+          <a href="program.html">Program</a>
+          <a href="toolkit.html">Founder Toolkit</a>
+          <a href="investors.html">For Investors</a>
+          <a href="about.html">About</a>
+          <a href="apply.html">Apply</a>
+          <a href="pilot.html" aria-current="page">Pilot details</a>
+        </nav>
+        <p>Night Shift is a working name. Amounts, targets and partners are proposals.</p>
         <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
       </footer>
     </div>
     <script src="hark.js"></script>
+    <script src="night-shift.js"></script>
   </body>
 </html>

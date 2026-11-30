@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Apply · Night Shift</title>
+    <script>document.documentElement.classList.add("js");</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <link rel="stylesheet" href="idea-check.css" />
+    <link rel="stylesheet" href="night-shift.css" />
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="x-site glass" id="x-site">
+        <a class="x-brand" href="index.html">Night Shift</a>
+        <nav class="x-nav" id="x-nav" aria-label="Primary">
+          <a href="program.html">Program</a>
+          <a href="toolkit.html">Founder Toolkit</a>
+          <a href="investors.html">For Investors</a>
+          <a href="about.html">About</a>
+          <a class="x-apply" href="apply.html" aria-current="page">Apply</a>
+        </nav>
+        <div class="x-tools">
+          <button type="button" class="x-present" id="x-present" aria-pressed="false" title="Large text (P)"><b aria-hidden="true">Aa</b><span>Large text</span></button>
+          <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to dark theme"></button>
+          <button type="button" class="x-menu" aria-expanded="false" aria-controls="x-nav">Menu</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="hero x-title">
+          <div class="hero__copy">
+            <p class="hero__eyebrow">Join</p>
+            <h1>Join the first cohort</h1>
+            <p class="hero__sub">A short application plus a 15-minute commitment conversation.</p>
+          </div>
+        </section>
+
+        <section class="section" id="who">
+          <div class="head">
+            <p class="head__eyebrow">Who it's for</p>
+            <h2>Nebraska women who know an industry or customer group firsthand.</h2>
+          </div>
+          <ul class="checklist">
+            <li><span class="checklist__item">A recurring problem in mind <small>Or wants help choosing one</small></span></li>
+            <li><span class="checklist__item">4 hours a week to start, up to 20 <small>Flexible around work and family</small></span></li>
+            <li><span class="checklist__item">No cofounder, product or pitch needed to apply</span></li>
+          </ul>
+          <p><a class="link" href="program.html">See the full program →</a></p>
+        </section>
+
+        <section class="section" id="form">
+          <div class="head">
+            <p class="head__eyebrow">Sign up</p>
+            <h2>Tell us about the problem you've seen.</h2>
+          </div>
+          <div id="founder-form">
+            <form class="x-form" id="interest">
+              <label class="x-field">Name<input name="name" autocomplete="name" required /></label>
+              <label class="x-field">Email<input name="email" type="email" autocomplete="email" required /></label>
+              <label class="x-field">City<input name="city" autocomplete="address-level2" /></label>
+              <label class="x-field">Where are you on the path?
+                <select name="stage"><option value="">Choose one</option><option>Just a hunch</option><option>Picked a problem</option><option>Done customer discovery or I-Corps</option><option>Have an MVP or first users</option></select>
+              </label>
+              <label class="x-field x-wide">What problem have you seen up close, at work or in life?<textarea name="know"></textarea></label>
+              <fieldset class="x-wide"><legend>Best times</legend>
+                <div class="x-opts"><label><input type="checkbox" name="times" value="Weeknights" />Weeknights</label><label><input type="checkbox" name="times" value="Weekend mornings" />Weekend mornings</label></div>
+              </fieldset>
+              <div class="x-wide x-quiz__foot">
+                <a class="btn" id="interest-send" href="mailto:?subject=Night%20Shift%3A%20Founder%20interest">Send by email</a>
+                <p class="fineprint">Sign-ups are sent by email for now.</p>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <div class="aside">
+          <h3>Not ready to apply?</h3>
+          <p class="fineprint">The Founder Toolkit is free and open to anyone. Start with Find a problem or Idea Check. <a class="link" href="toolkit.html">Open the Founder Toolkit →</a></p>
+        </div>
+      </main>
+
+      <footer class="foot">
+        <nav aria-label="Site">
+          <a href="index.html">Home</a>
+          <a href="program.html">Program</a>
+          <a href="toolkit.html">Founder Toolkit</a>
+          <a href="investors.html">For Investors</a>
+          <a href="about.html">About</a>
+          <a href="apply.html" aria-current="page">Apply</a>
+          <a href="pilot.html">Pilot details</a>
+        </nav>
+        <p>Night Shift is a working name. Amounts, targets and partners are proposals.</p>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+    </div>
+    <script src="hark.js"></script>
+    <script src="night-shift.js"></script>
+    <script>
+      // Founder interest form → mailto
+      (function () {
+        var form = document.getElementById("interest");
+        var send = document.getElementById("interest-send");
+        function compose() {
+          var f = form.elements;
+          var times = Array.prototype.slice.call(form.querySelectorAll("input[name=times]:checked")).map(function (i) { return i.value; });
+          var body = [
+            "Name: " + f.name.value,
+            "Email: " + f.email.value,
+            "City: " + f.city.value,
+            "A problem I've seen up close: " + f.know.value,
+            "Where I am on the path: " + (f.stage.value || "Not sure yet"),
+            "Best times: " + (times.join(", ") || "Either")
+          ].join("\n");
+          send.href = "mailto:?subject=" + encodeURIComponent("Night Shift: Founder interest") + "&body=" + encodeURIComponent(body);
+        }
+        if (form && send) {
+          form.addEventListener("input", compose);
+          form.addEventListener("change", compose);
+          form.addEventListener("submit", function (e) { e.preventDefault(); compose(); send.click(); });
+          compose();
+        }
+      })();
+    </script>
+  </body>
+</html>
