@@ -74,7 +74,9 @@
 .x-weeks { max-width: 70ch; font: var(--type-body); color: var(--text-secondary); }
 .x-subhead { font: var(--type-heading); }
 .x-block-gap { margin-top: clamp(40px, 5vw, 64px) !important; }
-@media (max-width: 760px) { .x-figs.x-figs--three { grid-template-columns: minmax(0, 1fr); } }
+html:not(.present) .x-figs.x-figs--duo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 1.5vw, 20px) clamp(20px, 2.5vw, 32px); }
+html:not(.present) .x-figs--duo > .x-big { margin: 0; min-width: 0; }
+@media (max-width: 760px) { .x-figs.x-figs--three, html:not(.present) .x-figs.x-figs--duo { grid-template-columns: minmax(0, 1fr); } }
 
 /* Read more */
 .x-more > summary { list-style: none; cursor: pointer; width: max-content; }
