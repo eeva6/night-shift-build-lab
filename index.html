@@ -69,7 +69,7 @@
         <section class="section" id="why">
           <div class="head">
             <p class="head__eyebrow">Why Night Shift</p>
-            <h2>Women are already building.</h2>
+            <h2>Women are building more, earning more per dollar, and still getting about 1% of venture funding.</h2>
           </div>
           <div class="x-figs x-figs--three">
             <div>
@@ -107,15 +107,6 @@
               <p class="fineprint">BCG, 'Why Women-Owned Startups Are a Better Bet,' June 6, 2018; First Round Capital, 10 Year Project, 2015 (value growth from First Round's investment to exit or 2014 fair value, Uber excluded); PitchBook, 2025 US All In: Female Founders in the VC Ecosystem.</p>
             </div>
           </details>
-
-          <div class="head x-block-gap">
-            <p class="head__eyebrow">Problems women see first</p>
-            <h2>Eight markets where firsthand knowledge counts.</h2>
-            <p class="head__sub">Each figure links to its original source. Explore any of them in the Founder Toolkit.</p>
-          </div>
-          <div class="x-opp" id="opp-list" aria-live="polite"></div>
-          <p class="fineprint">Market research drawn from <a class="link" href="https://www.ingeborginvestments.com/research" target="_blank" rel="noopener">Ingeborg Investments' published reports</a>, traced to original sources and checked Nov 25, 2026. Not affiliated with Ingeborg.</p>
-          <script type="application/json" id="opp-cards" src="opportunity-cards.json"></script>
         </section>
 
         <section class="section" id="how">
@@ -187,35 +178,5 @@
     </div>
     <script src="hark.js"></script>
     <script src="night-shift.js"></script>
-    <script>
-      // Problems women see first: title, figure, period, type and original source from opportunity-cards.json.
-      (function () {
-        var list = document.getElementById("opp-list");
-        if (!list) return;
-        var cards = [];
-        try {
-          var blk = document.getElementById("opp-cards");
-          var d = blk && blk.textContent ? JSON.parse(blk.textContent) : null;
-          cards = d && Array.isArray(d.cards) ? d.cards : [];
-        } catch (x) { cards = []; }
-        if (!cards.length) { list.hidden = true; return; }
-        var e = function (x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-        var typeTag = function (t) {
-          t = String(t || "").toLowerCase();
-          return /modeled/.test(t) ? "Modeled estimate" : /^survey/.test(t) ? "Survey" : "Measured";
-        };
-        list.innerHTML = cards.map(function (c) {
-          var s = c.stat || {}, src = s.source || {};
-          return '<article class="x-opp__card">' +
-            '<p class="x-opp__meta">' + (s.type ? '<span class="chip">' + e(typeTag(s.type)) + "</span>" : "") + (s.period ? "<span>" + e(s.period) + "</span>" : "") + "</p>" +
-            "<h3>" + e(c.title) + "</h3>" +
-            '<p class="x-opp__stat">' + e(s.text) + "</p>" +
-            '<p class="x-opp__links">' +
-              (src.url ? '<a class="link" href="' + e(src.url) + '" target="_blank" rel="noopener">Source: ' + e(src.title || src.publisher || "original source") + "</a>" : "") +
-              '<a class="link" href="toolkit.html#opportunities">Explore in the Toolkit →</a>' +
-            "</p></article>";
-        }).join("");
-      })();
-    </script>
   </body>
 </html>
