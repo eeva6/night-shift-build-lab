@@ -54,20 +54,22 @@
 @media (max-width: 599px) { .x-hero-cta { flex: 1 1 100%; } }
 
 /* Big figures */
-.x-big { font: var(--weight-medium) clamp(72px, 13vw, 168px)/1 var(--sans); font-variant-numeric: tabular-nums; }
-.x-big small { display: block; margin-top: 14px; max-width: 34ch; font: var(--weight-regular) clamp(20px, 2.3vw, 32px)/1.25 var(--sans); color: var(--text-secondary); }
-.x-figs { display: grid; gap: clamp(24px, 4vh, 44px); margin-bottom: clamp(16px, 3vh, 32px); }
-.x-figs .x-big { font-size: clamp(56px, 9vw, 128px); }
-.x-figs.x-figs--three { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); }
-.x-figs--three > div { display: grid; align-content: start; gap: 12px; min-width: 0; }
+.x-big { font: var(--weight-medium) clamp(40px, 5vw, 64px)/1 var(--sans); font-variant-numeric: tabular-nums; }
+.x-big small { display: block; margin-top: 8px; max-width: 40ch; font: var(--weight-regular) clamp(16px, 1.4vw, 19px)/1.4 var(--sans); color: var(--text-secondary); }
+.x-figs { display: grid; gap: clamp(12px, 2vh, 22px); margin-bottom: clamp(8px, 1.5vh, 16px); }
+.x-figs .x-big { font-size: clamp(40px, 5vw, 64px); }
+.x-figs.x-figs--three { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 1.5vw, 20px) clamp(20px, 2.5vw, 32px); }
+.x-figs--three > div { display: grid; align-content: start; gap: 8px; min-width: 0; }
 .x-figs--three > div > * { margin: 0; }
 .x-figs.x-figs--three > .x-fig--wide { grid-column: 1 / -1; }
-.x-figs.x-figs--three .x-big { font-size: clamp(56px, 7vw, 104px); }
-.x-figs--three .x-big small { font-size: clamp(17px, 1.6vw, 22px); max-width: none; }
+.x-figs.x-figs--three .x-big { font-size: clamp(40px, 5vw, 64px); }
+.x-figs--three .x-big small { font-size: clamp(16px, 1.4vw, 19px); max-width: none; }
 .x-figs .fineprint a { overflow-wrap: anywhere; }
-.x-figs--pair > div { display: grid; align-content: start; gap: 12px; min-width: 0; }
-.x-builders-line { font: var(--weight-medium) clamp(20px, 2.2vw, 28px)/1.3 var(--sans); max-width: 40ch; text-wrap: balance; }
-.x-line { font: var(--weight-regular) clamp(24px, 3.1vw, 44px)/1.22 var(--sans); max-width: 32ch; text-wrap: balance; }
+.x-figs--pair > div { display: grid; align-content: start; gap: 8px; min-width: 0; }
+.x-builders-line { font: var(--weight-medium) clamp(20px, 2vw, 26px)/1.3 var(--sans); max-width: 40ch; text-wrap: balance; }
+.x-line { font: var(--weight-regular) clamp(20px, 2vw, 26px)/1.3 var(--sans); max-width: 40ch; text-wrap: balance; }
+#why { padding-block: clamp(32px, 4vw, 48px) clamp(12px, 1.5vw, 20px); }
+#why .x-block-gap { margin-top: clamp(32px, 3.5vw, 44px) !important; }
 .x-line strong { font-weight: var(--weight-medium); }
 .x-weeks { max-width: 70ch; font: var(--type-body); color: var(--text-secondary); }
 .x-subhead { font: var(--type-heading); }
@@ -174,7 +176,17 @@ html.present .main .prose, html.present .main .timeline__what, html.present .mai
 html.present .main .x-more, html.present .main .fineprint { display: none; }
 html.present .head__sub { font-size: 40px; line-height: 1.15; }
 html.present .x-weeks { font-size: 28px; line-height: 1.35; }
-html.present .x-figs--three .x-big small { font-size: 28px; line-height: 1.3; }
+html.present .x-big { font-size: clamp(72px, 13vw, 168px); }
+html.present .x-big small { margin-top: 14px; max-width: 34ch; font-size: clamp(20px, 2.3vw, 32px); line-height: 1.25; }
+html.present .x-figs { gap: clamp(24px, 4vh, 44px); margin-bottom: clamp(16px, 3vh, 32px); }
+html.present .x-figs .x-big { font-size: clamp(56px, 9vw, 128px); }
+html.present .x-figs.x-figs--three { gap: clamp(24px, 3vw, 40px); }
+html.present .x-figs--three > div, html.present .x-figs--pair > div { gap: 12px; }
+html.present .x-figs.x-figs--three .x-big { font-size: clamp(56px, 7vw, 104px); }
+html.present .x-figs--three .x-big small { font-size: 28px; line-height: 1.3; max-width: none; }
+html.present .x-line { font-size: clamp(24px, 3.1vw, 44px); line-height: 1.22; max-width: 32ch; }
+html.present #why { padding-block: clamp(40px, 6vw, 72px) clamp(16px, 2vw, 24px); }
+html.present #why .x-block-gap { margin-top: clamp(40px, 5vw, 64px) !important; }
 html.present .x-builders-line { font-size: 36px; }
 html.present .x-hero .hero__sub { font-size: 28px; max-width: 40ch; }
 html.present .x-hero-cta { font-size: 24px; min-height: 64px; padding: 0 28px; }
