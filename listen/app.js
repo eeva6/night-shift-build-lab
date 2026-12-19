@@ -362,21 +362,32 @@ function speak(text, done) {
 // ---------- Hands-free voice ----------
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null, listening = false, armedUntil = 0;
-const listenLabel = () => `Listening for "${S.settings.wake}"… say "${S.settings.wake}, save that", "${S.settings.wake}, go back 30", or ask a question.`;
+const listenLabel = () => `Tap here to stop. Listening for "${S.settings.wake}"… say "${S.settings.wake}, save that", "${S.settings.wake}, go back 30", or ask a question.`;
 function wakeRe() { const w = (S.settings.wake || 'hark').toLowerCase().replace(/[^a-z ]/g, ''); const alts = w === 'hark' ? 'hark|harke|heart|hawk|hock|hulk|hark\'s' : w; return new RegExp(`\\b(?:hey |okay |ok )?(?:${alts})\\b[,.!]?\\s*(.*)$`, 'i'); }
 function startVoice() {
   if (!SR) { alert('Voice commands need Safari on iPhone or Mac, or Chrome. This browser does not support them.'); return; }
   rec = new SR(); rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = false;
   rec.onresult = ev => { for (let i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) handleSpeech(ev.results[i][0].transcript); };
   rec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { stopVoice(); toast('Microphone permission is off.'); } };
-  rec.onend = () => { if (listening) setTimeout(() => { try { rec.start(); } catch {} }, 300); };
-  try { rec.start(); listening = true; } catch (e) { toast('Could not start the mic.'); return; }
+  let startedAt = 0, quickEnds = 0;
+  rec.onstart = () => { startedAt = Date.now(); };
+  rec.onresult = (orig => ev => { quickEnds = 0; orig(ev); })(rec.onresult);
+  rec.onend = () => {
+    if (!listening) return;
+    // If the mic keeps ending right away (permission prompts, iOS limits), back off and then give up
+    // instead of re-prompting in a tight loop that blocks taps.
+    quickEnds = (Date.now() - startedAt < 2500) ? quickEnds + 1 : 0;
+    if (quickEnds >= 3) { stopVoice(); toast('Talk turned off: the mic kept stopping. Set Microphone to Allow for this site, then try again.'); return; }
+    setTimeout(() => { if (listening) { try { rec.start(); } catch {} } }, [400, 1500, 4000][quickEnds] || 4000);
+  };
+  try { rec.start(); listening = true; startedAt = Date.now(); } catch (e) { toast('Could not start the mic.'); return; }
   $('#voiceBtn').setAttribute('aria-pressed', 'true'); $('#voiceBtn').textContent = '🎙 Listening';
   $('#voiceStatus').textContent = listenLabel(); $('#voiceStatus').classList.remove('hidden');
   if (!wakeLock && typeof lockOn === 'function') lockOn();
 }
-function stopVoice() { listening = false; if (wakeLock && !S.settings.awake) { wakeLock.release(); } try { rec && rec.stop(); } catch {} $('#voiceBtn').setAttribute('aria-pressed', 'false'); $('#voiceBtn').textContent = '🎙 Talk'; $('#voiceStatus').classList.add('hidden'); }
+function stopVoice() { listening = false; armedUntil = 0; audio.volume = 1; if (wakeLock && !S.settings.awake) { wakeLock.release(); } try { rec && rec.stop(); } catch {} $('#voiceBtn').setAttribute('aria-pressed', 'false'); $('#voiceBtn').textContent = '🎙 Talk'; $('#voiceStatus').classList.add('hidden'); }
 $('#voiceBtn').onclick = () => listening ? stopVoice() : startVoice();
+$('#voiceStatus').onclick = () => { if (listening) stopVoice(); };
 
 function handleSpeech(raw) {
   let t = raw.trim(); const m = t.match(wakeRe());
