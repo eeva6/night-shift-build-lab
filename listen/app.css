@@ -23,7 +23,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 .times{display:flex;justify-content:space-between;color:var(--mut);font-size:13px}
 .controls{display:flex;justify-content:center;align-items:center;gap:28px;margin:12px 0 16px}
 .ctl{background:none;border:0;color:var(--fg);font-size:40px;width:76px;height:76px;border-radius:50%;position:relative;cursor:pointer}
-.ctl small{position:absolute;font-size:11px;left:0;right:0;top:44px}
+.ctl small{position:absolute;font-size:12px;font-weight:600;left:0;right:0;top:60px}
 .ctl.big{background:var(--acc);color:#1b1408;width:92px;height:92px;font-size:38px}
 .desc{color:var(--mut);font-size:14px;text-align:left;white-space:pre-line;max-height:40vh;overflow:auto}
 .list{list-style:none;padding:0;margin:0}
