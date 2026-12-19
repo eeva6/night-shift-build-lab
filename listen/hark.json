@@ -1,0 +1,296 @@
+[
+ {
+  "id": "hark-morning-signal",
+  "title": "Morning Signal",
+  "why": "Your weekday briefings from Hark",
+  "episodes": [
+   {
+    "id": "hark-morning-signal-catchup-2026-12-08",
+    "title": "Catch-up \u00b7 Morning Signal \u00b7 Tue Dec 8",
+    "show": "Morning Signal",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/morning-signal-catchup-2026-12-08.mp3",
+    "date": "2026-12-08",
+    "duration": 1487,
+    "art": "art-morning-signal.png",
+    "desc": "Your weekday commute briefing from Hark."
+   },
+   {
+    "id": "hark-morning-signal-2026-12-18",
+    "title": "Morning Signal \u00b7 Fri Dec 18",
+    "show": "Morning Signal",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/morning-signal-2026-12-18.mp3",
+    "date": "2026-12-18",
+    "duration": 1188,
+    "art": "art-morning-signal.png",
+    "desc": "Your weekday commute briefing from Hark."
+   },
+   {
+    "id": "hark-morning-signal-2026-12-17",
+    "title": "Morning Signal \u00b7 Thu Dec 17",
+    "show": "Morning Signal",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/morning-signal-2026-12-17.mp3",
+    "date": "2026-12-17",
+    "duration": 1152,
+    "art": "art-morning-signal.png",
+    "desc": "Your weekday commute briefing from Hark."
+   },
+   {
+    "id": "hark-morning-signal-2026-12-16",
+    "title": "Morning Signal \u00b7 Wed Dec 16",
+    "show": "Morning Signal",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/morning-signal-2026-12-16.mp3",
+    "date": "2026-12-16",
+    "duration": 1149,
+    "art": "art-morning-signal.png",
+    "desc": "Your weekday commute briefing from Hark."
+   },
+   {
+    "id": "hark-morning-signal-2026-12-15",
+    "title": "Morning Signal \u00b7 Tue Dec 15",
+    "show": "Morning Signal",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/morning-signal-2026-12-15.mp3",
+    "date": "2026-12-15",
+    "duration": 1093,
+    "art": "art-morning-signal.png",
+    "desc": "Your weekday commute briefing from Hark."
+   },
+   {
+    "id": "hark-morning-signal-2026-12-14",
+    "title": "Morning Signal \u00b7 Mon Dec 14",
+    "show": "Morning Signal",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/morning-signal-2026-12-14.mp3",
+    "date": "2026-12-14",
+    "duration": 1170,
+    "art": "art-morning-signal.png",
+    "desc": "Your weekday commute briefing from Hark."
+   },
+   {
+    "id": "hark-morning-signal-2026-12-11",
+    "title": "Morning Signal \u00b7 Fri Dec 11",
+    "show": "Morning Signal",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/morning-signal-2026-12-11.mp3",
+    "date": "2026-12-11",
+    "duration": 1167,
+    "art": "art-morning-signal.png",
+    "desc": "Your weekday commute briefing from Hark."
+   },
+   {
+    "id": "hark-morning-signal-2026-12-10",
+    "title": "Morning Signal \u00b7 Thu Dec 10",
+    "show": "Morning Signal",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/morning-signal-2026-12-10.mp3",
+    "date": "2026-12-10",
+    "duration": 779,
+    "art": "art-morning-signal.png",
+    "desc": "Your weekday commute briefing from Hark."
+   },
+   {
+    "id": "hark-morning-signal-2026-12-09",
+    "title": "Morning Signal \u00b7 Wed Dec 9",
+    "show": "Morning Signal",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/morning-signal-2026-12-09.mp3",
+    "date": "2026-12-09",
+    "duration": 1183,
+    "art": "art-morning-signal.png",
+    "desc": "Your weekday commute briefing from Hark."
+   },
+   {
+    "id": "hark-morning-signal-2026-12-08",
+    "title": "Morning Signal \u00b7 Tue Dec 8",
+    "show": "Morning Signal",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/morning-signal-2026-12-08.mp3",
+    "date": "2026-12-08",
+    "duration": 1184,
+    "art": "art-morning-signal.png",
+    "desc": "Your weekday commute briefing from Hark."
+   },
+   {
+    "id": "hark-morning-signal-2026-12-07",
+    "title": "Morning Signal \u00b7 Mon Dec 7",
+    "show": "Morning Signal",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/morning-signal-2026-12-07.mp3",
+    "date": "2026-12-07",
+    "duration": 1182,
+    "art": "art-morning-signal.png",
+    "desc": "Your weekday commute briefing from Hark."
+   }
+  ]
+ },
+ {
+  "id": "hark-batch-notes",
+  "title": "Batch Notes",
+  "why": "YC, speedrun and Techstars batches",
+  "episodes": [
+   {
+    "id": "hark-bn-ep00-overview",
+    "title": "Overview: how to read a batch",
+    "show": "Batch Notes",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/batch-notes-ep00-overview.mp3",
+    "date": "2026-12-12",
+    "duration": 509,
+    "art": "art-batch-notes.png",
+    "desc": "Hark two-host series on recent accelerator batches."
+   },
+   {
+    "id": "hark-bn-yc-f26-ep1",
+    "title": "YC Fall 2026 \u00b7 Part 1",
+    "show": "Batch Notes",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/batch-notes-yc-f26-ep1.mp3",
+    "date": "2026-12-12",
+    "duration": 596,
+    "art": "art-batch-notes.png",
+    "desc": "Hark two-host series on recent accelerator batches."
+   },
+   {
+    "id": "hark-bn-yc-f26-ep2",
+    "title": "YC Fall 2026 \u00b7 Part 2",
+    "show": "Batch Notes",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/batch-notes-yc-f26-ep2.mp3",
+    "date": "2026-12-12",
+    "duration": 577,
+    "art": "art-batch-notes.png",
+    "desc": "Hark two-host series on recent accelerator batches."
+   },
+   {
+    "id": "hark-bn-yc-f26-ep3",
+    "title": "YC Fall 2026 \u00b7 Part 3",
+    "show": "Batch Notes",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/batch-notes-yc-f26-ep3.mp3",
+    "date": "2026-12-12",
+    "duration": 607,
+    "art": "art-batch-notes.png",
+    "desc": "Hark two-host series on recent accelerator batches."
+   },
+   {
+    "id": "hark-bn-yc-f26-ep4",
+    "title": "YC Fall 2026 \u00b7 Part 4",
+    "show": "Batch Notes",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/batch-notes-yc-f26-ep4.mp3",
+    "date": "2026-12-12",
+    "duration": 598,
+    "art": "art-batch-notes.png",
+    "desc": "Hark two-host series on recent accelerator batches."
+   },
+   {
+    "id": "hark-bn-yc-f26-ep5",
+    "title": "YC Fall 2026 \u00b7 Part 5",
+    "show": "Batch Notes",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/batch-notes-yc-f26-ep5.mp3",
+    "date": "2026-12-12",
+    "duration": 581,
+    "art": "art-batch-notes.png",
+    "desc": "Hark two-host series on recent accelerator batches."
+   },
+   {
+    "id": "hark-bn-yc-s26-ep1",
+    "title": "YC Summer 2026 \u00b7 Part 1",
+    "show": "Batch Notes",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/batch-notes-yc-s26-ep1.mp3",
+    "date": "2026-12-12",
+    "duration": 560,
+    "art": "art-batch-notes.png",
+    "desc": "Hark two-host series on recent accelerator batches."
+   },
+   {
+    "id": "hark-bn-yc-s26-ep2",
+    "title": "YC Summer 2026 \u00b7 Part 2",
+    "show": "Batch Notes",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/batch-notes-yc-s26-ep2.mp3",
+    "date": "2026-12-12",
+    "duration": 541,
+    "art": "art-batch-notes.png",
+    "desc": "Hark two-host series on recent accelerator batches."
+   },
+   {
+    "id": "hark-bn-yc-s26-ep3",
+    "title": "YC Summer 2026 \u00b7 Part 3",
+    "show": "Batch Notes",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/batch-notes-yc-s26-ep3.mp3",
+    "date": "2026-12-12",
+    "duration": 557,
+    "art": "art-batch-notes.png",
+    "desc": "Hark two-host series on recent accelerator batches."
+   },
+   {
+    "id": "hark-bn-yc-s26-ep4",
+    "title": "YC Summer 2026 \u00b7 Part 4",
+    "show": "Batch Notes",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/batch-notes-yc-s26-ep4.mp3",
+    "date": "2026-12-12",
+    "duration": 548,
+    "art": "art-batch-notes.png",
+    "desc": "Hark two-host series on recent accelerator batches."
+   },
+   {
+    "id": "hark-bn-yc-s26-ep5",
+    "title": "YC Summer 2026 \u00b7 Part 5",
+    "show": "Batch Notes",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/batch-notes-yc-s26-ep5.mp3",
+    "date": "2026-12-12",
+    "duration": 555,
+    "art": "art-batch-notes.png",
+    "desc": "Hark two-host series on recent accelerator batches."
+   },
+   {
+    "id": "hark-bn-sr007-ep1",
+    "title": "a16z speedrun SR007 \u00b7 Part 1",
+    "show": "Batch Notes",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/batch-notes-sr007-ep1.mp3",
+    "date": "2026-12-12",
+    "duration": 565,
+    "art": "art-batch-notes.png",
+    "desc": "Hark two-host series on recent accelerator batches."
+   },
+   {
+    "id": "hark-bn-sr007-ep2",
+    "title": "a16z speedrun SR007 \u00b7 Part 2",
+    "show": "Batch Notes",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/batch-notes-sr007-ep2.mp3",
+    "date": "2026-12-12",
+    "duration": 528,
+    "art": "art-batch-notes.png",
+    "desc": "Hark two-host series on recent accelerator batches."
+   },
+   {
+    "id": "hark-bn-sr006-ep1",
+    "title": "a16z speedrun SR006 \u00b7 Part 1",
+    "show": "Batch Notes",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/batch-notes-sr006-ep1.mp3",
+    "date": "2026-12-12",
+    "duration": 558,
+    "art": "art-batch-notes.png",
+    "desc": "Hark two-host series on recent accelerator batches."
+   },
+   {
+    "id": "hark-bn-sr006-ep2",
+    "title": "a16z speedrun SR006 \u00b7 Part 2",
+    "show": "Batch Notes",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/batch-notes-sr006-ep2.mp3",
+    "date": "2026-12-12",
+    "duration": 574,
+    "art": "art-batch-notes.png",
+    "desc": "Hark two-host series on recent accelerator batches."
+   },
+   {
+    "id": "hark-bn-ts-f26-ep1",
+    "title": "Techstars Fall 2026 \u00b7 Part 1",
+    "show": "Batch Notes",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/batch-notes-ts-f26-ep1.mp3",
+    "date": "2026-12-12",
+    "duration": 639,
+    "art": "art-batch-notes.png",
+    "desc": "Hark two-host series on recent accelerator batches."
+   },
+   {
+    "id": "hark-bn-ts-f26-ep2",
+    "title": "Techstars Fall 2026 \u00b7 Part 2",
+    "show": "Batch Notes",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/batch-notes-ts-f26-ep2.mp3",
+    "date": "2026-12-12",
+    "duration": 604,
+    "art": "art-batch-notes.png",
+    "desc": "Hark two-host series on recent accelerator batches."
+   }
+  ]
+ }
+]

@@ -221,7 +221,7 @@ $('#histSearch').oninput = renderHistory;
 // ---------- For You (Hark-built playlists) + files + subs ----------
 let playlists = [];
 async function loadPlaylists() {
-  try { const r = await fetch('playlists.json?t=' + Date.now(), { cache: 'no-store' }); playlists = await r.json(); localStorage.setItem('listen.pl', JSON.stringify(playlists)); }
+  try { const get = f => fetch(f + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []); const [h, p] = await Promise.all([get('hark.json'), get('playlists.json')]); playlists = [...h, ...p]; if (!playlists.length) throw 0; localStorage.setItem('listen.pl', JSON.stringify(playlists)); }
   catch { try { playlists = JSON.parse(localStorage.getItem('listen.pl') || '[]'); } catch {} }
   if ($('#tab-foryou').classList.contains('active')) renderForYou();
 }
