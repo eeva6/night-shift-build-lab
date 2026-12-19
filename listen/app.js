@@ -166,6 +166,12 @@ $('#fwd30').onclick = () => skip(S.settings.fwd);
 $('#nextBtn').onclick = playNext;
 $('#speedBtn').onclick = () => { const r = [1, 1.2, 1.5, 1.75, 2, 0.8]; const i = (r.indexOf(S.settings.speed) + 1) % r.length; S.settings.speed = r[i]; audio.defaultPlaybackRate = audio.playbackRate = r[i]; save(); renderNow(); };
 $('#noteBtn').onclick = () => { const t = prompt('Note at ' + fmt(audio.currentTime) + ' (leave blank to just bookmark):'); if (t !== null) addNote(t, 'note'); };
+$('#speakBtn').onclick = () => {
+  if (!listening) startVoice();
+  if (!SR) return;
+  armedUntil = Date.now() + 9000; audio.volume = 0.3; toast('Go ahead: say a command or ask a question…');
+  setTimeout(() => { if (Date.now() > armedUntil) audio.volume = 1; }, 9500);
+};
 $('#askBtn').onclick = () => { const t = prompt('Ask about this episode:'); if (t) ask(t); };
 function renderBack() {
   const b = S.backStack[0];
@@ -375,11 +381,18 @@ function speak(text, done) {
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null, listening = false, armedUntil = 0;
 const listenLabel = () => `Tap here to stop. Listening for "${S.settings.wake}"… say "${S.settings.wake}, save that", "${S.settings.wake}, go back 30", or ask a question.`;
-function wakeRe() { const w = (S.settings.wake || 'hark').toLowerCase().replace(/[^a-z ]/g, ''); const alts = w === 'hark' ? 'hark|harke|heart|hawk|hock|hulk|hark\'s' : w; return new RegExp(`\\b(?:hey |okay |ok )?(?:${alts})\\b[,.!]?\\s*(.*)$`, 'i'); }
+function wakeRe() { const w = (S.settings.wake || 'hark').toLowerCase().replace(/[^a-z ]/g, ''); const alts = w === 'hark' ? "hark|harke|harks|hark's|heart|hearts|hawk|hawks|hock|hulk|hard|hart|harp|hurt|hack" : w; return new RegExp(`\\b(?:hey |okay |ok )?(?:${alts})\\b[,.!]?\\s*(.*)$`, 'i'); }
 function startVoice() {
   if (!SR) { alert('Voice commands need Safari on iPhone or Mac, or Chrome. This browser does not support them.'); return; }
-  rec = new SR(); rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = false;
-  rec.onresult = ev => { for (let i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) handleSpeech(ev.results[i][0].transcript); };
+  rec = new SR(); rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true;
+  rec.onresult = ev => {
+    let interim = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      const tx = ev.results[i][0].transcript;
+      if (ev.results[i].isFinal) handleSpeech(tx); else interim += tx;
+    }
+    if (interim) { const v = $('#voiceStatus'); v.textContent = 'Heard: ' + interim.slice(-80); v.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(() => { if (listening) v.textContent = listenLabel(); }, 2500); }
+  };
   rec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { stopVoice(); toast('Microphone permission is off.'); } };
   let startedAt = 0, quickEnds = 0;
   rec.onstart = () => { startedAt = Date.now(); };
