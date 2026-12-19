@@ -1,0 +1,401 @@
+{
+ "rows": [
+  {
+   "title": "For your robot tutor idea",
+   "episodes": [
+    {
+     "id": "it-1000807026251",
+     "title": "How Remote Demonstrations Became Robot Training Data",
+     "show": "Robot Imitation Learning",
+     "url": "https://raw.githubusercontent.com/lukasiewiczzachary-svg/robot-radio-feed/main/audio/292f1b28-867e-8e3d-9b99-5214adb0f5ef.mp3",
+     "date": "2026-12-01",
+     "duration": 328,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ee/b2/4e/eeb24ec2-f622-a26d-4faa-79968715ebad/mza_14525717735887579203.jpg/600x600bb.jpg",
+     "desc": "Amazon Web Services reported a way to record human-led robot demonstrations in virtual reality and render new views of the same movements. Robot Imitation Learning explains why changing the lighting, background or viewpoint can add visual variety without giving a robot more behaviors to learn.\nRelated listening:\nRobot Imitation Learning \u00b7 all episodesTeaching a robot to pour from demonstrationsRea",
+     "collectionId": 6846185337
+    },
+    {
+     "id": "it-1000740771578",
+     "title": "Clone: Musculoskeletal, super-intelligent androids \u2014 straight out of sci-fi",
+     "show": "High Bit",
+     "url": "https://anchor.fm/s/e3acb8ac/podcast/play/112454647/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-11-10%2F414156695-44100-2-d28c31e721314.m4a",
+     "date": "2025-12-11",
+     "duration": 2798,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c1/94/89/c19489e3-e0ab-af02-c333-185e363d8ffb/mza_6167896849403689277.jpg/600x600bb.jpg",
+     "desc": "Robots built like humans.\nOn High Bit, Dhanush Radhakrishnan, cofounder & CEO of Clone, explains how they\u2019re letting biology set the blueprint for musculoskeletal, super-intelligent androids \u2014 synthetic humans straight out of sci-fi.\nPowered by artificial muscles instead of motors and attached to anatomically accurate skeletons, Clone is building robots designed for human-level motion, durability,",
+     "collectionId": 1691952503
+    },
+    {
+     "id": "it-1000749276483",
+     "title": "Radical Talks, Masterclass Edition: Jim Fan on The Future of Robotics and Embodied AI",
+     "show": "Radical Talks",
+     "url": "https://anchor.fm/s/2be67168/podcast/play/115318177/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-1-10%2F417854968-44100-2-334750ee07218.mp3",
+     "date": "2026-02-11",
+     "duration": 2673,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/02/17/ce/0217ce88-7d11-0315-dd9d-d7f2a72b8837/mza_11612602393793868104.jpg/600x600bb.jpg",
+     "desc": "Jim Fan, Director and Distinguished Research Scientist at NVIDIA, joins Radical Partner Molly Welch to explore what's holding back embodied AI and robotics. While large language models have advanced rapidly, Jim explains why progress in the physical world depends less on ever-larger models and more on solving fundamental problems: exploration-driven learning, scalable data pipelines, and synthetic",
+     "collectionId": 1524902736
+    },
+    {
+     "id": "it-1000750799643",
+     "title": "DreamZero \u2014 World Action Models are Zero-shot Policies",
+     "show": "Daily Tech Feed: From the Labs",
+     "url": "https://pod.c457.org/dtfftl/episodes/DTFFTL-0011.mp3",
+     "date": "2026-02-21",
+     "duration": 1733,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/e9/72/31/e9723131-9e51-e466-6f07-398ffe89ec49/mza_12067163652838437568.png/600x600bb.jpg",
+     "desc": "NVIDIA introduces DreamZero, a 14-billion parameter World Action Model that jointly predicts future video and robot actions from a video diffusion backbone. Unlike Vision-Language-Action models that fail on physically novel tasks, DreamZero achieves over 2x improvement on generalization benchmarks and enables zero-shot transfer to unseen tasks like untying shoelaces \u2014 suggesting that the path to b",
+     "collectionId": 1876696209
+    },
+    {
+     "id": "it-1000745808456",
+     "title": "Carolina Parada: Embodied AI, Gemini Robotics, Delightful Surprise | Turn the Lens Ep44",
+     "show": "Turn the Lens with Jeff Frick",
+     "url": "https://traffic.libsyn.com/secure/turnthelens/Carolina_Parada_Interview_Main_Edit_4_AUDIO_Version.mp3?dest-id=2802551",
+     "date": "2026-01-19",
+     "duration": 1170,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/1d/5c/69/1d5c6930-34b7-9428-b02f-0b8d2668924d/mza_2113325500944790094.jpg/600x600bb.jpg",
+     "desc": "Carolina Parada and the team have delivered Gemini Robotics, Google DeepMind's vision-language-action (VLA) foundation model. Gemini Robotics provides the general-purpose 'understanding' enabling robots to go from pixel to action.\n How do you teach a machine to understand the physical world well enough to move through it, manipulate it, and help people in it, when every case is a corner case, neve",
+     "collectionId": 1564938860
+    }
+   ]
+  },
+  {
+   "title": "Drone delivery & Part 108",
+   "episodes": [
+    {
+     "id": "it-1000797470718",
+     "title": "ADU 1411: Part 108, BVLOS, and Fleet Management \u2013 What Every Drone Manager Needs to Know",
+     "show": "Ask Drone U",
+     "url": "https://media.blubrry.com/askdroneu/content.blubrry.com/askdroneu/Interview_with_Brandon_Piore_ADU_1411_sound_FINAL.mp3",
+     "date": "2026-10-21",
+     "duration": 0,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/86/8f/0b/868f0b0a-1892-0a54-5e3c-dd47098189dd/mza_3577981665202295361.jpg/600x600bb.jpg",
+     "desc": "FAA Part 108, BVLOS, and Drone Fleet Management Software | Ask Drone U with Brandon Del Priore (ThinkPower)\n\nIn this episode of Ask Drone U, host Paul sits down with Brandon Priore of Think Power Solutions to dive deep into the real-world operational challenges facing large-scale enterprise and utility drone programs. Coming off industry events like Skydio Ascend and Commercial UAV Expo, Brandon b",
+     "collectionId": 967352832
+    },
+    {
+     "id": "it-1000731786593",
+     "title": "Decoding Part 108: The Future Framework for BVLOS Operations",
+     "show": "Dronecast: Rethinking Public Safety, One Drone at a Time",
+     "url": "https://media.fame.so/8j0mpv18.mp3",
+     "date": "2025-10-14",
+     "duration": 1196,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/80/7e/e3/807ee31b-bbda-f7b7-5167-bb4125257406/mza_15606779351278190323.png/600x600bb.jpg",
+     "desc": "In Part 1 of this exciting DroneCast conversation, host Joe Kearns sits down with Matt Sloane, Co-founder and Chief Strategy Officer at Skyfire AI, to unpack the FAA\u2019s proposed Part 108 rule, a comprehensive framework for routine Beyond Visual Line of Sight (BVLOS) drone operations. Matt explains how this proposal could reshape drone regulations across public safety, commercial, and defense sector",
+     "collectionId": 1740170954
+    },
+    {
+     "id": "it-1000780282230",
+     "title": "The Unmanned Podcast | 50+ Years of Aviation Experience, FAA Part 108, BVLOS & the Future of Drones",
+     "show": "The Unmanned Podcast",
+     "url": "https://anchor.fm/s/106520c54/podcast/play/123862209/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-7-6%2F429346415-44100-2-cf4252a6e35b8.mp3",
+     "date": "2026-08-06",
+     "duration": 3000,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/90/d6/ad/90d6ad24-15fa-68a5-77bc-36f45f00c4d7/mza_6491193582366705987.jpg/600x600bb.jpg",
+     "desc": "The Unmanned Podcast | 50+ Years of Aviation Experience, FAA Part 108, BVLOS & the Future of DronesWhat does the future of drones look like\u2014and how close are we to transforming aviation forever?In this special episode of The Unmanned Podcast, we bring together over 50 years of combined aviation experience to discuss the biggest changes shaping the drone industry today. From the long-awaited FAA Pa",
+     "collectionId": 1821526337
+    },
+    {
+     "id": "it-1000772130565",
+     "title": "FAA Part 108: The BVLOS Future of Drone Operations",
+     "show": "UAVHQ Podcast",
+     "url": "https://uavhq.com/podcast/audio/2026-03-11-2HTeWqDY1AE-faa-part-108-the-bvlos-future-of-drone-operations.mp3",
+     "date": "2026-03-11",
+     "duration": 502,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/44/27/cd/4427cde1-61cb-2668-b5cc-68f018987d66/mza_952073822401299492.png/600x600bb.jpg",
+     "desc": "The FAA's Part 108 rule is set to transform the drone industry by enabling routine Beyond Visual Line of Sight (BVLOS) operations. This video breaks down what Part 108 means for commercial drone operators, the key requirements, and how it will reshape everything from delivery drones to infrastructure inspection.\n\n\ud83d\udd11 Key Topics Covered:\n\u2022 What Part 108 actually changes for drone operators\n\u2022 BVLOS op",
+     "collectionId": 1896908717
+    },
+    {
+     "id": "it-1000804096969",
+     "title": "Drone Docks to BVLOS: Scaling From One Dock to a Fleet ft. Eric Ebert (Part 1) | Tap Into Data 014",
+     "show": "Tap Into Data",
+     "url": "https://api.riverside.com/hosting-analytics/media/d22aa8440b9a59175e185c4a0068491ba6386980edd346c79c695816ff1aa88a/eyJlcGlzb2RlSWQiOiJjNDhlYTE0Ni01ODMwLTQ0ZWMtYmE4NS1lODg0NjhhMWRkMzkiLCJwb2RjYXN0SWQiOiIxYzliMmM3Ny00OTZlLTQ4NzEtYjdhMC1kNzI1Mjc5MGEwYzIiLCJhY2NvdW50SWQiOiI2OTAzNzhiZWRhMzZkZTM1OGM1MGQ3YTgiLCJwYXRoIjoibWVkaWEvY2xpcHMvNmIwNzFiMzA0Mzg3NjE1N2E4MDQyNDFkL2phcmVkLXdlc3RyZW1zLXN0dWRpby0yMDI2LTExLTI1X18yMi01Mi01MC5tcDMifQ==.mp3",
+     "date": "2026-11-26",
+     "duration": 1873,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/40/21/2d/40212d0b-edb7-9a62-c0ef-dca3439b0558/mza_2157456783248155344.png/600x600bb.jpg",
+     "desc": "The conversation explores the evolution and operational strategies of Falcon Unmanned Systems, focusing on drone dock operations and integrating Beyond Visual Line of Sight (BVLOS) technology. Eric Ebert shares insights on the challenges and advances in drone technology and data management, and on the importance of simplifying operations to improve efficiency and ROI. The conversation delves into ",
+     "collectionId": 1877693894
+    }
+   ]
+  },
+  {
+   "title": "Venture: first funds & women founders",
+   "episodes": [
+    {
+     "id": "it-1000750553107",
+     "title": "Adam Tope, DLA Piper - Fund Formation, GP & LP Led Secondaries, & Emerging Manager Advice",
+     "show": "FundOpsHQ",
+     "url": "https://api.riverside.com/hosting-analytics/media/777528bf76dea479da260240af691b49e9cfe249bc70851e7149a6645dc8f4e5/eyJlcGlzb2RlSWQiOiI0NmQxODgxMy1hZjUyLTQzMzItYTMyNy0zMGFmOTk1MjMyNjciLCJwb2RjYXN0SWQiOiI0ZDkxMmNiMi1jMGQ1LTQzNzktYjYzYS0xOTNiYTk4MmI5OWMiLCJhY2NvdW50SWQiOiI2Nzk5MDE2ZjZlZGQ5NjRlMTMxOTJiODMiLCJwYXRoIjoibWVkaWEvY2xpcHMvNjk4YzlkYjAxZGE3NTE4NmMxNzNmODU3L2Rhbm55LWJsb29tc3RpbmVzLXN0dWRpby1jb21wb3Nlci0yMDI2LTItMTFfXzE2LTE4LTgubXAzIn0=.mp3",
+     "date": "2026-02-19",
+     "duration": 2374,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/36/06/83/3606832f-7e07-6587-9e17-793f45dc7c22/mza_5743828088801754259.jpeg/600x600bb.jpg",
+     "desc": "In this conversation, Adam Tope, a partner at DLA Piper, shares insights into the world of secondaries transactions, fund formation, and the challenges faced by emerging managers. He discusses the complexities of GP-led versus LP-led transactions, the operational intricacies involved, and the evolving trends in the secondaries market. Adam also highlights the importance of track record attribution",
+     "collectionId": 1860384424
+    },
+    {
+     "id": "it-1000747680535",
+     "title": "Offshore solutions for emerging fund managers in the Middle East\nWhy emerging managers look offshore\nCayman Islands: Global standard-setter\nBritish Virgin Islands: Leaner alternatives\nManaging the fund: The Approved Manager Regime\nNext steps for emergin",
+     "show": "Exploring the Funds Hub",
+     "url": "https://assets.beyondwords.io/audio/projects/43283/podcasts/02d9698b-a3cc-48ad-8fde-d49a6b71a1b4/versions/1795984807/media/2ff9ad6f25d62ee47287e7a2f646b821_compiled.mp3",
+     "date": "2026-02-02",
+     "duration": 540,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/e9/da/2c/e9da2c33-725a-289c-a42f-0c8e14081ee2/mza_11045797665603964170.png/600x600bb.jpg",
+     "desc": "Emerging fund managers in the Middle East\u2014particularly those targeting sub-US$50 million in assets under management (AUM)\u2014face critical decisions when launching their first fund. While the region's domestic markets are maturing, and offer a compelling alternative in certain circumstances, for first time managers selecting an offshore jurisdiction may be the better choice. The Cayman Islands and th",
+     "collectionId": 1773343830
+    },
+    {
+     "id": "it-1000762525459",
+     "title": "#89 - Lea Strumberger - KfW Capital - The LP Perspective on Raising a Climate Fund",
+     "show": "New Wave.",
+     "url": "https://api.substack.com/feed/podcast/194708578/e18618a67d0f1b61d3964feee46ca5ee.mp3",
+     "date": "2026-04-21",
+     "duration": 2894,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/1d/f0/40/1df0409b-dfbe-fa3d-34c1-c7cbfe93935d/mza_892301316416324637.jpg/600x600bb.jpg",
+     "desc": "Subscribe to the newsletter:\nNew Wave | Hugo Rauch | Substack\n\n****\n\nThanks you, Morning for hosting the podcast this week. Get 20% off your next meeting room (in Paris), just say you\u2019re coming from Hugo at New Wave.\n\n****\n\n\ud83c\udf0a Inside an LP\u2019s Mind\nWhat it really takes to raise climate-tech funds.\nWe\u2019re joined by Lea Strumberger, investor at KfW Capital, where she focuses on climate tech, impact, and",
+     "collectionId": 1701643068
+    },
+    {
+     "id": "it-1000754405350",
+     "title": "A Career In Venture Capital and Women\u2019s Health Investing, with Alice Zheng, MD, MBA, MPH, VC Partner at Foreground Capital",
+     "show": "Inside The Doctor's Lounge",
+     "url": "https://media.blubrry.com/3954516/ins.blubrry.com/3954516/PSG_Alice_Zheng_RD1.mp3",
+     "date": "2026-03-10",
+     "duration": 3185,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/59/0d/33/590d337b-54b3-70e4-d970-61e1348ad8de/mza_9024535231952194455.jpg/600x600bb.jpg",
+     "desc": "In this episode, Dr. Nisha Mehta is joined by Dr. Alice Zheng, MD, MPH, MBA, and Venture Capital Partner at Foreground Capital\n\nThey discuss:\n\n\u2013 Dr. Zheng\u2019s journey from public health to consulting to venture capital as a way to make scalable impact in women\u2019s health\n\n\u2013 The current state of VC funding and challenges in the space\n\n\u2013 The venture capital life cycle from investment to exit\n\n\u2013 How phys",
+     "collectionId": 1862893758
+    },
+    {
+     "id": "it-1000792083704",
+     "title": "Women in Venture Capital: Building Influence and Opportunity with Elise Brown",
+     "show": "Data Planet",
+     "url": "https://content.rss.com/episodes/357026/3190906/data-planet/2026_09_28_20_25_29_6d44e7ed-97a4-4423-aa10-87a19c6d6fe2.mp3",
+     "date": "2026-09-28",
+     "duration": 1106,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/7e/c4/82/7ec4825b-8b68-1e02-51f9-e54411a04768/mza_2344762979680484582.jpg/600x600bb.jpg",
+     "desc": "In this episode of Data Planet, host Emma Davis interviews Elise Brown, SVP of Marketing of All Raise. \nElise shares how All Raise works to accelerate the success of women and non-binary investors in venture capital by providing the programs, resources, and community they need to advance their careers, keep their seat at the table, or build their own. She explains how marketing can turn a mission ",
+     "collectionId": 1855653498
+    }
+   ]
+  },
+  {
+   "title": "Hearing, captions & speech AI",
+   "episodes": [
+    {
+     "id": "it-1000790048090",
+     "title": "Why Thrive, Founders Fund, and Antonio Gracias are betting on hearing aids",
+     "show": "Equity",
+     "url": "https://traffic.megaphone.fm/TCML8703945164.mp3",
+     "date": "2026-09-16",
+     "duration": 1646,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/93/ab/ff/93abff83-cbea-d8d9-a9f7-8d0dffc6abe2/mza_5877106683540943550.jpg/600x600bb.jpg",
+     "desc": "\u201cWhy do I have to beg my grandparents to put on their hearing aids, but no one has ever needed to ask me to put on my glasses?\u201d\u00a0\n\n\u00a0\n\nThat\u2019s\u00a0the question that drove\u00a0Matthew de Jonge\u00a0to spend six years building\u00a0Fortell, an AI hearing aid startup that\u00a0recently\u00a0raised $163\u00a0million from the likes of Founders Fund, Thrive Capital, and\u00a0Valor Equity Partners CEO\u00a0Antonio Gracias. The buzzy startup aims to ",
+     "collectionId": 1215439780
+    },
+    {
+     "id": "it-1000782808007",
+     "title": "From the Lab to a Startup: Fighting Hearing Loss and the Gap He Won't Ignore | The Last Zebra",
+     "show": "The Last Zebra",
+     "url": "https://episodes.captivate.fm/episode/b33d9ddc-7b41-402d-be56-83b6d0ae69b1.mp3",
+     "date": "2026-08-11",
+     "duration": 7387,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c3/8f/40/c38f40de-dd20-2228-1fa6-f183d2ccab16/mza_4208736875461603502.png/600x600bb.jpg",
+     "desc": "What if we could understand hearing damage before it becomes permanent?\nFor Dr. Marcus Brown, that question sits at the intersection of engineering, medicine, research, and entrepreneurship.\nA biomedical engineer and co-founder of Oto-Biomechanics, Dr. Brown has spent years studying how sound, pressure, and blast exposure affect one of the most intricate machines in the human body: the ear. His wo",
+     "collectionId": 1715958112
+    },
+    {
+     "id": "it-1000737957559",
+     "title": "Hearing Innovations Unpacked: Listening For the Future of Sound",
+     "show": "Emerging Tech Unpacked with Lucy Lin",
+     "url": "https://www.buzzsprout.com/2320709/episodes/18237137-hearing-innovations-unpacked-listening-for-the-future-of-sound.mp3",
+     "date": "2025-11-23",
+     "duration": 4224,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e9/3d/2d/e93d2d20-eb08-c670-31cc-54343b9dfc35/mza_5546129556111112122.jpg/600x600bb.jpg",
+     "desc": "Send us Fan Mail\nCurious how artificial intelligence and wearable tech are making hearing effortless? \n\nJoin Emerging Tech Unpacked host Lucy Lin and guest Nicky Chong-White, Principal Engineer at the National Acoustic Laboratories (NAL), as they dive into the latest hearing innovations, AI hearing aids, live captioning apps, and game-changing wearable technologies for hearing health.\n\nDiscover ho",
+     "collectionId": 1734061980
+    }
+   ]
+  },
+  {
+   "title": "HMI & factory automation",
+   "episodes": [
+    {
+     "id": "it-1000767779462",
+     "title": "Defending US Critical Infrastructure Against Iranian PLC Attacks",
+     "show": "Manufacturing Innovations Today",
+     "url": "https://sphinx.acast.com/p/open/s/6480da3db47496001150d17e/e/6a05ebb4efd1f558b02d7a82/media.mp3",
+     "date": "2026-05-14",
+     "duration": 1277,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/f3/68/c1/f368c197-222b-4555-bf58-7f200cd25e11/mza_9595719622679474439.jpeg/600x600bb.jpg",
+     "desc": "In April 2026 a joint advisory from CISA the FBI and the NSA sent a shockwave through the industrial world. Iranian affiliated threat actors are actively exploiting internet exposed Programmable Logic Controllers (PLCs) across US water energy and government sectors. With nearly 75% of the world's exposed Allen Bradley PLCs located right here in the United States, the risk to critical infrastructur",
+     "collectionId": 1691603815
+    },
+    {
+     "id": "it-1000726849774",
+     "title": "Automation, Access, and the Future of Manufacturing",
+     "show": "Invent: Life Sciences",
+     "url": "https://audio.cohostcdn.com/show/640487af-a806-489d-b996-f8b6fd7191d1/episode/2d787fa0-5eb6-4c9e-a8d5-382276c799a5/episode_20082f145091b65fa77517d46006f8c8.mp3",
+     "date": "2025-09-15",
+     "duration": 2245,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/6e/ed/a8/6eeda808-290c-c4d4-6000-9a826f134445/mza_14266722470591906354.jpg/600x600bb.jpg",
+     "desc": "Manufacturing can make or break the future of cell and gene therapy. In this episode, Stuart sits down with two expert guests to share how smart design, automation, and closed systems are helping to lower costs, reduce complexity, and make therapies more accessible. From scaling strategies to operator-friendly technology, they reveal why manufacturing isn\u2019t just a back-end process, but a critical ",
+     "collectionId": 1589989419
+    },
+    {
+     "id": "it-1000723743078",
+     "title": "From Quote to Completion: Streamlining Shop Workflow",
+     "show": "The Manufacturing Automation Podcast",
+     "url": "https://anchor.fm/s/faa95150/podcast/play/106915203/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-7-15%2F405728900-44100-2-3774ea6adb9c7.mp3",
+     "date": "2025-08-27",
+     "duration": 4830,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/fd/e2/d4/fde2d476-0d83-7dd7-0d86-ebcc50ce43c5/mza_10966969968683471546.jpg/600x600bb.jpg",
+     "desc": "In this episode, we break down how to keep jobs moving efficiently from the moment a quote is issued to final delivery. We discuss ways to tighten scheduling, align team priorities, and ensure execution stays on track \u2014 all while reducing bottlenecks and meeting customer deadlines. Whether it\u2019s coordinating resources or fine-tuning the quoting process, you\u2019ll hear practical strategies to improve t",
+     "collectionId": 1766826993
+    },
+    {
+     "id": "it-1000776893895",
+     "title": "From Plant Floor to Smart Factory: How Data, AI & Employee Ownership Are Reshaping Manufacturing with Sam Zungri",
+     "show": "Talking Industrial Automation",
+     "url": "https://traffic.libsyn.com/secure/controlsys/TIAJULY.mp3?dest-id=616179",
+     "date": "2026-07-15",
+     "duration": 1907,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/3f/ad/c7/3fadc77d-f7a1-14bc-9bc1-9da9efaba77f/mza_10240585837881367912.png/600x600bb.jpg",
+     "desc": "What does it take to turn decades of industrial automation expertise into a modern, AI-ready manufacturing business? In this episode of Talking Industrial Automation, Lisa Richter sits down with Sam Zungri, President and CEO of Polaris Automation, to discuss how automation, operational data, and employee ownership are transforming the future of manufacturing.\n Sam shares his journey from electrica",
+     "collectionId": 1336844646
+    }
+   ]
+  },
+  {
+   "title": "Native plants & ecological landscaping",
+   "episodes": [
+    {
+     "id": "it-1000796627410",
+     "title": "The Buzz - Yes, It's Getting Bigger!",
+     "show": "Native Plants, Healthy Planet",
+     "url": "https://pscrb.fm/rss/p/mgln.ai/e/1385/injector.simplecastaudio.com/0e1f7bbe-5218-46fb-b4a0-737fddc061f2/episodes/019c5dc8-38c4-4b1a-9049-adfe73dfbaaf/audio/128/default.mp3?aid=rss_feed&awCollectionId=0e1f7bbe-5218-46fb-b4a0-737fddc061f2&awEpisodeId=019c5dc8-38c4-4b1a-9049-adfe73dfbaaf&feed=wsnMIVIk",
+     "date": "2026-10-16",
+     "duration": 4382,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/1c/a1/d5/1ca1d598-a9bd-577d-0fb7-1bb9c1c50e23/mza_5899010474463591301.jpeg/600x600bb.jpg",
+     "desc": "Hosts Fran Chismar and Tom Knezick are back with a brand new episode of The Buzz. Tom and Fran follow up with good news about state of native plants and the work that still needs to be done. We have some book news!\u00a0 \u201cThat\u2019s Hot\u201d pits East Coast vs West Coast.\u00a0 \u201cThis or That\u201d asks if money and location are key to biodiversity. We are giving listener shoutouts \u2013 Lots of them!\u00a0 Make sure you stay for",
+     "collectionId": 1500442697
+    },
+    {
+     "id": "it-1000714052770",
+     "title": "Ep. 531 - Native Plants Feed Ecosystems",
+     "show": "In Defense of Plants Podcast",
+     "url": "https://pscrb.fm/rss/p/mgln.ai/e/211/tracking.swap.fm/track/DDpKyBoLcUzWnd6SSG7L/rss.art19.com/episodes/0ff3dda3-624e-4a9c-9492-73570a371542.mp3?rss_browser=BAhJIglpVE1TBjoGRVQ%3D--4577cbcc3cc5282be318e551563630a2c5c2f06f",
+     "date": "2025-06-22",
+     "duration": 3939,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c6/dc/11/c6dc1186-1268-9d46-b5eb-39e736dcc5b8/mza_4087839940374215240.jpeg/600x600bb.jpg",
+     "desc": "This episode explores the nuances of why it is so important to plant native plants. Native plants are the cornerstone of nearly every ecosystem on Earth because they are both food and habitat wrapped into one. Join me and Dr. Desir\u00e9e Narango as we explore how native plants feed ecosystems. This episode was produced in part by Dana, Sarah, Lauren, Strych Mind, Linda, Sylvan, Austin, Sarah, Ethan, E",
+     "collectionId": 1245995247
+    },
+    {
+     "id": "it-1000725800387",
+     "title": "Invasive Species! What they are, and why they suck.",
+     "show": "SeedPod",
+     "url": "https://anchor.fm/s/10817e518/podcast/play/108088402/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-8-10%2F87892cb5-92c0-d89d-c39b-4cb5176df726.mp3",
+     "date": "2025-09-09",
+     "duration": 6554,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/fb/d6/1a/fbd61a6d-3090-faf8-0748-060415888bb0/mza_5025823025925307914.jpg/600x600bb.jpg",
+     "desc": "In this episode, we talk about the bane of natural resources managers everywhere: invasive species. We cover the definition of an invasive species, what makes them so good at invading, and broadly how to treat them. There's also a fair amount of ranting and even a little bit of despair! But hey, it's not all bad. Invasive species mean job security for folks like us!\n\nHave a question or a topic you",
+     "collectionId": 1832742461
+    },
+    {
+     "id": "it-1000773844331",
+     "title": "Let Nature Be Your Garden Designer",
+     "show": "Growing Joy with Plants - Wellness Rooted in Nature, Houseplants, Gardening and Plant Care",
+     "url": "https://injector.simplecastaudio.com/9b8be844-cd37-4def-b694-8a38be1f7215/episodes/cc59d8b0-b843-497b-9b05-c6f7d8635ac2/audio/128/default.mp3?aid=rss_feed&awCollectionId=9b8be844-cd37-4def-b694-8a38be1f7215&awEpisodeId=cc59d8b0-b843-497b-9b05-c6f7d8635ac2&feed=a4toMiCB",
+     "date": "2026-06-23",
+     "duration": 2832,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/6d/61/24/6d61247a-59de-f5c2-45c6-460d8ab883a1/mza_10409544039042746681.jpg/600x600bb.jpg",
+     "desc": "What if we don't design or control our gardens, but instead collaborate with them? I moved from the lush woods of Zone 5B to a front yard full of sand in Zone 10B Florida and felt like I had no control over my garden design. It was frustrating! So I sat down with Evan Meyer of Bloedel Reserve, a 140-acre garden and wild lands complex on Bainbridge Island just outside of Seattle, to help me feel mo",
+     "collectionId": 1313519159
+    },
+    {
+     "id": "it-1000799839533",
+     "title": "Episode 793: Felicia Reid of Good Friend Ecological Gardens left behind her career as a New York lawyer to design gardens and arrange flowers \u2013 changing her life and others in the process",
+     "show": "Slow Flowers Podcast",
+     "url": "https://media.blubrry.com/1468976/content.blubrry.com/1468976/Episode_793_Felicia_Reid_of_Good_Friend_Ecological_Gardens_left_behind_her_career_as_a_New_York_lawyer_to_design_gardens_and_arrange_flowers.mp3",
+     "date": "2026-11-04",
+     "duration": 3946,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/82/2d/61/822d615c-4737-60c8-78b7-9da7616ca745/mza_3745582206734567454.jpg/600x600bb.jpg",
+     "desc": "https://youtu.be/1p0Ekb4zB1w?si=PTlw6aJrCNf0q8ef\n\n\n\n\nAfter over a decade as an attorney, Felicia Reid became a garden developer and designer. Her approach to gardens and gardening is about being a \u2018good friend\u2019\u2014 to both people and planet, so it\u2019s fitting that her business is named Good Friend Ecological Gardens. Back in 2015, Felicia was a legislative attorney in housing, agriculture, and consumer",
+     "collectionId": 678096907
+    },
+    {
+     "id": "it-1000753402447",
+     "title": "Public Service: John Little's UK-based Grass Roof Co",
+     "show": "Cultivating Place",
+     "url": "https://feedpress.me/link/14945/17293977/2278127321-user-179107226-public-service-john-littles-uk-based.mp3",
+     "date": "2026-03-05",
+     "duration": 3362,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f2/3b/bc/f23bbc03-5406-e38f-d3d3-2c07b332feb8/mza_13082764353758339855.jpeg/600x600bb.jpg",
+     "desc": "This week on\u00a0Cultivating Place, host Ben Futa is in conversation with\u00a0John Little,\u00a0an ecological designer and public horticulture advocate living and working in the UK. His firm, the Grass Roof Company, launched in 1998. \n\nEver since, they have been expanding and broadening ideas around public plantings, habitat, and those who care for them.\u00a0John's not-for-profit,\u00a0Care, Not Capital, is training th",
+     "collectionId": 1116782774
+    }
+   ]
+  },
+  {
+   "title": "Brain health & longevity",
+   "episodes": [
+    {
+     "id": "it-1000715275334",
+     "title": "The Earliest Clues: How Genetic Populations Illuminate the Path to Alzheimer\u2019s Prevention",
+     "show": "The Alzheimer's Research Podcast",
+     "url": "https://media.transistor.fm/df567a4c/af3aa26a.mp3",
+     "date": "2025-07-01",
+     "duration": 2773,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/52/14/04/521404cb-4e71-20eb-9b0d-8b7684252513/mza_11894377552842796835.jpg/600x600bb.jpg",
+     "desc": "Whether he\u2019s leading a clinical trial or advising film and television writers on accurate portrayals of Alzheimer\u2019s, Dr. Michael Rafii knows that clear, accessible communication matters. In this episode, Dr. Rafii joins the podcast to discuss his work as Medical Director of ATRI and Director of the Medical Safety Unit of ACTC. He shares a fascinating overview of his clinical research around develo",
+     "collectionId": 1797606005
+    },
+    {
+     "id": "it-1000792867687",
+     "title": "Ep. 13 Does ADHD Increase Your Risk of Alzheimer's? What the Research Actually Says",
+     "show": "Race Against Mind: An Alzheimer's Prevention Investigation",
+     "url": "https://api.riverside.com/hosting-analytics/media/9bcb105d2c2a3b98cc6bfe4e8f76188443c1fc73d79587e58eba1f5483bfd4ca/eyJlcGlzb2RlSWQiOiJiZmFkODk3Zi1iNjMxLTQyMzUtYTY3Yi1iZjVjZWI2YzVjYWMiLCJwb2RjYXN0SWQiOiIzYzlkNzlhZi01NGJjLTQ5OTEtODk3OC0zMDFmNzY3ODIyNjMiLCJhY2NvdW50SWQiOiI2OWNlYzc2YmQ2N2JlODBlMzA1OTE5MjAiLCJwYXRoIjoibWVkaWEvY2xpcHMvNmFiZmRlMjkwODg0Y2ZlMDlhMzZjZDIzL3NhcmFoLWt1aG5zLXN0dWRpby1Hd0NRMC0yMDI2LTEwLTJfXzE2LTM5LTUubXAzIn0=.mp3",
+     "date": "2026-10-02",
+     "duration": 1526,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c9/ea/d5/c9ead53f-9477-fb9e-32de-b0637400278c/mza_10453015925387527876.png/600x600bb.jpg",
+     "desc": "Does ADHD increase your risk of Alzheimer's disease, or dementia more broadly? This episode breaks down what the research actually shows, including major cohort studies from Taiwan and Israel, a 2026 meta-analysis, the APOE4 gene, and the locus coeruleus as a possible shared brain mechanism. I also share my own 20-year history with ADHD medication, including a study I badly misread and why I event",
+     "collectionId": 1895405705
+    },
+    {
+     "id": "it-1000782949282",
+     "title": "Reflecting on 25 Years of the Wisconsin Registry for Alzheimer\u2019s Prevention",
+     "show": "Dementia Matters",
+     "url": "https://mcdn.podbean.com/mf/web/qhapabr9p5s457ja/wrapAudio.mp3",
+     "date": "2026-08-12",
+     "duration": 2154,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/7f/1c/10/7f1c1029-7cba-96ba-ea4c-eec4085e7dc2/mza_14048182350758408352.png/600x600bb.jpg",
+     "desc": "Twenty-five years ago, a single participant enrolled in what would become the Wisconsin Registry for Alzheimer's Prevention (WRAP), now one of the largest and longest-running studies of Alzheimer's risk in the world. To celebrate this milestone, we\u2019re joined by Dr. Mark Sager, who co-founded WRAP, along with current multi-principal investigators Dr. Sterling Johnson and Dr. Jessica Caldwell, to di",
+     "collectionId": 1292353638
+    },
+    {
+     "id": "it-1000791707482",
+     "title": "Best Diet for Alzheimer's Prevention: MIND, Mediterranean & Asian Diets",
+     "show": "The Longevity Podcast: Alzheimer's and Brain Health Research",
+     "url": "https://www.buzzsprout.com/1856796/episodes/19865801-best-diet-for-alzheimer-s-prevention-mind-mediterranean-asian-diets.mp3",
+     "date": "2026-09-26",
+     "duration": 3162,
+     "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9b/0c/d6/9b0cd672-3709-e403-a083-bb7a729b9279/mza_10152406030064887753.jpg/600x600bb.jpg",
+     "desc": "Send us Fan Mail\nDoes what you eat shape your risk of Alzheimer's disease, and does the answer change between Eastern and Western diets? This episode digs into a 2026 review in the Journal of Prevention of Alzheimer's Disease that compares dietary patterns across East and West, including the Mediterranean and MIND diets and traditional Asian eating patterns, and what the evidence says about future",
+     "collectionId": 1590490542
+    }
+   ]
+  }
+ ],
+ "chips": [
+  "humanoid robot hands",
+  "Part 108 drones",
+  "emerging fund managers",
+  "speech in noise",
+  "journal club",
+  "co-branded credit cards",
+  "native prairie",
+  "learn Japanese"
+ ]
+}

@@ -257,7 +257,7 @@ $$('.segbtn').forEach(b => b.onclick = () => { $$('.segbtn').forEach(x => x.clas
 $('#searchForm').onsubmit = e => { e.preventDefault(); search(); };
 const itEp = r => ({ id: 'it-' + r.trackId, title: r.trackName, show: r.collectionName, url: r.episodeUrl, date: (r.releaseDate || '').slice(0, 10), duration: Math.round((r.trackTimeMillis || 0) / 1000), art: r.artworkUrl600 || r.artworkUrl160 || r.artworkUrl60, desc: r.description || r.shortDescription || '', collectionId: r.collectionId });
 async function search() {
-  const term = $('#searchInput').value.trim(); if (!term) return;
+  const term = $('#searchInput').value.trim(); if (!term) return; $('#discoverHome').classList.add('hidden');
   $('#showHeader').innerHTML = ''; const ul = $('#results'); ul.innerHTML = '<p class="empty">Searching…</p>';
   const u = 'https://itunes.apple.com/search?media=podcast&limit=40&term=' + encodeURIComponent(term) + (mode === 'episodes' ? '&entity=podcastEpisode' : '');
   try {
@@ -279,6 +279,7 @@ async function search() {
   } catch (e) { ul.innerHTML = '<p class="empty">Search failed. Check your connection.</p>'; }
 }
 async function openShow(show) {
+  $('#discoverHome').classList.add('hidden');
   const ul = $('#results'); ul.innerHTML = '<p class="empty">Loading episodes…</p>';
   const subbed = S.subs.some(s => s.id == show.id);
   $('#showHeader').innerHTML = `<div class="pl"><div class="row between"><div><h3>${esc(show.title)}</h3><div class="sub">${esc(show.artist || '')}</div></div><button id="subBtn" class="pill ${subbed ? '' : 'strong'}">${subbed ? 'Following' : 'Follow'}</button></div></div>`;
@@ -290,6 +291,17 @@ async function openShow(show) {
     bindList(ul, eps, stdHandlers);
   } catch { ul.innerHTML = '<p class="empty">Couldn\'t load episodes.</p>'; }
 }
+
+// ---------- Discover home: Hark's picks ----------
+async function loadDiscover() {
+  let d; try { d = await (await fetch('discover.json?t=' + Date.now(), { cache: 'no-store' })).json(); localStorage.setItem('listen.disc', JSON.stringify(d)); } catch { try { d = JSON.parse(localStorage.getItem('listen.disc') || 'null'); } catch {} }
+  if (!d) return;
+  $('#chips').innerHTML = (d.chips || []).map(c => `<button class="pill chip">${esc(c)}</button>`).join('');
+  $('#chips').querySelectorAll('.chip').forEach(b => b.onclick = () => { $('#searchInput').value = b.textContent; search(); });
+  $('#discRows').innerHTML = d.rows.map((r, i) => `<h3 class="rowtitle">${esc(r.title)}</h3><ul class="list" id="dr-${i}">${r.episodes.map(e => itemHTML(e, stdActs)).join('')}</ul>`).join('');
+  d.rows.forEach((r, i) => bindList($('#dr-' + i), r.episodes, stdHandlers));
+}
+$('#searchInput').addEventListener('input', () => { if (!$('#searchInput').value.trim()) { $('#results').innerHTML = ''; $('#showHeader').innerHTML = ''; $('#discoverHome').classList.remove('hidden'); } });
 
 // ---------- Notes + daily/weekly learnings ----------
 function addNote(text, kind = 'note', answer = '') {
@@ -441,7 +453,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && (S
 renderAwake(); if (S.settings.awake) lockOn();
 
 // ---------- boot ----------
-renderNow(); renderBack(); loadPlaylists();
+renderNow(); renderBack(); loadPlaylists(); loadDiscover();
 if (S.current) { srcFor(S.current).then(u => { audio.src = u; audio.addEventListener('loadedmetadata', () => { audio.currentTime = posOf(S.current); renderTime(); }, { once: true }); setMedia(S.current); audio.playbackRate = S.settings.speed || 1; }).catch(() => {}); }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

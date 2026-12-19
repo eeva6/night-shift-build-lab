@@ -51,3 +51,7 @@ input[type=search],input:not([type]),input[type=number],input[type=password]{fle
 .tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0c0d0e;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs button{flex:1;background:none;border:0;color:var(--mut);padding:16px 0;font-size:0.938rem;cursor:pointer}
 .tabs button.on{color:var(--acc);font-weight:600}
+
+.rowtitle{font-size:1.06rem;margin:18px 0 2px}
+.chip{margin:2px 0}
+#chips{margin:4px 0 6px}
