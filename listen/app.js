@@ -73,6 +73,7 @@ async function playEpisode(ep, opts = {}) {
   const go = () => { try { if (resumeAt > 1) audio.currentTime = resumeAt; } catch {} };
   audio.addEventListener('loadedmetadata', go, { once: true });
   wantPlaying = opts.autoplay !== false;
+  if (wantPlaying) $('#tCur').textContent = 'Loading…';
   if (wantPlaying) audio.play().catch(() => { wantPlaying = false; renderPlay(); });
   setMedia(ep);
 }
@@ -212,7 +213,7 @@ function renderHistory() {
   const rows = Object.values(S.history).filter(h => h.ep).sort((a, b) => b.last - a.last)
     .filter(h => !q || (h.ep.title + ' ' + h.ep.show + ' ' + h.ep.desc).toLowerCase().includes(q));
   const ul = $('#histList');
-  ul.innerHTML = rows.map(h => itemHTML(Object.assign({}, h.ep, { date: new Date(h.last).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) }), `<button data-act="q">＋</button><button data-act="rm">✕</button>`)).join('') || '<p class="empty">Nothing yet.</p>';
+  ul.innerHTML = rows.map(h => itemHTML(Object.assign({}, h.ep, { show: new Date(h.last).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + (h.done ? '' : ' · at ' + fmt(h.pos)) + ' · ' + h.ep.show, date: '', duration: 0 }), `<button data-act="q">＋</button><button data-act="rm">✕</button>`)).join('') || '<p class="empty">Nothing yet.</p>';
   bindList(ul, rows.map(h => h.ep), { play: stdHandlers.play, q: stdHandlers.q, rm: ep => { delete S.history[ep.id]; save(); renderHistory(); } });
 }
 $('#histSearch').oninput = renderHistory;
@@ -262,7 +263,12 @@ async function search() {
   try {
     const j = await (await fetch(u)).json();
     if (mode === 'episodes') {
-      const eps = j.results.filter(r => r.episodeUrl).map(itEp).sort((a, b) => b.date.localeCompare(a.date));
+      const words = term.toLowerCase().split(/\s+/).filter(w => w.length > 2);
+      const seenIds = new Set();
+      const eps = j.results.filter(r => r.episodeUrl).map(itEp).filter(e => { if (seenIds.has(e.id) || seenIds.has(e.url)) return false; seenIds.add(e.id); seenIds.add(e.url); return true; })
+        .map(e => { const hay = (e.title + ' ' + e.show + ' ' + e.desc).toLowerCase(); e._score = words.filter(w => hay.includes(w)).length; return e; })
+        .filter(e => !words.length || e._score >= Math.min(2, words.length))
+        .sort((a, b) => b._score - a._score || b.date.localeCompare(a.date));
       ul.innerHTML = eps.map(e => itemHTML(e, stdActs)).join('') || '<p class="empty">No episodes found.</p>';
       bindList(ul, eps, stdHandlers);
     } else {
