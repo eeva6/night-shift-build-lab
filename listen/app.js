@@ -14,6 +14,23 @@ try { S = Object.assign(blank, JSON.parse(localStorage.getItem(KEY) || '{}')); }
 S.settings = Object.assign({}, blank.settings, S.settings || {});
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 
+// ---------- lenses (personas): each learns only from its own listening ----------
+if (!S.lenses) {
+  S.lenses = [{ id: 'work', name: 'Work' }, { id: 'personal', name: 'Personal' }, { id: 'private', name: 'Private', private: true }];
+  Object.values(S.history).forEach(h => { if (!h.lens) h.lens = 'work'; });
+  S.notes.forEach(n => { if (!n.lens) n.lens = 'work'; });
+  S.subs.forEach(x => { if (!x.lens) x.lens = 'work'; });
+  S.files.forEach(x => { if (!x.lens) x.lens = 'work'; });
+}
+const lensById = id => S.lenses.find(l => l.id === id);
+const isPrivate = id => !!(lensById(id) || {}).private;
+// Never reopen straight into a private lens.
+if (!S.lens || isPrivate(S.lens)) S.lens = 'work';
+const tagLens = () => S.lens === 'mix' ? 'personal' : S.lens;
+const inLens = id => { id = id || 'work'; return S.lens === 'mix' ? !isPrivate(id) : id === S.lens; };
+const lensName = id => id === 'mix' ? 'Mix' : (lensById(id) || {}).name || id;
+
+
 // ---------- IndexedDB for imported audio ----------
 const idb = new Promise((res, rej) => {
   const r = indexedDB.open('listen-files', 1);
@@ -30,7 +47,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const strip = h => { const d = document.createElement('div'); d.innerHTML = h || ''; return d.textContent.trim(); };
 const today = () => new Date().toISOString().slice(0, 10);
 const posOf = ep => (S.history[ep.id] && S.history[ep.id].pos) || 0;
-const epMin = ep => ({ id: ep.id, title: ep.title, show: ep.show, url: ep.url || '', fileKey: ep.fileKey || '', art: ep.art || '', duration: ep.duration || 0, date: ep.date || '', desc: (ep.desc || '').slice(0, 1200), collectionId: ep.collectionId || null });
+const epMin = ep => ({ id: ep.id, title: ep.title, show: ep.show, url: ep.url || '', fileKey: ep.fileKey || '', art: ep.art || '', duration: ep.duration || 0, date: ep.date || '', desc: (ep.desc || '').slice(0, 1200), collectionId: ep.collectionId || null, lens: ep.lens || (S.history[ep.id] && S.history[ep.id].lens) || undefined });
 const toast = msg => { const v = $('#voiceStatus'); v.textContent = msg; v.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(() => { if (!listening) v.classList.add('hidden'); else v.textContent = listenLabel(); }, 3500); };
 
 // ---------- tabs ----------
@@ -79,7 +96,8 @@ async function playEpisode(ep, opts = {}) {
 }
 
 function touchHistory(ep) {
-  const h = S.history[ep.id] || { pos: 0, done: false };
+  const h = S.history[ep.id] || { pos: 0, done: false, lens: ep.lens || tagLens() };
+  if (!h.lens) h.lens = ep.lens || tagLens();
   S.history[ep.id] = Object.assign(h, { ep: epMin(ep), last: Date.now() });
 }
 function recordPos(force) {
@@ -128,8 +146,9 @@ window.addEventListener('pagehide', () => recordPos(true));
 function setMedia(ep) {
   if (!('mediaSession' in navigator)) return;
   const ms = navigator.mediaSession;
-  ms.metadata = new MediaMetadata({ title: ep.title, artist: ep.show || '', album: 'Listen',
-    artwork: [{ src: ep.art || new URL('icon-512.png', location.href).href, sizes: '512x512', type: 'image/png' }] });
+  const priv = isPrivate(ep.lens);
+  ms.metadata = new MediaMetadata({ title: priv ? 'Listen' : ep.title, artist: priv ? '' : (ep.show || ''), album: 'Listen',
+    artwork: [{ src: (!priv && ep.art) || new URL('icon-512.png', location.href).href, sizes: '512x512', type: 'image/png' }] });
   const set = (a, f) => { try { ms.setActionHandler(a, f); } catch {} };
   set('play', () => { wantPlaying = true; audio.play(); });
   set('pause', () => { wantPlaying = false; audio.pause(); });
@@ -142,8 +161,10 @@ function setMedia(ep) {
 }
 
 // ---------- now playing UI ----------
+const masked = ep => ep && isPrivate(ep.lens) && !isPrivate(S.lens);
 function renderNow() {
-  const ep = S.current;
+  let ep = S.current;
+  if (masked(ep)) ep = { title: 'Private episode', show: 'Switch to ' + lensName(ep.lens) + ' to see it', art: '', desc: '' };
   $('#npArt').src = (ep && ep.art) || 'icon-512.png';
   $('#npShow').textContent = ep ? ep.show : 'Nothing playing';
   $('#npTitle').textContent = ep ? ep.title : 'Pick something from For You, Discover, or History.';
@@ -176,7 +197,7 @@ $('#askBtn').onclick = () => { const t = prompt('Ask about this episode:'); if (
 function renderBack() {
   const b = S.backStack[0];
   $('#backBanner').classList.toggle('hidden', !b);
-  if (b) $('#backText').textContent = `Was playing: ${b.ep.title} · ${fmt(b.pos)}`;
+  if (b) $('#backText').textContent = `Was playing: ${masked(b.ep) ? 'a private episode' : b.ep.title} · ${fmt(b.pos)}`;
 }
 $('#backBtn').onclick = goBack;
 
@@ -198,15 +219,17 @@ function bindList(ul, eps, handlers) {
     (handlers[act] || (() => {}))(ep, li);
   };
 }
-const addQ = (ep, front) => { S.queue = S.queue.filter(q => q.id !== ep.id); front ? S.queue.unshift(epMin(ep)) : S.queue.push(epMin(ep)); save(); toast(front ? 'Playing next' : 'Added to queue'); };
+const addQ = (ep, front) => { S.queue = S.queue.filter(q => q.id !== ep.id); const m = epMin(ep); if (!m.lens) m.lens = tagLens(); front ? S.queue.unshift(m) : S.queue.push(m); save(); toast(front ? 'Playing next' : 'Added to queue'); };
 const stdActs = `<button data-act="next" title="Play next">⤴</button><button data-act="q" title="Add to queue">＋</button>`;
 const stdHandlers = { play: ep => { playEpisode(ep); showTab('now'); }, q: ep => addQ(ep), next: ep => addQ(ep, true) };
 
 function renderQueue() {
   const ul = $('#queueList');
-  ul.innerHTML = S.queue.map(ep => itemHTML(ep, `<button data-act="up">↑</button><button data-act="rm">✕</button>`)).join('');
-  $('#queueEmpty').classList.toggle('hidden', S.queue.length > 0);
-  bindList(ul, S.queue, {
+  const vis = S.queue.filter(q => inLens(q.lens)); const hidden = S.queue.length - vis.length;
+  ul.innerHTML = vis.map(ep => itemHTML(ep, `<button data-act="up">↑</button><button data-act="rm">✕</button>`)).join('');
+  $('#queueEmpty').classList.toggle('hidden', vis.length > 0);
+  if (hidden) ul.innerHTML += `<p class="empty">${hidden} more from other lenses.</p>`;
+  bindList(ul, vis, {
     play: ep => { playEpisode(ep); showTab('now'); },
     up: ep => { const i = S.queue.findIndex(q => q.id === ep.id); if (i > 0) { [S.queue[i - 1], S.queue[i]] = [S.queue[i], S.queue[i - 1]]; save(); renderQueue(); } },
     rm: ep => { S.queue = S.queue.filter(q => q.id !== ep.id); save(); renderQueue(); }
@@ -216,11 +239,11 @@ $('#clearQueue').onclick = () => { if (confirm('Clear the queue?')) { S.queue = 
 
 function renderHistory() {
   const q = $('#histSearch').value.toLowerCase();
-  const rows = Object.values(S.history).filter(h => h.ep).sort((a, b) => b.last - a.last)
+  const rows = Object.values(S.history).filter(h => h.ep && inLens(h.lens)).sort((a, b) => b.last - a.last)
     .filter(h => !q || (h.ep.title + ' ' + h.ep.show + ' ' + h.ep.desc).toLowerCase().includes(q));
   const ul = $('#histList');
-  ul.innerHTML = rows.map(h => itemHTML(Object.assign({}, h.ep, { show: new Date(h.last).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + (h.done ? '' : ' · at ' + fmt(h.pos)) + ' · ' + h.ep.show, date: '', duration: 0 }), `<button data-act="q">＋</button><button data-act="rm">✕</button>`)).join('') || '<p class="empty">Nothing yet.</p>';
-  bindList(ul, rows.map(h => h.ep), { play: stdHandlers.play, q: stdHandlers.q, rm: ep => { delete S.history[ep.id]; save(); renderHistory(); } });
+  ul.innerHTML = rows.map(h => itemHTML(Object.assign({}, h.ep, { show: new Date(h.last).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + (h.done ? '' : ' · at ' + fmt(h.pos)) + ' · ' + h.ep.show, date: '', duration: 0 }), `<button data-act="mv" title="Move to another lens">⇄</button><button data-act="q">＋</button><button data-act="rm">✕</button>`)).join('') || '<p class="empty">Nothing yet in ' + esc(lensName(S.lens)) + '.</p>';
+  bindList(ul, rows.map(h => h.ep), { play: stdHandlers.play, q: stdHandlers.q, mv: ep => moveLens(S.history[ep.id], renderHistory), rm: ep => { delete S.history[ep.id]; save(); renderHistory(); } });
 }
 $('#histSearch').oninput = renderHistory;
 
@@ -233,15 +256,17 @@ async function loadPlaylists() {
 }
 function renderForYou() {
   const box = $('#playlists');
-  box.innerHTML = playlists.map((p, i) => `<div class="pl"><div class="row between"><div><h3>${esc(p.title)}</h3><div class="sub">${esc(p.why || '')} · ${p.episodes.length} episodes</div></div>
-    <button class="pill strong" data-pl="${i}">Queue all</button></div><ul class="list" id="pl-${i}">${p.episodes.map(e => itemHTML(e, stdActs)).join('')}</ul></div>`).join('') || '<p class="empty">Hark hasn\'t built playlists yet.</p>';
-  playlists.forEach((p, i) => bindList($('#pl-' + i), p.episodes, stdHandlers));
+  box.innerHTML = playlists.map((p, i) => !inLens(p.lens || 'work') ? '' : `<div class="pl"><div class="row between"><div><h3>${esc(p.title)}</h3><div class="sub">${esc(p.why || '')} · ${p.episodes.length} episodes</div></div>
+    <button class="pill strong" data-pl="${i}">Queue all</button></div><ul class="list" id="pl-${i}">${p.episodes.map(e => itemHTML(e, stdActs)).join('')}</ul></div>`).join('') || '';
+  if (!box.innerHTML.trim()) box.innerHTML = '<p class="empty">No Hark playlists in ' + esc(lensName(S.lens)) + ' yet. They build from what you play here.</p>';
+  playlists.forEach((p, i) => inLens(p.lens || 'work') && bindList($('#pl-' + i), p.episodes, stdHandlers));
   box.querySelectorAll('[data-pl]').forEach(b => b.onclick = () => { playlists[+b.dataset.pl].episodes.forEach(e => addQ(e)); toast('Playlist queued'); });
   const fl = $('#filesList');
-  fl.innerHTML = S.files.map(e => itemHTML(e, `<button data-act="q">＋</button><button data-act="rm">✕</button>`)).join('');
-  bindList(fl, S.files, { play: stdHandlers.play, q: stdHandlers.q, rm: async ep => { if (!confirm('Remove this file from the device?')) return; await idbDel(ep.fileKey); S.files = S.files.filter(f => f.id !== ep.id); save(); renderForYou(); } });
+  const files = S.files.filter(f => inLens(f.lens));
+  fl.innerHTML = files.map(e => itemHTML(e, `<button data-act="q">＋</button><button data-act="rm">✕</button>`)).join('');
+  bindList(fl, files, { play: stdHandlers.play, q: stdHandlers.q, rm: async ep => { if (!confirm('Remove this file from the device?')) return; await idbDel(ep.fileKey); S.files = S.files.filter(f => f.id !== ep.id); save(); renderForYou(); } });
   const sl = $('#subsList');
-  sl.innerHTML = S.subs.map(s => `<li class="item"><img src="${esc(s.art)}" alt=""><div class="meta" data-sub="${s.id}"><div class="t">${esc(s.title)}</div><div class="s">${esc(s.artist || '')}</div></div><div class="acts"><button data-unsub="${s.id}">✕</button></div></li>`).join('') || '<p class="empty">Follow shows from Discover.</p>';
+  sl.innerHTML = S.subs.filter(x => inLens(x.lens)).map(s => `<li class="item"><img src="${esc(s.art)}" alt=""><div class="meta" data-sub="${s.id}"><div class="t">${esc(s.title)}</div><div class="s">${esc(s.artist || '')}</div></div><div class="acts"><button data-unsub="${s.id}">✕</button></div></li>`).join('') || '<p class="empty">Follow shows from Discover.</p>';
   sl.querySelectorAll('[data-sub]').forEach(m => m.onclick = () => { showTab('discover'); openShow(S.subs.find(s => s.id == m.dataset.sub)); });
   sl.querySelectorAll('[data-unsub]').forEach(b => b.onclick = () => { S.subs = S.subs.filter(s => s.id != b.dataset.unsub); save(); renderForYou(); });
 }
@@ -249,7 +274,7 @@ $('#fileInput').onchange = async e => {
   for (const f of e.target.files) {
     const id = 'file-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
     await idbPut(id, f);
-    const ep = { id, fileKey: id, title: f.name.replace(/\.[a-z0-9]+$/i, '').replace(/[-_]/g, ' '), show: 'My files', date: today(), art: '' };
+    const ep = { id, lens: tagLens(), fileKey: id, title: f.name.replace(/\.[a-z0-9]+$/i, '').replace(/[-_]/g, ' '), show: 'My files', date: today(), art: '' };
     const dur = await new Promise(res => { const a = new Audio(); a.preload = 'metadata'; a.onloadedmetadata = () => res(a.duration); a.onerror = () => res(0); a.src = URL.createObjectURL(f); });
     ep.duration = Math.round(dur || 0);
     S.files.unshift(ep);
@@ -289,7 +314,7 @@ async function openShow(show) {
   const ul = $('#results'); ul.innerHTML = '<p class="empty">Loading episodes…</p>';
   const subbed = S.subs.some(s => s.id == show.id);
   $('#showHeader').innerHTML = `<div class="pl"><div class="row between"><div><h3>${esc(show.title)}</h3><div class="sub">${esc(show.artist || '')}</div></div><button id="subBtn" class="pill ${subbed ? '' : 'strong'}">${subbed ? 'Following' : 'Follow'}</button></div></div>`;
-  $('#subBtn').onclick = () => { if (S.subs.some(s => s.id == show.id)) S.subs = S.subs.filter(s => s.id != show.id); else S.subs.push(show); save(); openShow(show); };
+  $('#subBtn').onclick = () => { if (S.subs.some(s => s.id == show.id)) S.subs = S.subs.filter(s => s.id != show.id); else S.subs.push(Object.assign({}, show, { lens: tagLens() })); save(); openShow(show); };
   try {
     const j = await (await fetch(`https://itunes.apple.com/lookup?id=${show.id}&media=podcast&entity=podcastEpisode&limit=60`)).json();
     const eps = j.results.filter(r => r.wrapperType === 'podcastEpisode' && r.episodeUrl).map(itEp);
@@ -304,15 +329,16 @@ async function loadDiscover() {
   if (!d) return;
   $('#chips').innerHTML = (d.chips || []).map(c => `<button class="pill chip">${esc(c)}</button>`).join('');
   $('#chips').querySelectorAll('.chip').forEach(b => b.onclick = () => { $('#searchInput').value = b.textContent; search(); });
-  $('#discRows').innerHTML = d.rows.map((r, i) => `<h3 class="rowtitle">${esc(r.title)}</h3><ul class="list" id="dr-${i}">${r.episodes.map(e => itemHTML(e, stdActs)).join('')}</ul>`).join('');
-  d.rows.forEach((r, i) => bindList($('#dr-' + i), r.episodes, stdHandlers));
+  window._disc = d; $('#discRows').innerHTML = d.rows.map((r, i) => !inLens(r.lens || 'work') ? '' : `<h3 class="rowtitle">${esc(r.title)}</h3><ul class="list" id="dr-${i}">${r.episodes.map(e => itemHTML(e, stdActs)).join('')}</ul>`).join('');
+  d.rows.forEach((r, i) => inLens(r.lens || 'work') && bindList($('#dr-' + i), r.episodes, stdHandlers));
+  if (!$('#discRows').innerHTML.trim()) $('#discRows').innerHTML = '<p class="empty">Search anything. Picks for ' + esc(lensName(S.lens)) + ' build from what you play here.</p>';
 }
 $('#searchInput').addEventListener('input', () => { if (!$('#searchInput').value.trim()) { $('#results').innerHTML = ''; $('#showHeader').innerHTML = ''; $('#discoverHome').classList.remove('hidden'); } });
 
 // ---------- Notes + daily/weekly learnings ----------
 function addNote(text, kind = 'note', answer = '') {
   const ep = S.current;
-  const n = { id: Date.now(), ts: Date.now(), kind, text: (text || '').trim(), answer, pos: audio.currentTime || 0,
+  const n = { id: Date.now(), ts: Date.now(), lens: (ep && ep.lens) || tagLens(), kind, text: (text || '').trim(), answer, pos: audio.currentTime || 0,
     ep: ep ? { id: ep.id, title: ep.title, show: ep.show } : null };
   S.notes.unshift(n); save(); toast(kind === 'question' ? 'Question saved' : 'Note saved at ' + fmt(n.pos));
   if ($('#tab-notes').classList.contains('active')) renderNotes();
@@ -320,7 +346,7 @@ function addNote(text, kind = 'note', answer = '') {
 }
 function renderNotes() {
   const box = $('#notesList'); let html = '', day = '';
-  for (const n of S.notes) {
+  for (const n of S.notes.filter(x => inLens(x.lens))) {
     const d = new Date(n.ts).toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' });
     if (d !== day) { html += `<div class="day">${esc(d)}</div>`; day = d; }
     html += `<div class="note" data-n="${n.id}"><div class="s">${n.ep ? esc(n.ep.show + ' — ' + n.ep.title) + ' · ' + fmt(n.pos) : ''}</div>
@@ -338,8 +364,8 @@ function renderNotes() {
 }
 function digest(days) {
   const since = Date.now() - days * 864e5;
-  const notes = S.notes.filter(n => n.ts >= since).reverse();
-  const played = Object.values(S.history).filter(h => h.last >= since && h.ep);
+  const notes = S.notes.filter(n => n.ts >= since && inLens(n.lens) && !isPrivate(n.lens)).reverse();
+  const played = Object.values(S.history).filter(h => h.last >= since && h.ep && inLens(h.lens) && !isPrivate(h.lens));
   let t = `${days === 1 ? "Today's" : "This week's"} listening notes\n\n`;
   if (played.length) t += 'Listened to:\n' + played.map(h => `• ${h.ep.show} — ${h.ep.title}${h.done ? '' : ` (to ${fmt(h.pos)})`}`).join('\n') + '\n\n';
   const by = {}; notes.forEach(n => { const k = n.ep ? `${n.ep.show} — ${n.ep.title}` : 'General'; (by[k] = by[k] || []).push(n); });
@@ -464,6 +490,36 @@ function renderAwake() { $('#awakeBtn').setAttribute('aria-pressed', S.settings.
 $('#awakeBtn').onclick = async () => { S.settings.awake = !S.settings.awake; save(); renderAwake(); if (S.settings.awake) { await lockOn(); toast('Screen stays on while Listen is open'); } else if (wakeLock) { wakeLock.release(); } };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && (S.settings.awake || listening) && !wakeLock) lockOn(); });
 renderAwake(); if (S.settings.awake) lockOn();
+
+// ---------- lens switcher ----------
+function moveLens(item, after) {
+  if (!item) return;
+  const opts = S.lenses.map((l, i) => `${i + 1}. ${l.name}`).join('\n');
+  const pick = prompt(`Move to which lens?\n${opts}`, ''); const l = S.lenses[(+pick || 0) - 1];
+  if (!l) return; item.lens = l.id; if (item.ep) item.ep.lens = l.id;
+  if (S.current && item.ep && S.current.id === item.ep.id) S.current.lens = l.id;
+  S.queue.forEach(q => { if (item.ep && q.id === item.ep.id) q.lens = l.id; });
+  save(); after && after(); toast('Moved to ' + l.name);
+}
+function renderLens() {
+  const box = $('#lensBar');
+  const items = [...S.lenses.map(l => ({ id: l.id, name: l.name + (l.private ? ' 🔒' : '') })), { id: 'mix', name: 'Mix' }];
+  box.innerHTML = items.map(l => `<button class="pill lens" role="radio" aria-checked="${S.lens === l.id}" data-lens="${l.id}">${esc(l.name)}</button>`).join('');
+  box.querySelectorAll('[data-lens]').forEach(b => b.onclick = () => setLens(b.dataset.lens));
+  document.body.classList.toggle('private', isPrivate(S.lens));
+}
+function setLens(id) {
+  S.lens = id; save(); renderLens(); renderNow(); renderBack();
+  const t = $$('.tab.active')[0]; if (t) showTab(t.id.replace('tab-', ''));
+  if (window._disc) loadDiscover();
+  toast(id === 'mix' ? 'Mix: everything except private lenses' : lensName(id) + (isPrivate(id) ? ': kept out of Mix and shares' : ' lens'));
+}
+$('#lensNames').onclick = () => {
+  S.lenses.forEach(l => { const n = prompt(`Name for the "${l.name}" lens`, l.name); if (n && n.trim()) l.name = n.trim().slice(0, 16); });
+  save(); renderLens();
+};
+document.addEventListener('visibilitychange', () => { if (document.hidden && isPrivate(S.lens)) { S.lens = 'work'; save(); renderLens(); renderNow(); } });
+renderLens();
 
 // ---------- boot ----------
 renderNow(); renderBack(); loadPlaylists(); loadDiscover();

@@ -55,3 +55,8 @@ input[type=search],input:not([type]),input[type=number],input[type=password]{fle
 .rowtitle{font-size:1.06rem;margin:18px 0 2px}
 .chip{margin:2px 0}
 #chips{margin:4px 0 6px}
+
+.lensbar{gap:8px;padding:4px 16px 8px;overflow-x:auto;flex-wrap:nowrap}
+.lens{min-height:44px;white-space:nowrap}
+.lens[aria-checked=true]{background:var(--acc);color:#1b1408;border-color:var(--acc);font-weight:600}
+body.private .top h1::after{content:' · Private';color:var(--acc);font-size:.7em}

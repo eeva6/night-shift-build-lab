@@ -12,13 +12,14 @@
 <title>Listen</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="app.css?v=9">
+<link rel="stylesheet" href="app.css?v=10">
 </head>
 <body>
 <header class="top">
   <h1>Listen</h1>
   <div class="row"><button id="awakeBtn" class="pill" aria-pressed="false" title="Keep screen on while this app is open">☀ Screen on</button><button id="voiceBtn" class="pill" aria-pressed="false" title="Talk to Listen: say Hark, then a command or question">🎙 Talk</button></div>
 </header>
+<div id="lensBar" class="row lensbar" role="radiogroup" aria-label="Lens"></div>
 
 <div id="backBanner" class="banner hidden">
   <span id="backText"></span>
@@ -95,6 +96,8 @@
     <div id="notesList"></div>
     <h2>Settings</h2>
     <div class="settings">
+      <label>Lenses <button id="lensNames" type="button" class="pill">Rename lenses</button></label>
+      <p class="sub">Each lens learns only from what you play in it. Private stays out of Mix and shared notes, hides its titles from the lock screen and other lenses, and closes when you leave the app. Move a History item with ⇄.</p>
       <label>Wake word <input id="setWake" value="hark"></label>
       <label>Skip back (sec) <input id="setBack" type="number" value="30"></label>
       <label>Skip forward (sec) <input id="setFwd" type="number" value="30"></label>
@@ -115,6 +118,6 @@
 </nav>
 
 <audio id="audio" preload="auto" playsinline></audio>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
