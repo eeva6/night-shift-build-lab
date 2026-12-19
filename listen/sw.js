@@ -1,5 +1,5 @@
-const C='listen-v4';
-const SHELL=['./','index.html','app.css?v=4','app.js?v=4','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const C='listen-v5';
+const SHELL=['./','index.html','app.css?v=5','app.js?v=5','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim();});
 self.addEventListener('fetch',e=>{

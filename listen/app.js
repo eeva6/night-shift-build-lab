@@ -371,11 +371,11 @@ function startVoice() {
   rec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { stopVoice(); toast('Microphone permission is off.'); } };
   rec.onend = () => { if (listening) setTimeout(() => { try { rec.start(); } catch {} }, 300); };
   try { rec.start(); listening = true; } catch (e) { toast('Could not start the mic.'); return; }
-  $('#voiceBtn').setAttribute('aria-pressed', 'true'); $('#voiceBtn').textContent = '🎙 Hands-free on';
+  $('#voiceBtn').setAttribute('aria-pressed', 'true'); $('#voiceBtn').textContent = '🎙 Listening';
   $('#voiceStatus').textContent = listenLabel(); $('#voiceStatus').classList.remove('hidden');
   if (!wakeLock && typeof lockOn === 'function') lockOn();
 }
-function stopVoice() { listening = false; if (wakeLock && !S.settings.awake) { wakeLock.release(); } try { rec && rec.stop(); } catch {} $('#voiceBtn').setAttribute('aria-pressed', 'false'); $('#voiceBtn').textContent = '🎙 Hands-free off'; $('#voiceStatus').classList.add('hidden'); }
+function stopVoice() { listening = false; if (wakeLock && !S.settings.awake) { wakeLock.release(); } try { rec && rec.stop(); } catch {} $('#voiceBtn').setAttribute('aria-pressed', 'false'); $('#voiceBtn').textContent = '🎙 Talk'; $('#voiceStatus').classList.add('hidden'); }
 $('#voiceBtn').onclick = () => listening ? stopVoice() : startVoice();
 
 function handleSpeech(raw) {
