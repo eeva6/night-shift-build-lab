@@ -12,7 +12,7 @@
 <title>Listen</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="app.css?v=10">
+<link rel="stylesheet" href="app.css?v=11">
 </head>
 <body>
 <header class="top">
@@ -96,7 +96,7 @@
     <div id="notesList"></div>
     <h2>Settings</h2>
     <div class="settings">
-      <label>Lenses <button id="lensNames" type="button" class="pill">Rename lenses</button></label>
+      <label>Lenses <button id="lensNames" type="button" class="pill">Rename lenses</button> <button id="lensRemove" type="button" class="pill">Remove a lens</button></label>
       <p class="sub">Each lens learns only from what you play in it. Private stays out of Mix and shared notes, hides its titles from the lock screen and other lenses, and closes when you leave the app. Move a History item with ⇄.</p>
       <label>Wake word <input id="setWake" value="hark"></label>
       <label>Skip back (sec) <input id="setBack" type="number" value="30"></label>
@@ -118,6 +118,6 @@
 </nav>
 
 <audio id="audio" preload="auto" playsinline></audio>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

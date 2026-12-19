@@ -505,6 +505,8 @@ function renderLens() {
   const box = $('#lensBar');
   const items = [...S.lenses.map(l => ({ id: l.id, name: l.name + (l.private ? ' 🔒' : '') })), { id: 'mix', name: 'Mix' }];
   box.innerHTML = items.map(l => `<button class="pill lens" role="radio" aria-checked="${S.lens === l.id}" data-lens="${l.id}">${esc(l.name)}</button>`).join('');
+  box.innerHTML += '<button class="pill lens" id="newLens" aria-label="New lens">＋ New</button>';
+  $('#newLens').onclick = newLens;
   box.querySelectorAll('[data-lens]').forEach(b => b.onclick = () => setLens(b.dataset.lens));
   document.body.classList.toggle('private', isPrivate(S.lens));
 }
@@ -517,6 +519,20 @@ function setLens(id) {
 $('#lensNames').onclick = () => {
   S.lenses.forEach(l => { const n = prompt(`Name for the "${l.name}" lens`, l.name); if (n && n.trim()) l.name = n.trim().slice(0, 16); });
   save(); renderLens();
+};
+function newLens() {
+  const name = (prompt('Name the new lens (for example: Health, Japanese, Gardening)') || '').trim().slice(0, 16); if (!name) return;
+  const priv = confirm(`Make "${name}" private?\n\nPrivate lenses stay out of Mix and shared notes, hide titles on the lock screen, and close when you leave the app.`);
+  const id = 'l' + Date.now().toString(36);
+  S.lenses.push({ id, name, private: priv }); save(); setLens(id);
+}
+$('#lensRemove').onclick = () => {
+  const extra = S.lenses.filter(l => l.id !== 'work');
+  const pick = prompt('Remove which lens? Its history and notes move to Work.\n' + extra.map((l, i) => `${i + 1}. ${l.name}`).join('\n')); const l = extra[(+pick || 0) - 1]; if (!l) return;
+  if (!confirm(`Remove "${l.name}"?`)) return;
+  const fix = x => { if (x && x.lens === l.id) x.lens = 'work'; };
+  Object.values(S.history).forEach(h => { fix(h); fix(h.ep); }); S.notes.forEach(fix); S.subs.forEach(fix); S.files.forEach(fix); S.queue.forEach(fix); fix(S.current);
+  S.lenses = S.lenses.filter(x => x !== l); if (S.lens === l.id) S.lens = 'work'; save(); setLens(S.lens);
 };
 document.addEventListener('visibilitychange', () => { if (document.hidden && isPrivate(S.lens)) { S.lens = 'work'; save(); renderLens(); renderNow(); } });
 renderLens();
