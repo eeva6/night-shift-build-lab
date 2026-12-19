@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Listen">
+<meta name="theme-color" content="#111214">
+<meta name="robots" content="noindex,nofollow">
+<title>Listen</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<header class="top">
+  <h1>Listen</h1>
+  <div class="row"><button id="awakeBtn" class="pill" aria-pressed="false" title="Keep screen on while this app is open">☀ Screen on</button><button id="voiceBtn" class="pill" aria-pressed="false" title="Hands-free voice">🎙 Hands-free off</button></div>
+</header>
+
+<div id="backBanner" class="banner hidden">
+  <span id="backText"></span>
+  <button id="backBtn" class="pill strong">Go back</button>
+</div>
+<div id="voiceStatus" class="voice hidden"></div>
+
+<main>
+  <section id="tab-now" class="tab active">
+    <div class="now">
+      <img id="npArt" class="art" alt="" src="icon-512.png">
+      <div id="npShow" class="show">Nothing playing</div>
+      <div id="npTitle" class="title">Pick something from For You, Discover, or History.</div>
+      <input id="seek" type="range" min="0" max="100" value="0" step="1" aria-label="Position">
+      <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+      <div class="controls">
+        <button id="back30" class="ctl" aria-label="Back 30 seconds">↺<small>30</small></button>
+        <button id="playBtn" class="ctl big" aria-label="Play">▶</button>
+        <button id="fwd30" class="ctl" aria-label="Forward 30 seconds">↻<small>30</small></button>
+      </div>
+      <div class="row center">
+        <button id="speedBtn" class="pill">1×</button>
+        <button id="noteBtn" class="pill">＋ Note</button>
+        <button id="askBtn" class="pill">Ask</button>
+        <button id="nextBtn" class="pill">Next ⏭</button>
+      </div>
+      <p id="npDesc" class="desc"></p>
+    </div>
+  </section>
+
+  <section id="tab-queue" class="tab">
+    <div class="row between"><h2>Up next</h2><button id="clearQueue" class="pill">Clear</button></div>
+    <ol id="queueList" class="list"></ol>
+    <p id="queueEmpty" class="empty">Queue is empty. Add episodes with ＋.</p>
+  </section>
+
+  <section id="tab-foryou" class="tab">
+    <h2>For you</h2>
+    <p class="sub">Playlists Hark builds from what you're working on. Refreshed by Hark.</p>
+    <div id="playlists"></div>
+    <h2>My files</h2>
+    <p class="sub">Hark episodes or any audio file saved to your device. Stored offline in this app.</p>
+    <label class="pill filebtn">Import audio…<input id="fileInput" type="file" accept="audio/*,.mp3,.m4a" multiple hidden></label>
+    <ul id="filesList" class="list"></ul>
+    <h2>Subscriptions</h2>
+    <ul id="subsList" class="list"></ul>
+  </section>
+
+  <section id="tab-discover" class="tab">
+    <h2>Discover</h2>
+    <form id="searchForm" class="row">
+      <input id="searchInput" type="search" placeholder="Search episodes by topic, guest, or show" autocomplete="off">
+      <button class="pill strong">Search</button>
+    </form>
+    <div class="row seg">
+      <button class="pill segbtn on" data-mode="episodes">Episodes</button>
+      <button class="pill segbtn" data-mode="shows">Shows</button>
+    </div>
+    <div id="showHeader"></div>
+    <ul id="results" class="list"></ul>
+  </section>
+
+  <section id="tab-history" class="tab">
+    <h2>History</h2>
+    <input id="histSearch" type="search" placeholder="Search what you've played">
+    <ul id="histList" class="list"></ul>
+  </section>
+
+  <section id="tab-notes" class="tab">
+    <div class="row between"><h2>Notes</h2>
+      <div><button id="shareDay" class="pill">Share today</button> <button id="shareWeek" class="pill">Share week</button></div></div>
+    <div id="notesList"></div>
+    <h2>Settings</h2>
+    <div class="settings">
+      <label>Wake word <input id="setWake" value="hark"></label>
+      <label>Skip back (sec) <input id="setBack" type="number" value="30"></label>
+      <label>Skip forward (sec) <input id="setFwd" type="number" value="30"></label>
+      <label>OpenAI API key, for spoken answers (stays on this device) <input id="setKey" type="password" placeholder="sk-…"></label>
+      <div class="row"><button id="exportBtn" class="pill">Copy my data</button><button id="importBtn" class="pill">Restore data</button></div>
+      <p class="sub">Copy on one device, restore on the other, until automatic sync ships.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button data-tab="now" class="on">Now</button>
+  <button data-tab="queue">Queue</button>
+  <button data-tab="foryou">For You</button>
+  <button data-tab="discover">Discover</button>
+  <button data-tab="history">History</button>
+  <button data-tab="notes">Notes</button>
+</nav>
+
+<audio id="audio" preload="auto" playsinline></audio>
+<script src="app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+[
+ {
+  "id": "robot-learning",
+  "title": "Robot learning & humanoids",
+  "why": "For the AI Robot Tutor work",
+  "episodes": [
+   {
+    "id": "it-1000807026251",
+    "title": "How Remote Demonstrations Became Robot Training Data",
+    "show": "Robot Imitation Learning",
+    "url": "https://raw.githubusercontent.com/lukasiewiczzachary-svg/robot-radio-feed/main/audio/292f1b28-867e-8e3d-9b99-5214adb0f5ef.mp3",
+    "date": "2026-12-01",
+    "duration": 328,
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ee/b2/4e/eeb24ec2-f622-a26d-4faa-79968715ebad/mza_14525717735887579203.jpg/600x600bb.jpg",
+    "desc": "Amazon Web Services reported a way to record human-led robot demonstrations in virtual reality and render new views of the same movements. Robot Imitation Learning explains why changing the lighting, background or viewpoint can add visual variety without giving a robot more behaviors to learn.\nRelated listening:\nRobot Imitation Learning \u00b7 all episodesTeaching a robot to pour from demonstrationsRea",
+    "source": "itunes",
+    "collectionId": 6846185337
+   },
+   {
+    "id": "it-1000795257814",
+    "title": "Mulligan: Can Failure-Focused Data Improve Robot Imitation Learning?",
+    "show": "Embodied AI 101",
+    "url": "https://media.transistor.fm/40eea8ad/cd6d3492.mp3",
+    "date": "2026-10-11",
+    "duration": 1663,
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/06/9b/9d/069b9d36-0b9d-dc1e-3f68-273015a07ebf/mza_5052026513509423270.jpg/600x600bb.jpg",
+    "desc": "Can a robot learn more from the same collection budget by revisiting the situations it gets wrong? This episode explains what Mulligan demonstrates about focused robot data collection\u2014and why better learning per episode is not automatically better learning per operator hour. We examine three questions: how failed-state retries and counterfactual demonstrations differ from ordinary DAgger correctio",
+    "source": "itunes",
+    "collectionId": 1831534364
+   },
+   {
+    "id": "it-1000778838790",
+    "title": "How Imitation Learning Turns Robots Into Skilled Learners - Like Toddlers Breaking Eggs to Learn",
+    "show": "Human-Robot Teaming",
+    "url": "https://episodes.captivate.fm/episode/4a5f497a-c358-4e4b-92b1-781dfaaeaeac.mp3",
+    "date": "2026-07-29",
+    "duration": 2364,
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/74/1b/37/741b3777-6a2d-aa62-1b68-48cef482ad69/mza_6181339724686122791.jpg/600x600bb.jpg",
+    "desc": "Join us for an enlightening discussion with PhD candidate Martin \u00d8kter about the forefront of human-robot teaming (HRT). We delve into how touch, machine learning, simulation, and safety are shaping the future of robotics across industries such as automotive recycling, healthcare, and space exploration.\nMain Topics:The role of haptics and touch in enhancing human-robot interactionImitation learnin",
+    "source": "itunes",
+    "collectionId": 1880018295
+   }
+  ]
+ },
+ {
+  "id": "speech-noise",
+  "title": "Speech in noise & hearing tech",
+  "why": "For Whispr and live captioning",
+  "episodes": [
+   {
+    "id": "it-1000805617691",
+    "title": "Starkey Omega AI+ | Advancing Speech Understanding in Noise",
+    "show": "The Hearing Matters Podcast: Hearing Aids, Hearing Technology and Tinnitus",
+    "url": "https://www.buzzsprout.com/421432/episodes/20215687-starkey-omega-ai-advancing-speech-understanding-in-noise.mp3",
+    "date": "2026-12-04",
+    "duration": 820,
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/26/c4/cb/26c4cb0f-1d25-59cd-8df6-6b9d70290505/mza_10250337411834129191.jpg/600x600bb.jpg",
+    "desc": "Send us Fan Mail\nIn this episode of the Friday Audiogram, Blaise Delfino, M.S. - HIS, sits down with Dr. Dave Fabry to explore Starkey Omega AI+ and how advancements in artificial intelligence are shaping the hearing aid listening experience.\nWe dive into Starkey\u2019s Quad DNN (Deep Neural Network) technology and how four deep neural networks work together to improve speech understanding in noise, ma",
+    "source": "itunes",
+    "collectionId": 1471913550
+   },
+   {
+    "id": "it-1000772025593",
+    "title": "354 - New Study Evaluates Nuance Audio Glasses: Can They Improve Speech in Noise?",
+    "show": "This Week in Hearing",
+    "url": "https://anchor.fm/s/64f785a0/podcast/play/121185931/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-5-8%2F425749581-44100-2-13eef2862bc13.mp3",
+    "date": "2026-06-10",
+    "duration": 1568,
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/e1/cc/87/e1cc871e-9a82-ac4d-1c9b-7273a8cf253d/mza_15717304700116243449.jpg/600x600bb.jpg",
+    "desc": "New research is providing one of the first detailed looks at the clinical performance of Nuance Audio Glasses, an over-the-counter hearing solution that has generated significant interest since its launch. \n\nIn this episode, host Shari Eberts sits down with Dr. Tami Harel, Chief of Audiology at Nuance Audio, to discuss the newly published findings, what they reveal about speech understanding in no",
+    "source": "itunes",
+    "collectionId": 1580652299
+   },
+   {
+    "id": "it-1000807702635",
+    "title": "InvisiSpeech: The Tooth-Mounted Silent Speech Interface",
+    "show": "The Business of Manufacturing Podcast",
+    "url": "https://mcdn.podbean.com/mf/web/h4m4xsennrux7iub/Talking_to_AI_through_your_teeth.m4a",
+    "date": "2026-12-15",
+    "duration": 1410,
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/3a/51/03/3a5103b4-9b62-8882-623f-ecc21c50c64a/mza_2016634347909603859.jpg/600x600bb.jpg",
+    "desc": "Researchers at ETH Zurich have developed InvisiSpeech, a discreet intraoral device that fits around a molar tooth to facilitate silent speech interaction. Equipped with a Voice Pickup Unit (VPU) and paired with artificial intelligence tools like OpenAI Whisper, the gadget translates subtle tongue and jaw movements into digital commands. Clinical evaluations involving multiple participants revealed",
+    "source": "itunes",
+    "collectionId": 1802252173
+   },
+   {
+    "id": "it-1000787565271",
+    "title": "Deafness, Captions & Accessibility with Meryl Evans",
+    "show": "Pushing Forward with Alycia | A Disability Podcast",
+    "url": "https://www.podtrac.com/pts/redirect.mp3/chrt.fm/track/D21FA4/traffic.megaphone.fm/DLNCP4161239908.mp3",
+    "date": "2026-09-03",
+    "duration": 2075,
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/3c/1e/cb/3c1ecb8c-b326-47f0-2ef7-4015c92f0fe4/mza_3099828323904369349.jpg/600x600bb.jpg",
+    "desc": "Deafness, Captions & Accessibility: Progress Over Perfection with Meryl Evans\n\nWhat does accessibility look like when you have depended on it your entire life?\n\nThis week on Pushing Forward with Alycia, Alycia Anderson welcomes respected accessibility advocate, speaker, content creator, consultant and CPACC-certified professional Meryl K. Evans for a candid conversation about deafness, captions, c",
+    "source": "itunes",
+    "collectionId": 1693596344
+   }
+  ]
+ },
+ {
+  "id": "accelerators",
+  "title": "Getting into accelerators",
+  "why": "Pairs with Batch Notes",
+  "episodes": [
+   {
+    "id": "it-1000755586021",
+    "title": "Building A Global AI Startup From India",
+    "show": "Y Combinator Startup Podcast",
+    "url": "https://anchor.fm/s/8c1524bc/podcast/play/116967447/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-2-15%2F420074489-44100-2-ca3e74cd1ed44.mp3",
+    "date": "2026-03-16",
+    "duration": 2372,
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/65/d1/1e/65d11ed6-914f-e163-bc7a-d1ea5eda5b79/mza_2184580866640883071.jpg/600x600bb.jpg",
+    "desc": "In this episode of The Lightcone, we talk with Mukund and Madhav Jha, the founders of Emergent - an AI platform that lets anyone build and ship production-ready software. In just eight months, users have created more than 7 million apps on Emergent, with the number doubling in just the last 45 days. We discuss how they built one of the most powerful AI coding agents, why they focused on non-techni",
+    "source": "itunes",
+    "collectionId": 1236907421
+   },
+   {
+    "id": "it-1000768826742",
+    "title": "Avi Patel on the startup that copied Kled and why he called out General Catalyst by name | E2291",
+    "show": "This Week in Startups",
+    "url": "https://pscrb.fm/rss/p/traffic.megaphone.fm/LTANT5395330552.mp3",
+    "date": "2026-05-20",
+    "duration": 5662,
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ff/16/c0/ff16c06d-2ed4-a2d2-1382-8f83234ba9c3/mza_16305683488717782039.jpg/600x600bb.jpg",
+    "desc": "This Week In Startups is made possible by:\n Grasshopper Bank - https://grasshopper.bank/twist\n LinkedIn - https://linkedIn.com/twist\n Northwest Registered Agent - https://northwestregisteredagent.com/twistPlaud - https://Plaud.ai/twist \n Why raise $200 million if you are already profitable? That's the question Jason and Alex put to Mercury's founder and CEO, Immad Akhund, after the entrepreneur ra",
+    "source": "itunes",
+    "collectionId": 315114957
+   },
+   {
+    "id": "it-1000768339794",
+    "title": "How to Raise a Pre-Seed Round as a Scientist-Founder | Julie Wolf, 2048 Ventures",
+    "show": "Bio Founder GPS Podcast: Biotech Fundraising, BD & Strategy",
+    "url": "https://podcasts.beehiiv.com/b2f6ef75-3f38-4ecd-8461-5fafdf364593/019e05a3-2513-708b-b8b6-a8fb03c2641d/019e394c-e493-7068-a78e-d0e5ddf0bcbe/019e394c-e53e-7c7e-89a2-5233985c4bd2.mp3",
+    "date": "2026-05-18",
+    "duration": 3485,
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5d/61/81/5d618183-9d42-f148-0cd5-69218c37c8c1/mza_5536763080149294186.jpeg/600x600bb.jpg",
+    "desc": "Julie Wolf is a Partner at 2048 Ventures, an NYC and Boston-based VC that recently closed an oversubscribed $82M Fund III, leading pre-seed and seed rounds in Vertical AI, Deep Tech, Healthcare, and Biotech. A microbiologist by training, Julie co-found...",
+    "source": "itunes",
+    "collectionId": 1896736711
+   },
+   {
+    "id": "it-1000758587372",
+    "title": "297. The fundraising mistakes that haunt founders for years",
+    "show": "Tech for Non-Techies",
+    "url": "https://traffic.libsyn.com/secure/techfornontechies/Melanie_Nabar_.mp3?dest-id=2120279",
+    "date": "2026-04-01",
+    "duration": 2530,
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/b2/07/67/b2076788-478d-a3fd-aecb-ea34bc703d1f/mza_4187794607680820048.png/600x600bb.jpg",
+    "desc": "Giving away 10% of your company before you have a product might seem like a reasonable price for mentorship and introductions.\n  But do the math at exit, and you get a very different story.\n  In this episode, Sophia Matveeva\u00a0talks to Melanie Nabar, growth equity investor at Volition Capital, about what the fundraising journey actually looks like from the investor side \u2014 and what founders need to u",
+    "source": "itunes",
+    "collectionId": 1516475320
+   }
+  ]
+ },
+ {
+  "id": "fintech-cards",
+  "title": "Card partnerships & fintech",
+  "why": "For your day-to-day world",
+  "episodes": [
+   {
+    "id": "it-1000777684200",
+    "title": "190. Airline Co-Branded Credit Cards Deep Dive",
+    "show": "Points Talk\u00ae: Your Travel Dreams, Made Possible by Points",
+    "url": "https://adbarker.com/stream/TP6JQYXz5M4twNQUShrmCd8z/traffic.libsyn.com/secure/f06d70da-4003-47ea-bd5e-0f79f37935f9/PTS190.mp3?dest-id=3618831",
+    "date": "2026-07-21",
+    "duration": 2832,
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/31/63/e4/3163e4bb-3a59-06c2-e17f-c4f7dae3a29d/mza_7020949042026635331.jpg/600x600bb.jpg",
+    "desc": "Are airline co-branded credit cards worth keeping alongside flexible points currencies? In this episode, Alex, Jess, and Pam break down the features, perks, and earning potential of popular airline cards, highlighting which ones deliver real value for different travel goals.\u00a0\n \u00a0 \u00a0\u00a0\n The Squad compares rewards structures, sign-up offers, and annual fees across popular co-branded cards. They also co",
+    "source": "itunes",
+    "collectionId": 1660701356
+   },
+   {
+    "id": "it-1000791278666",
+    "title": "Point-of-Sale Finance Series: Bank Charters, M&A, and Partnerships \u2014 Strategic Paths for Fintech and Payment Companies",
+    "show": "Payments Pros \u2013 The Payments Law Podcast",
+    "url": "https://afp-920646-injected.calisto.simplecastaudio.com/21c3c5c3-f0b3-4429-8fe1-fa69702ebb5f/episodes/d2ac3099-0c17-457f-be1b-4a20d20ab4be/audio/128/default.mp3?aid=rss_feed&awCollectionId=21c3c5c3-f0b3-4429-8fe1-fa69702ebb5f&awEpisodeId=d2ac3099-0c17-457f-be1b-4a20d20ab4be&feed=XjcrDQEw",
+    "date": "2026-09-23",
+    "duration": 778,
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/65/1b/86/651b86e2-2306-77e6-a9f1-41f6060ecd3a/mza_11519272969060288801.jpg/600x600bb.jpg",
+    "desc": "In this crossover episode of Payments Pros and The Consumer Finance Podcast, Taylor Gess is joined by colleagues James Stevens and Sarah Hanna from Troutman Pepper Locke's Corporate and Consumer Financial Services practices to discuss the surge of interest among fintech and point-of-sale finance companies in obtaining bank charters, acquiring existing banks, and forming bank partnerships. With the",
+    "source": "itunes",
+    "collectionId": 1690177265
+   },
+   {
+    "id": "it-1000802799878",
+    "title": "Ep. 190 - What Makes a Great Fintech/Bank Partnership, with Ritu Kothari, BNY",
+    "show": "The Payments Shed",
+    "url": "https://anchor.fm/s/f756280c/podcast/play/129717739/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-18%2F437097766-44100-2-21ff8bec9d36b.mp3",
+    "date": "2026-11-18",
+    "duration": 783,
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/75/8a/99/758a990d-ce2a-5e6c-a0d0-90b22fd1dd04/mza_4244245280851575608.jpg/600x600bb.jpg",
+    "desc": "Live from the floor at Money20/20 USA in Las Vegas, Sarah Stapp sits down with Ritu Kothari, Head of Non-Bank FI Sales, Global Payments & Trade at BNY, to talk about what separates the fintech\u2013bank partnerships that last from the ones that don\u2019t.\nEvery fintech needs a bank behind it, but not every partnership works. Ritu breaks down what makes a great fintech\u2013bank partnership, the red flag that te",
+    "source": "itunes",
+    "collectionId": 1829254269
+   },
+   {
+    "id": "it-1000760231115",
+    "title": "The Great Bank-Fintech Partnership Reset",
+    "show": "Fintech Takes",
+    "url": "https://traffic.megaphone.fm/OWEWK8049115491.mp3?updated=1775590392",
+    "date": "2026-04-08",
+    "duration": 4387,
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/da/96/cf/da96cf01-6e55-54ab-c59e-44dea4ea3032/mza_6861711505858694352.jpeg/600x600bb.jpg",
+    "desc": "Welcome back to the Fintech Takes podcast. I\u2019m Alex Johnson, joined by Jason Henrichs, CEO of Alloy Labs and co-host of the Breaking Banks podcast.\n\n\n\nThis episode is structured in two parts.\n\n\n\nIn part one, Jason and I zoom out on bank-fintech partnerships (once we get a rant out of our system; the Treasury Department announced who\u2019d run Trump accounts as we recorded, and we had feelings).\n\n\n\nWe\u2019",
+    "source": "itunes",
+    "collectionId": 1636532588
+   },
+   {
+    "id": "it-1000770779249",
+    "title": "Inside the Fintech\u2013Bank Partnership Playbook: What Works (and What Doesn\u2019t)",
+    "show": "FinWise EYE ON:",
+    "url": "https://mcdn.podbean.com/mf/web/cfg2z5kzihp2xg7y/riverside_podcast_with_stacy_and_nickv1mp3_finwise_eye_on_stud8pkpc.mp3",
+    "date": "2026-06-02",
+    "duration": 3145,
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/29/de/bc/29debcdb-20af-94f9-cd06-df76f86ad5a2/mza_15931252139388785817.jpg/600x600bb.jpg",
+    "desc": "In this episode of EYE ON Fintech, host Nick Chiappetti sits down with industry powerhouse Stacy Bishop\u2014CEO and Founder of Selling Fintech and Fintech Partnership Strategist\u2014to unpack what really drives successful (and unsuccessful) bank\u2013fintech partnerships.\n\n\nDrawing from her unique perspective across both fintech founders and sponsor banks, Stacy shares candid insights on why partnerships fail,",
+    "source": "itunes",
+    "collectionId": 1732292421
+   },
+   {
+    "id": "it-1000800278074",
+    "title": "How can Community Banks successfully manage the fintech partnership?",
+    "show": "The Banker Next Door",
+    "url": "https://mcdn.podbean.com/mf/web/fh4r6izp3c54xhq2/How_can_Community_Banks_successfully_manage_the_fintech_partnership6beup.mp3",
+    "date": "2026-11-06",
+    "duration": 794,
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/ab/28/cd/ab28cdf7-c135-5a64-0c47-ab31532ec3f0/mza_8247982113949285001.jpg/600x600bb.jpg",
+    "desc": "If community banks want to better manage their existing or potentially new fintech relationships, what is the best way to do that? ICBA offers seven steps that community banks should consider. They include 1) Identity a problem or opportunity for your bank, and source solutions accordingly, 2) Start with a simple solution, 3) Consider growth-stage fintechs, 4) Don\u2019t overlook cultural fit, 5) Conne",
+    "source": "itunes",
+    "collectionId": 1702965333
+   }
+  ]
+ },
+ {
+  "id": "longevity",
+  "title": "Longevity & Alzheimer's",
+  "why": "From your research digest",
+  "episodes": [
+   {
+    "id": "it-1000754818677",
+    "title": "Can Ketones Reverse Alzheimer\u2019s? What the Research Really Shows With Dr. Elizabeth Yurth",
+    "show": "Alzheimer\u2019s Breakthrough with Dr. Josh Helman, MD",
+    "url": "https://episodes.captivate.fm/episode/adc1fa03-19c0-468a-bee8-8f71c9a9f4a9.mp3",
+    "date": "2026-03-12",
+    "duration": 3470,
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/3a/f1/a4/3af1a469-fed3-8fd7-9ea5-2a334c1162e5/mza_4337984939446168450.jpg/600x600bb.jpg",
+    "desc": "Are ketones just a diet trend, or could they be the game-changer in Alzheimer's treatment? In this episode, I\u2019m joined by Dr. Elizabeth Yurth, co-founder and chief medical officer of Boulder Longevity Institute. Dr. Yurth has been a pioneer in regenerative medicine, and she shares insights on how ketones can support brain health, particularly for people with Alzheimer's and cognitive decline.\n\nWe ",
+    "source": "itunes",
+    "collectionId": 1794175433
+   },
+   {
+    "id": "it-1000791498091",
+    "title": "Tau Inverted: Reshaping a Decade of Alzheimer's Research",
+    "show": "Breakthrough Medicine",
+    "url": "https://media-verticals.github.io/podcasts/podcast_future_medicine_2026-08-10.mp3",
+    "date": "2026-08-10",
+    "duration": 912,
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/98/e3/ba/98e3ba5e-3564-4bcf-463c-7fd4905e4bc2/mza_5955522642896958612.png/600x600bb.jpg",
+    "desc": "A decade of Alzheimer's research\u2014billions in funding and failed drug trials\u2014was built on a misunderstanding of how tau actually damages the brain. A new discovery has inverted that model entirely, and it changes which therapeutic strategies could actually work.",
+    "source": "itunes",
+    "collectionId": 6815754266
+   },
+   {
+    "id": "it-1000756689075",
+    "title": "Dementia decoded: breakthroughs, risk reduction and the road to a cure. A conversation with Hilary Evans-Newton CBE, Chief Executive of Alzheimer\u2019s Research UK",
+    "show": "Do One Better with Alberto Lidji in Philanthropy, Sustainability and Social Entrepreneurship",
+    "url": "https://mcdn.podbean.com/mf/web/ht7ypi35fhaw6va5/Hilary_Evans_Newton_FINAL.mp3",
+    "date": "2026-03-23",
+    "duration": 1872,
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/37/b3/54/37b354a3-5886-d137-3b95-6bb93c64bd22/mza_10263511661844038993.jpg/600x600bb.jpg",
+    "desc": "Dementia has long been viewed as an inevitable part of ageing. That perception is now being challenged at its core. This conversation with Hilary Evans-Newton CBE, Chief Executive of Alzheimer\u2019s Research UK, explores a pivotal shift in how we understand, diagnose and ultimately treat the diseases that cause dementia.\n\nAt the centre of this transformation is Alzheimer\u2019s Research UK, the leading dem",
+    "source": "itunes",
+    "collectionId": 1458730778
+   },
+   {
+    "id": "it-1000776934293",
+    "title": "Reversing the 'Irreversible' A New Breakthrough in Alzheimer\u2019s Research with Dr. Andrew Pieper & Dr. Kalyani Chaubey",
+    "show": "Caregiver SOS On Air",
+    "url": "https://feeds.soundcloud.com/stream/2361212657-caregiversos-reversing-the-irreversible-a.mp3",
+    "date": "2026-07-15",
+    "duration": 1605,
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts123/v4/f0/8c/c7/f08cc70b-83e8-6c92-cb93-39bd4fde8a20/mza_5975191814037015545.jpg/600x600bb.jpg",
+    "desc": "Is it possible to not just slow down, but actually reverse advanced Alzheimer\u2019s disease? In this groundbreaking episode of Caregiver SOS On Air, co-hosts Ron Aaron and Carol Zernial sit down with two visionary researchers from Case Western Reserve University who are challenging decades of medical dogma.",
+    "source": "itunes",
+    "collectionId": 1054420321
+   }
+  ]
+ }
+]
