@@ -1,0 +1,122 @@
+{
+ "lenses": {
+  "work": {
+   "lens": "work",
+   "title": "Work mix",
+   "date": "2026-12-20",
+   "open": {
+    "url": "m-7q4k/mix/2026-12-20-work/open.mp3",
+    "dur": 9.6,
+    "text": "Good morning, Jeanne. Here's your Daily Mix: five moments from this week's episodes, about thirty minutes. Tap Full episode on any one that grabs you."
+   },
+   "close": {
+    "url": "m-7q4k/mix/2026-12-20-work/close.mp3",
+    "dur": 8.5,
+    "text": "That's the mix. Anything worth keeping, say hark, save that, or add a note, and it goes into your learning log. See you tomorrow."
+   },
+   "segments": [
+    {
+     "ep": {
+      "id": "mx-1831534364-280563016",
+      "title": "\u03c0\u2081: Can Action-Native VLAs Deliver Long-Horizon Robot Autonomy?",
+      "show": "Embodied AI 101",
+      "url": "https://media.transistor.fm/39e583ed/76a00f64.mp3",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/06/9b/9d/069b9d36-0b9d-dc1e-3f68-273015a07ebf/mza_5052026513509423270.jpg/600x600bb.jpg",
+      "duration": 776,
+      "date": "2026-12-17",
+      "desc": "\n        Can action-native pretraining turn isolated manipulation skills into longer autonomous jobs? This episode of *Embodied AI 101* examines what Physical Intelligence's \u03c0\u2081 changes in a vision-language-action model and what its task-horizon result actually measures. We cover three questions: why learn visual representations alongside robot actions; what the backbone and reasoning ablations reveal; and how the researchers tested transfer to unseen robot arms. The discussion connects \u03c0\u2081 with RT-2's web-to-control recipe, EgoLAP's language descriptions of physical intent, and RECAP's advantag"
+     },
+     "start": 0,
+     "end": 480,
+     "tag": "robot learning",
+     "intro": {
+      "url": "m-7q4k/mix/2026-12-20-work/i0.mp3",
+      "dur": 16.9,
+      "text": "First up, Embodied AI 101 on pi one, the new robot model from Physical Intelligence. The idea: let the robot learn actions and vision together, so it keeps a whole multi-step job straight even after it drops a part. Worth eight minutes for the robot tutor idea."
+     }
+    },
+    {
+     "ep": {
+      "id": "mx-1471913550-575981307",
+      "title": "Auracast: Making Better Hearing Accessible to Everyone",
+      "show": "The Hearing Matters Podcast: Hearing Aids, Hearing Technology and Tinnitus",
+      "url": "https://www.buzzsprout.com/421432/episodes/20242068-auracast-making-better-hearing-accessible-to-everyone.mp3",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e8/6f/73/e86f735d-80f0-7243-32e6-575f69f00bfb/mza_17863128833803192631.jpg/600x600bb.jpg",
+      "duration": 512,
+      "date": "2026-12-11",
+      "desc": "Send us Fan MailImagine sitting in a busy airport and having your flight announcement streamed directly to your hearing aids. Less listening effort, less stress, and greater independence. That's the potential of Auracast.On this week's Friday Audiogram, Hearing Matters Podcast founder and host Blaise Delfino, M.S. - HIS, breaks down how Auracast and Bluetooth LE Audio could change the way we experience sound in public spaces.While much of the conversation surrounding Auracast focuses on its benefits for individuals with hearing loss, what's particularly exciting is its potential to improve the"
+     },
+     "start": 40,
+     "end": 316,
+     "tag": "hearing tech",
+     "intro": {
+      "url": "m-7q4k/mix/2026-12-20-work/i1.mp3",
+      "dur": 14.4,
+      "text": "Next, The Hearing Matters Podcast on Auracast, the Bluetooth broadcast standard that can stream airport and venue audio straight to hearing aids and earbuds. Short, and it's a delivery channel worth knowing for Whispr and live captioning."
+     }
+    },
+    {
+     "ep": {
+      "id": "mx-315114957-81044155",
+      "title": "OpenAI Just Gave Your Boss A Way To REPLACE You | TWiAI 44",
+      "show": "This Week in Startups",
+      "url": "https://pscrb.fm/rss/p/traffic.megaphone.fm/LTANT9452970361.mp3",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/4f/42/0e/4f420e73-86a3-f96a-152c-c4387697d74d/mza_2451050393234505388.jpg/600x600bb.jpg",
+      "duration": 4003,
+      "date": "2026-12-17",
+      "desc": "Thanks to our partner, PayPal! Pay zero processing fees on your first $100K in eligible PayPal payment volume. Learn more at https://paypal.launch.co/\n\n\n\nToday\u2019s show:\n\nOpenAI\u2019s Skydive lets ChatGPT take over your Mac. Bloomberg\u2019s Mark Gurman says it\u2019s the biggest new AI feature since the launch of ChatGPT. Our panel hasn\u2019t tried it, and Jason says it\u2019s frustratingly slow, and painful compared to just interacting with your agent. We all agree that voice interfaces and agents operating without apps and UI is the future, but apparently the labs need a bit more time to cook.\n\nThis week\u2019s panel fe"
+     },
+     "start": 477,
+     "end": 858,
+     "tag": "AI and connectors",
+     "intro": {
+      "url": "m-7q4k/mix/2026-12-20-work/i2.mp3",
+      "dur": 10.7,
+      "text": "Then This Week in Startups asks: will everything have an MCP? That's the connector question you were just asking about Snipd and Listen, argued by founders. About six minutes."
+     }
+    },
+    {
+     "ep": {
+      "id": "mx-1516475320-196770850",
+      "title": "334. Plan your 2027 like a VC",
+      "show": "Tech for Non-Techies",
+      "url": "https://traffic.libsyn.com/secure/techfornontechies/334_final.mp3?dest-id=2120279",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9b/8f/3e/9b8f3e52-da92-ea23-a12a-0e37a5334c12/mza_17079557013605417476.png/600x600bb.jpg",
+      "duration": 1084,
+      "date": "2026-12-16",
+      "desc": "Do you want to have breakthrough change or incremental change in 2027? Breakthrough means a big radical jump: a big new role, radical new visibility or a new venture. Incremental change is doing what you're already doing, but more and better. If it's breakthrough change you're after, this is the episode for you. In\u00a0this episode,\u00a0Sophia Matveeva breaks down how to plan for a year of big change. You'll learn how to make bets strategically, mitigate risk and recover when a bet doesn't work out. Listen to learn:  What a University of Chicago economist found about why Einstein had his breakthrough "
+     },
+     "start": 282,
+     "end": 711,
+     "tag": "founder strategy",
+     "intro": {
+      "url": "m-7q4k/mix/2026-12-20-work/i3.mp3",
+      "dur": 11.9,
+      "text": "Now Tech for Non-Techies on planning twenty twenty-seven like a V C: goals versus bets, and how many bets you can run before you spread too thin. With your stack of venture ideas, this one's for you."
+     }
+    },
+    {
+     "ep": {
+      "id": "mx-1590490542-222896666",
+      "title": "Brain Health: Can a Memory App and Blood Test Spot Early Decline?",
+      "show": "The Longevity Podcast: Alzheimer's and Brain Health Research",
+      "url": "https://www.buzzsprout.com/1856796/episodes/20263369-brain-health-can-a-memory-app-and-blood-test-spot-early-decline.mp3",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9b/0c/d6/9b0cd672-3709-e403-a083-bb7a729b9279/mza_10152406030064887753.jpg/600x600bb.jpg",
+      "duration": 1185,
+      "date": "2026-12-13",
+      "desc": "Send us Fan MailMost older adults who have early Alzheimer's-related amyloid in the brain stay stable for years, which makes prevention research large, slow and expensive. In this episode we look at a study of 1,169 cognitively healthy adults aged 65 to 85 with amyloid, followed for about four and a half years. Researchers tested whether a brief digital memory assessment and a blood test for the tau marker pTau217 could pick out who was most likely to decline. People with both a high blood marker and low digital memory scores declined fastest, reaching the group's overall level of decline abou"
+     },
+     "start": 241,
+     "end": 742,
+     "tag": "brain health",
+     "intro": {
+      "url": "m-7q4k/mix/2026-12-20-work/i4.mp3",
+      "dur": 13.1,
+      "text": "Last, The Longevity Podcast on a two-step screen for early decline: a tablet memory test plus a blood marker called p-tau two-seventeen. It covers how much earlier decline shows up, in about eight minutes."
+     }
+    }
+   ]
+  }
+ },
+ "updated": "2026-12-20T17:46"
+}

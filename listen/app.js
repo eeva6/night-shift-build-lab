@@ -12,6 +12,7 @@ const blank = { current: null, queue: [], history: {}, backStack: [], notes: [],
 let S;
 try { S = Object.assign(blank, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { S = blank; }
 S.settings = Object.assign({}, blank.settings, S.settings || {});
+let MIX = null, mixState = null;
 const save = () => { if (window.ListenSync) ListenSync.stamp(S); localStorage.setItem(KEY, JSON.stringify(S)); };
 
 // ---------- lenses (personas): each learns only from its own listening ----------
@@ -73,6 +74,7 @@ async function srcFor(ep) {
 }
 
 async function playEpisode(ep, opts = {}) {
+  if (!opts.fromMix) mixState = null;
   ep = epMin(ep);
   const cur = S.current;
   if (cur && cur.id !== ep.id && !opts.fromBack) {
@@ -85,7 +87,7 @@ async function playEpisode(ep, opts = {}) {
   save(); renderNow(); renderBack();
   try { audio.src = await srcFor(ep); } catch (e) { toast(e.message); return; }
   const start = opts.at != null ? opts.at : posOf(ep);
-  const h = S.history[ep.id]; const resumeAt = (h && h.done) ? 0 : start;
+  const h = S.history[ep.id]; const resumeAt = opts.at != null ? opts.at : ((h && h.done) ? 0 : start);
   audio.defaultPlaybackRate = audio.playbackRate = S.settings.speed || 1;
   const go = () => { try { if (resumeAt > 1) audio.currentTime = resumeAt; } catch {} };
   audio.addEventListener('loadedmetadata', go, { once: true });
@@ -101,6 +103,7 @@ function touchHistory(ep) {
   S.history[ep.id] = Object.assign(h, { ep: epMin(ep), last: Date.now() });
 }
 function recordPos(force) {
+  if (mixState && mixState.phase !== 'clip') return;
   if (!S.current || !isFinite(audio.currentTime)) return;
   const now = Date.now(); if (!force && now - lastSaved < 4000) return; lastSaved = now;
   const h = S.history[S.current.id] || { ep: S.current };
@@ -114,6 +117,7 @@ function recordPos(force) {
 const skip = d => { if (!S.current) return; audio.currentTime = Math.max(0, Math.min((audio.duration || 1e9) - 1, audio.currentTime + d)); recordPos(true); };
 const togglePlay = () => { if (!S.current) return; if (audio.paused) { wantPlaying = true; audio.play().catch(e => toast('Tap play again: ' + e.message)); } else { wantPlaying = false; audio.pause(); } };
 function playNext() {
+  if (mixState) return mixAdvance();
   if (S.current) { const h = S.history[S.current.id]; if (h && audio.duration && audio.currentTime > audio.duration - 30) h.done = true; }
   const n = S.queue.shift(); save();
   if (n) playEpisode(n); else { wantPlaying = false; toast('Queue finished'); }
@@ -123,13 +127,14 @@ function goBack() {
   save(); playEpisode(b.ep, { at: b.pos, fromBack: true }); toast('Back to ' + b.ep.title);
 }
 
-audio.addEventListener('timeupdate', () => { recordPos(false); renderTime(); });
+audio.addEventListener('timeupdate', () => { if (mixState && mixState.phase !== 'clip') return renderTime(); recordPos(false); renderTime(); if (mixState && mixState.phase === 'clip' && audio.currentTime >= mixState.seg.end) mixAdvance(); });
 audio.addEventListener('play', () => { renderPlay(); retryCount = 0; });
 audio.addEventListener('pause', () => { recordPos(true); renderPlay(); });
-audio.addEventListener('ended', () => { const h = S.history[S.current?.id]; if (h) { h.done = true; h.pos = 0; } save(); playNext(); });
+audio.addEventListener('ended', () => { if (mixState && mixState.phase !== 'clip') return mixAdvance(); const h = S.history[S.current?.id]; if (h) { h.done = true; h.pos = 0; } save(); playNext(); });
 audio.addEventListener('loadedmetadata', renderTime);
 // Self-heal: if the stream stalls or errors while you meant to be playing, reload at the same spot.
 const heal = why => {
+  if (mixState && mixState.phase !== 'clip') return;
   if (!wantPlaying || !S.current || retryCount > 5) return;
   retryCount++; const at = audio.currentTime || posOf(S.current);
   setTimeout(async () => {
@@ -350,7 +355,7 @@ function renderNotes() {
     const d = new Date(n.ts).toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' });
     if (d !== day) { html += `<div class="day">${esc(d)}</div>`; day = d; }
     html += `<div class="note" data-n="${n.id}"><div class="s">${n.ep ? esc(n.ep.show + ' — ' + n.ep.title) + ' · ' + fmt(n.pos) : ''}</div>
-      <div class="${n.kind === 'question' ? 'q' : ''}">${n.kind === 'question' ? 'Q: ' : ''}${esc(n.text || '(bookmark)')}</div>
+      <div class="${n.kind === 'question' ? 'q' : ''}">${n.kind === 'question' ? 'Q: ' : n.kind === 'request' ? 'For Hark: ' : ''}${esc(n.text || '(bookmark)')}</div>
       ${n.answer ? `<div class="s">A: ${esc(n.answer)}</div>` : ''}
       <div class="row" style="margin-top:6px">${n.ep ? '<button class="pill" data-jump>Play from here</button>' : ''}<button class="pill" data-edit>Edit</button><button class="pill" data-del>Delete</button></div></div>`;
   }
@@ -463,6 +468,11 @@ function runCommand(c, original) {
   if (/^(play|resume|continue|keep going)/.test(c)) { wantPlaying = true; audio.play(); return; }
   if (/^(faster|speed up)/.test(c)) { S.settings.speed = Math.min(2.5, (S.settings.speed || 1) + 0.25); audio.playbackRate = S.settings.speed; save(); renderNow(); return; }
   if (/^(slower|slow down)/.test(c)) { S.settings.speed = Math.max(0.75, (S.settings.speed || 1) - 0.25); audio.playbackRate = S.settings.speed; save(); renderNow(); return; }
+  if (/^(find|search|look for|look up)\b/.test(c)) {
+    const term = original.replace(/^(find|search( for)?|look for|look up)\s*(me\s*)?(some\s*)?(podcasts?|episodes?|shows?)?\s*(about|on|for)?\s*/i, '').replace(/[.?!]$/, '');
+    if (term) { showTab('discover'); $('#searchInput').value = term; search(); toast('Searching: ' + term); return; }
+  }
+  if (/^(recommend|suggest|make|build|create|generate)\b/.test(c)) { addNote(original, 'request'); toast('Request saved for Hark. Tap Send to Hark in Notes.'); return; }
   return ask(original.replace(/^(ask|question)[,:]?\s*/i, ''));
 }
 
@@ -499,6 +509,61 @@ $('#awakeBtn').onclick = async () => { S.settings.awake = !S.settings.awake; sav
 document.addEventListener('visibilitychange', () => { if (!document.hidden && (S.settings.awake || listening) && !wakeLock) lockOn(); });
 renderAwake(); if (S.settings.awake) lockOn();
 
+// ---------- Daily Mix: Hark picks moments, Listen plays the real audio with short spoken intros ----------
+async function loadMix() {
+  try { MIX = await (await fetch('mix.json?t=' + Date.now(), { cache: 'no-store' })).json(); localStorage.setItem('listen.mix', JSON.stringify(MIX)); }
+  catch { try { MIX = JSON.parse(localStorage.getItem('listen.mix') || 'null'); } catch {} }
+  renderMix();
+}
+const mixFor = () => MIX && MIX.lenses && MIX.lenses[S.lens === 'mix' ? 'work' : S.lens];
+function renderMix() {
+  const box = $('#mixBox'); if (!box) return; const m = mixFor();
+  if (!m) { box.innerHTML = `<div class="pl"><h3>Daily Mix</h3><p class="sub">${isPrivate(S.lens) ? 'Private lenses never get a Hark-built mix.' : 'No mix for ' + esc(lensName(S.lens)) + ' yet. Tell Hark what this lens is for and it starts building one.'}</p></div>`; return; }
+  const mins = Math.round(((m.open.dur + m.close.dur) + m.segments.reduce((a, g) => a + g.intro.dur + (g.end - g.start), 0)) / 60);
+  box.innerHTML = `<div class="pl"><div class="row between"><div><h3>Daily Mix</h3><div class="sub">${esc(m.date)} · ${m.segments.length} moments · about ${mins} min</div></div><button class="pill strong" id="mixPlay">▶ Play mix</button></div>
+    <ul class="list" id="mixList">${m.segments.map((g, i) => `<li class="item" data-i="${i}"><img src="${esc(g.ep.art || 'icon-180.png')}" alt="" loading="lazy"><div class="meta" data-mx="${i}"><div class="t">${esc(g.ep.show)}</div><div class="s">${esc(g.ep.title)} · ${fmt(g.start)}–${fmt(g.end)}</div></div><div class="acts"><button data-full="${i}" title="Play the full episode">Full</button></div></li>`).join('')}</ul></div>`;
+  $('#mixPlay').onclick = () => startMix(0, true);
+  box.querySelectorAll('[data-mx]').forEach(b => b.onclick = () => startMix(+b.dataset.mx, false));
+  box.querySelectorAll('[data-full]').forEach(b => b.onclick = () => { const g = m.segments[+b.dataset.full]; playEpisode(g.ep, { at: g.start }); showTab('now'); });
+}
+function mixClip(url, label) {
+  wantPlaying = true; audio.src = url; audio.playbackRate = 1; audio.play().catch(() => {});
+  $('#npShow').textContent = 'Daily Mix'; $('#npTitle').textContent = label; $('#npDesc').textContent = ''; $('#npArt').src = 'icon-512.png';
+  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: label, artist: 'Daily Mix', album: 'Listen' });
+}
+function startMix(i, withOpen) {
+  const m = mixFor(); if (!m) return; if (S.current) recordPos(true);
+  mixState = { m, i, phase: withOpen ? 'open' : 'intro', seg: m.segments[i] }; showTab('now');
+  if (withOpen) mixClip(m.open.url, 'Welcome'); else mixClip(m.segments[i].intro.url, 'Up next: ' + m.segments[i].ep.show);
+}
+function mixAdvance() {
+  const st = mixState; if (!st) return; const m = st.m;
+  if (st.phase === 'open') { st.phase = 'intro'; st.seg = m.segments[st.i]; return mixClip(st.seg.intro.url, 'Up next: ' + st.seg.ep.show); }
+  if (st.phase === 'intro') { st.phase = 'clip'; playEpisode(st.seg.ep, { at: st.seg.start, fromMix: true }); audio.playbackRate = S.settings.speed || 1; return; }
+  if (st.phase === 'clip') {
+    recordPos(true); st.i++;
+    if (st.i < m.segments.length) { st.phase = 'intro'; st.seg = m.segments[st.i]; return mixClip(st.seg.intro.url, 'Up next: ' + st.seg.ep.show); }
+    st.phase = 'close'; return mixClip(m.close.url, "That's the mix");
+  }
+  mixState = null; wantPlaying = false; toast('Mix finished'); renderNow();
+}
+
+// ---------- Send to Hark: what you listened to, noted, asked and requested (never Private) ----------
+$('#sendHark').onclick = async () => {
+  const since = S.lastHarkSend || 0; const priv = id => isPrivate(id);
+  const notes = S.notes.filter(n => n.ts > since && !priv(n.lens)).map(n => ({ id: n.id, ts: n.ts, kind: n.kind, text: n.text, answer: n.answer, pos: Math.round(n.pos || 0), lens: n.lens, ep: n.ep }));
+  const listened = Object.values(S.history).filter(h => h.ep && (h.last || 0) > since && !priv(h.lens)).map(h => ({ title: h.ep.title, show: h.ep.show, url: h.ep.url, pos: Math.round(h.pos || 0), dur: Math.round(h.dur || h.ep.duration || 0), done: !!h.done, lens: h.lens, last: h.last }));
+  if (!notes.length && !listened.length) return toast('Nothing new since your last send.');
+  const lenses = S.lenses.filter(l => !l.private).map(l => ({ id: l.id, name: l.name }));
+  const code = await ListenSync.encode({ v: 'hark1', since, sent: Date.now(), lenses, notes, listened });
+  const text = `Listen update for Hark (${notes.length} notes, ${listened.length} episodes). Paste this into the Listen project:\nLISTEN-HARK:${code}`;
+  let ok = false;
+  if (navigator.share) { try { await navigator.share({ title: 'Listen → Hark', text }); ok = true; } catch {} }
+  if (!ok) { try { await navigator.clipboard.writeText(text); ok = true; toast('Copied. Paste it into your Listen project in Hark.'); } catch { prompt('Copy this and paste it into Hark:', text); ok = true; } }
+  if (ok) { S.lastHarkSend = Date.now(); save(); }
+};
+$('#askHarkBtn').onclick = () => { const t = $('#searchInput').value.trim(); const r = prompt('What should Hark find, recommend or make?', t ? 'Recommend podcasts about ' + t : ''); if (r) { addNote(r, 'request'); toast('Saved for Hark. Tap Send to Hark in Notes.'); } };
+
 // ---------- lens switcher ----------
 function moveLens(item, after) {
   if (!item) return;
@@ -522,6 +587,7 @@ function setLens(id) {
   S.lens = id; save(); renderLens(); renderNow(); renderBack();
   const t = $$('.tab.active')[0]; if (t) showTab(t.id.replace('tab-', ''));
   if (window._disc) loadDiscover();
+  renderMix();
   toast(id === 'mix' ? 'Mix: everything except private lenses' : lensName(id) + (isPrivate(id) ? ': kept out of Mix and shares' : ' lens'));
 }
 $('#lensNames').onclick = () => {
@@ -546,7 +612,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && isP
 renderLens();
 
 // ---------- boot ----------
-renderNow(); renderBack(); loadPlaylists(); loadDiscover();
+renderNow(); renderBack(); loadPlaylists(); loadDiscover(); loadMix();
 if (S.current) { srcFor(S.current).then(u => { audio.src = u; audio.addEventListener('loadedmetadata', () => { audio.currentTime = posOf(S.current); renderTime(); }, { once: true }); setMedia(S.current); audio.playbackRate = S.settings.speed || 1; }).catch(() => {}); }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

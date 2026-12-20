@@ -12,7 +12,7 @@
 <title>Listen</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="app.css?v=12">
+<link rel="stylesheet" href="app.css?v=13">
 </head>
 <body>
 <header class="top">
@@ -59,6 +59,7 @@
 
   <section id="tab-foryou" class="tab">
     <h2>For you</h2>
+    <div id="mixBox"></div>
     <p class="sub">Playlists Hark builds from what you're working on. Refreshed by Hark.</p>
     <div id="playlists"></div>
     <h2>My files</h2>
@@ -73,7 +74,7 @@
     <h2>Discover</h2>
     <form id="searchForm" class="row">
       <input id="searchInput" type="search" placeholder="Search episodes by topic, guest, or show" autocomplete="off">
-      <button class="pill strong">Search</button>
+      <button class="pill strong">Search</button><button type="button" id="askHarkBtn" class="pill">Ask Hark</button>
     </form>
     <div class="row seg">
       <button class="pill segbtn on" data-mode="episodes">Episodes</button>
@@ -92,7 +93,7 @@
 
   <section id="tab-notes" class="tab">
     <div class="row between"><h2>Notes</h2>
-      <div><button id="shareDay" class="pill">Share today</button> <button id="shareWeek" class="pill">Share week</button></div></div>
+      <div><button id="sendHark" class="pill strong">Send to Hark</button> <button id="shareDay" class="pill">Share today</button> <button id="shareWeek" class="pill">Share week</button></div></div>
     <div id="notesList"></div>
     <h2>Settings</h2>
     <div class="settings">
@@ -118,7 +119,7 @@
 </nav>
 
 <audio id="audio" preload="auto" playsinline></audio>
-<script src="sync.js?v=12"></script>
-<script src="app.js?v=12"></script>
+<script src="sync.js?v=13"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
