@@ -550,11 +550,11 @@ function mixAdvance() {
 
 // ---------- Send to Hark: what you listened to, noted, asked and requested (never Private) ----------
 $('#sendHark').onclick = async () => {
-  const since = S.lastHarkSend || 0; const priv = id => isPrivate(id);
+  const since = S.lastHarkSend || 0; const shareOf = id => { const l = lensById(id || 'work'); return !l || l.private ? 'none' : (l.share || 'all'); }; const priv = id => shareOf(id) !== 'all';
   const notes = S.notes.filter(n => n.ts > since && !priv(n.lens)).map(n => ({ id: n.id, ts: n.ts, kind: n.kind, text: n.text, answer: n.answer, pos: Math.round(n.pos || 0), lens: n.lens, ep: n.ep }));
   const listened = Object.values(S.history).filter(h => h.ep && (h.last || 0) > since && !priv(h.lens)).map(h => ({ title: h.ep.title, show: h.ep.show, url: h.ep.url, pos: Math.round(h.pos || 0), dur: Math.round(h.dur || h.ep.duration || 0), done: !!h.done, lens: h.lens, last: h.last }));
-  if (!notes.length && !listened.length) return toast('Nothing new since your last send.');
-  const lenses = S.lenses.filter(l => !l.private).map(l => ({ id: l.id, name: l.name }));
+  if (!notes.length && !listened.length && !lenses.some(l => l.topics)) return toast('Nothing new since your last send.');
+  const lenses = S.lenses.filter(l => shareOf(l.id) !== 'none').map(l => ({ id: l.id, name: l.name, share: shareOf(l.id), topics: l.topics || '' }));
   const code = await ListenSync.encode({ v: 'hark1', since, sent: Date.now(), lenses, notes, listened });
   const text = `Listen update for Hark (${notes.length} notes, ${listened.length} episodes). Paste this into the Listen project:\nLISTEN-HARK:${code}`;
   let ok = false;
@@ -590,6 +590,15 @@ function setLens(id) {
   renderMix();
   toast(id === 'mix' ? 'Mix: everything except private lenses' : lensName(id) + (isPrivate(id) ? ': kept out of Mix and shares' : ' lens'));
 }
+$('#lensShare').onclick = () => {
+  const opts = S.lenses.filter(l => !l.private);
+  const pick = prompt('Set Hark sharing for which lens?\n' + opts.map((l, i) => `${i + 1}. ${l.name} (now: ${({ all: 'everything', topics: 'topics only', none: 'nothing' })[l.share || 'all']})`).join('\n'));
+  const l = opts[(+pick || 0) - 1]; if (!l) return;
+  const c = prompt(`What should "${l.name}" share with Hark?\n1. Everything (notes, questions, what you played)\n2. Topics only (just the topics you type, so Hark can build a mix)\n3. Nothing (stays on this device)`, '1');
+  l.share = ({ 1: 'all', 2: 'topics', 3: 'none' })[(c || '').trim()] || l.share || 'all';
+  if (l.share === 'topics') { const t = prompt(`Topics for the "${l.name}" mix (comma separated)`, l.topics || ''); if (t !== null) l.topics = t.trim(); }
+  save(); renderLens(); toast(`${l.name}: shares ${({ all: 'everything', topics: 'topics only', none: 'nothing' })[l.share]} with Hark`);
+};
 $('#lensNames').onclick = () => {
   S.lenses.forEach(l => { const n = prompt(`Name for the "${l.name}" lens`, l.name); if (n && n.trim()) l.name = n.trim().slice(0, 16); });
   save(); renderLens();
