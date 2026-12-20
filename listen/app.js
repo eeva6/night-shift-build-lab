@@ -12,7 +12,7 @@ const blank = { current: null, queue: [], history: {}, backStack: [], notes: [],
 let S;
 try { S = Object.assign(blank, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { S = blank; }
 S.settings = Object.assign({}, blank.settings, S.settings || {});
-const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const save = () => { if (window.ListenSync) ListenSync.stamp(S); localStorage.setItem(KEY, JSON.stringify(S)); };
 
 // ---------- lenses (personas): each learns only from its own listening ----------
 if (!S.lenses) {
@@ -469,16 +469,24 @@ function runCommand(c, original) {
 // ---------- settings / data ----------
 const bindSet = (id, k, num) => { const el = $(id); el.value = S.settings[k] ?? ''; el.onchange = () => { S.settings[k] = num ? (+el.value || 30) : el.value.trim(); save(); }; };
 bindSet('#setWake', 'wake'); bindSet('#setBack', 'back', 1); bindSet('#setFwd', 'fwd', 1); bindSet('#setKey', 'key');
-$('#exportBtn').onclick = async () => { const d = JSON.stringify(Object.assign({}, S, { settings: Object.assign({}, S.settings, { key: '' }), files: [] })); try { await navigator.clipboard.writeText(d); toast('Copied. Paste it with Restore on your other device.'); } catch { prompt('Copy this:', d); } };
-$('#importBtn').onclick = () => {
-  const d = prompt('Paste data copied from your other device:'); if (!d) return;
-  try { const x = JSON.parse(d);
-    Object.assign(S.history, x.history || {}); for (const k in x.history || {}) { const a = S.history[k], b = x.history[k]; S.history[k] = (b.last || 0) > (a.last || 0) ? b : a; }
-    const ids = new Set(S.notes.map(n => n.id)); S.notes = [...S.notes, ...(x.notes || []).filter(n => !ids.has(n.id))].sort((a, b) => b.ts - a.ts);
-    if (x.queue) S.queue = x.queue; if (x.current) S.current = x.current; if (x.subs) S.subs = [...S.subs, ...x.subs.filter(s => !S.subs.some(y => y.id == s.id))];
-    save(); renderNow(); toast('Restored');
-  } catch { alert('That did not look like Listen data.'); }
+// ---------- sync between devices (no server: a private link you send yourself) ----------
+const syncBase = () => location.href.split('#')[0];
+$('#exportBtn').onclick = async () => {
+  save();
+  const code = await ListenSync.encode(ListenSync.exportable(S));
+  const link = syncBase() + '#sync=' + code;
+  if (navigator.share) { try { await navigator.share({ title: 'Listen sync', url: link }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(link); toast('Sync link copied. Open it on your other device.'); } catch { prompt('Copy this link and open it on your other device:', link); }
 };
+async function applySync(code) {
+  try {
+    const x = await ListenSync.decode(code);
+    const st = ListenSync.merge(S, x); save(); renderNow(); renderBack(); renderLens && renderLens();
+    toast(`Synced: ${st.history} episode positions, ${st.notes} notes${st.queue ? ', queue' : ''}${st.current ? ', now playing' : ''}`);
+  } catch (e) { alert('That did not look like a Listen sync link.'); }
+}
+$('#importBtn').onclick = () => { const d = prompt('Paste the sync link (or old copied data) from your other device:'); if (d) applySync(d); };
+if (/[#&]sync=/.test(location.hash)) { const h = location.hash; history.replaceState(null, '', syncBase()); setTimeout(() => applySync(h), 0); }
 
 // ---------- keep screen on (only while this app is open) ----------
 let wakeLock = null;

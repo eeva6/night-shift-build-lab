@@ -12,7 +12,7 @@
 <title>Listen</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="app.css?v=11">
+<link rel="stylesheet" href="app.css?v=12">
 </head>
 <body>
 <header class="top">
@@ -102,8 +102,8 @@
       <label>Skip back (sec) <input id="setBack" type="number" value="30"></label>
       <label>Skip forward (sec) <input id="setFwd" type="number" value="30"></label>
       <label>OpenAI API key, for spoken answers (stays on this device) <input id="setKey" type="password" placeholder="sk-…"></label>
-      <div class="row"><button id="exportBtn" class="pill">Copy my data</button><button id="importBtn" class="pill">Restore data</button></div>
-      <p class="sub">Copy on one device, restore on the other, until automatic sync ships.</p>
+      <div class="row"><button id="exportBtn" class="pill">Send to my other device</button><button id="importBtn" class="pill">Paste sync link</button></div>
+      <p class="sub">Sends a private link (AirDrop, Messages, or copy). Open it on your Mac or iPhone and Listen merges positions, history, notes and the newest queue. Nothing goes to a server; Private lens items and your API key stay behind.</p>
     </div>
   </section>
 </main>
@@ -118,6 +118,7 @@
 </nav>
 
 <audio id="audio" preload="auto" playsinline></audio>
-<script src="app.js?v=11"></script>
+<script src="sync.js?v=12"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>
