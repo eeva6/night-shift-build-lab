@@ -412,7 +412,6 @@ function speak(text, done) {
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null, listening = false, armedUntil = 0;
 const listenLabel = () => `Tap here to stop. Listening for "${S.settings.wake}"… say "${S.settings.wake}, save that", "${S.settings.wake}, go back 30", or ask a question.`;
-function wakeRe() { const w = (S.settings.wake || 'hark').toLowerCase().replace(/[^a-z ]/g, ''); const alts = w === 'hark' ? "hark|harke|harks|hark's|heart|hearts|hawk|hawks|hock|hulk|hard|hart|harp|hurt|hack" : w; return new RegExp(`\\b(?:hey |okay |ok )?(?:${alts})\\b[,.!]?\\s*(.*)$`, 'i'); }
 function startVoice() {
   if (!SR) { alert('Voice commands need Safari on iPhone or Mac, or Chrome. This browser does not support them.'); return; }
   rec = new SR(); rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true;
@@ -446,34 +445,25 @@ $('#voiceBtn').onclick = () => listening ? stopVoice() : startVoice();
 $('#voiceStatus').onclick = () => { if (listening) stopVoice(); };
 
 function handleSpeech(raw) {
-  let t = raw.trim(); const m = t.match(wakeRe());
-  let cmd;
-  if (m) { cmd = m[1].trim(); if (!cmd) { armedUntil = Date.now() + 7000; audio.volume = 0.35; toast('Yes?'); return; } }
-  else if (Date.now() < armedUntil) cmd = t;
-  else return; // ignore everything without the wake word (including the hosts)
-  armedUntil = 0; audio.volume = 1; runCommand(cmd.toLowerCase(), cmd);
+  const r = ListenVoice.parseSpeech(raw, S.settings.wake, Date.now() < armedUntil);
+  if (r.type === 'ignore') return; // ignore everything without the wake word (including the hosts)
+  if (r.type === 'arm') { armedUntil = Date.now() + 7000; audio.volume = 0.35; toast('Yes?'); return; }
+  armedUntil = 0; audio.volume = 1; runCommand(r.cmd);
 }
-const numWords = { ten: 10, fifteen: 15, twenty: 20, thirty: 30, forty: 40, 'forty five': 45, sixty: 60, 'a minute': 60, 'one minute': 60, 'two minutes': 120 };
-function secondsIn(c, dflt) { const n = c.match(/(\d+)\s*(second|sec|minute|min)?/); if (n) return +n[1] * (/min/.test(n[2] || '') ? 60 : 1); for (const k in numWords) if (c.includes(k)) return numWords[k]; return dflt; }
-function runCommand(c, original) {
-  if (/^(save|bookmark|remember|note|mark)\b/.test(c)) {
-    const text = original.replace(/^(save|bookmark|remember|note|mark)( that| this| a note| note)?( that)?[,:.]?\s*/i, '');
-    addNote(text, 'note'); return;
+function runCommand(original) {
+  const i = ListenVoice.parseCommand(original, S.settings);
+  switch (i.type) {
+    case 'note': return addNote(i.text, 'note');
+    case 'goBack': return goBack();
+    case 'skip': return skip(i.seconds);
+    case 'next': return playNext();
+    case 'pause': wantPlaying = false; audio.pause(); return;
+    case 'play': wantPlaying = true; audio.play(); return;
+    case 'speed': S.settings.speed = Math.max(0.75, Math.min(2.5, (S.settings.speed || 1) + i.delta)); audio.playbackRate = S.settings.speed; save(); renderNow(); return;
+    case 'search': showTab('discover'); $('#searchInput').value = i.term; search(); toast('Searching: ' + i.term); return;
+    case 'request': addNote(i.text, 'request'); toast('Request saved for Hark. Tap Send to Hark in Notes.'); return;
+    default: return ask(i.question);
   }
-  if (/(go back to|what i was playing|previous episode|undo)/.test(c)) return goBack();
-  if (/^(back|rewind|go back|skip back)/.test(c)) return skip(-secondsIn(c, S.settings.back));
-  if (/^(forward|skip ahead|fast forward|skip forward|ahead)/.test(c)) return skip(secondsIn(c, S.settings.fwd));
-  if (/^(next|skip episode|skip this)/.test(c)) return playNext();
-  if (/^(pause|stop|hold on|wait)/.test(c)) { wantPlaying = false; audio.pause(); return; }
-  if (/^(play|resume|continue|keep going)/.test(c)) { wantPlaying = true; audio.play(); return; }
-  if (/^(faster|speed up)/.test(c)) { S.settings.speed = Math.min(2.5, (S.settings.speed || 1) + 0.25); audio.playbackRate = S.settings.speed; save(); renderNow(); return; }
-  if (/^(slower|slow down)/.test(c)) { S.settings.speed = Math.max(0.75, (S.settings.speed || 1) - 0.25); audio.playbackRate = S.settings.speed; save(); renderNow(); return; }
-  if (/^(find|search|look for|look up)\b/.test(c)) {
-    const term = original.replace(/^(find|search( for)?|look for|look up)\s*(me\s*)?(some\s*)?(podcasts?|episodes?|shows?)?\s*(about|on|for)?\s*/i, '').replace(/[.?!]$/, '');
-    if (term) { showTab('discover'); $('#searchInput').value = term; search(); toast('Searching: ' + term); return; }
-  }
-  if (/^(recommend|suggest|make|build|create|generate)\b/.test(c)) { addNote(original, 'request'); toast('Request saved for Hark. Tap Send to Hark in Notes.'); return; }
-  return ask(original.replace(/^(ask|question)[,:]?\s*/i, ''));
 }
 
 // ---------- settings / data ----------
