@@ -256,7 +256,20 @@ let playlists = [];
 async function loadPlaylists() {
   try { const get = f => fetch(f + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []); const [h, p] = await Promise.all([get('hark.json'), get('playlists.json')]); playlists = [...h, ...p]; if (!playlists.length) throw 0; localStorage.setItem('listen.pl', JSON.stringify(playlists)); }
   catch { try { playlists = JSON.parse(localStorage.getItem('listen.pl') || '[]'); } catch {} }
+  harkQueue();
   if ($('#tab-foryou').classList.contains('active')) renderForYou();
+}
+// Hark can add episodes to this queue: harkq.json lists episode ids; each is queued once per device.
+async function harkQueue() {
+  try {
+    const q = await fetch('harkq.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+    if (!q || !Array.isArray(q.ids)) return;
+    S.harkSeen = S.harkSeen || [];
+    const all = {}; playlists.forEach(pl => (pl.episodes || []).forEach(e => all[e.id] = e));
+    let n = 0;
+    q.ids.forEach(id => { if (S.harkSeen.includes(id) || !all[id]) return; S.harkSeen.push(id); const h = S.history[id]; if (h && h.done) return; if (S.current && S.current.id === id) return; const m = epMin(all[id]); if (!m.lens) m.lens = 'work'; ListenQueue.add(S, m, false); n++; });
+    if (n) { save(); if ($('#tab-queue') && $('#tab-queue').classList.contains('active')) renderQueue(); toast(`Hark added ${n} to your queue`); }
+  } catch (e) {}
 }
 function renderForYou() {
   const box = $('#playlists');

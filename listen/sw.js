@@ -1,4 +1,4 @@
-const C='listen-v16';
+const C='listen-v17';
 const SHELL=['./','index.html','app.css?v=16','sync.js?v=16','voice.js?v=16','queue.js?v=16','app.js?v=16','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim();});
