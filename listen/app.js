@@ -79,7 +79,7 @@ async function playEpisode(ep, opts = {}) {
   const cur = S.current;
   if (cur && cur.id !== ep.id && !opts.fromBack) {
     const p = audio.currentTime || posOf(cur);
-    if (p > 5) { S.backStack = [{ ep: cur, pos: p }, ...S.backStack.filter(b => b.ep.id !== cur.id && b.ep.id !== ep.id)].slice(0, 10); }
+    ListenQueue.pushBack(S, cur, ep, p);
   }
   if (cur) recordPos(true);
   S.current = ep; S.queue = S.queue.filter(q => q.id !== ep.id);
@@ -118,12 +118,11 @@ const skip = d => { if (!S.current) return; audio.currentTime = Math.max(0, Math
 const togglePlay = () => { if (!S.current) return; if (audio.paused) { wantPlaying = true; audio.play().catch(e => toast('Tap play again: ' + e.message)); } else { wantPlaying = false; audio.pause(); } };
 function playNext() {
   if (mixState) return mixAdvance();
-  if (S.current) { const h = S.history[S.current.id]; if (h && audio.duration && audio.currentTime > audio.duration - 30) h.done = true; }
-  const n = S.queue.shift(); save();
+  const n = ListenQueue.advance(S, audio.currentTime, audio.duration); save();
   if (n) playEpisode(n); else { wantPlaying = false; toast('Queue finished'); }
 }
 function goBack() {
-  const b = S.backStack.shift(); if (!b) return toast('Nothing to go back to');
+  const b = ListenQueue.back(S); if (!b) return toast('Nothing to go back to');
   save(); playEpisode(b.ep, { at: b.pos, fromBack: true }); toast('Back to ' + b.ep.title);
 }
 
@@ -224,7 +223,7 @@ function bindList(ul, eps, handlers) {
     (handlers[act] || (() => {}))(ep, li);
   };
 }
-const addQ = (ep, front) => { S.queue = S.queue.filter(q => q.id !== ep.id); const m = epMin(ep); if (!m.lens) m.lens = tagLens(); front ? S.queue.unshift(m) : S.queue.push(m); save(); toast(front ? 'Playing next' : 'Added to queue'); };
+const addQ = (ep, front) => { const m = epMin(ep); if (!m.lens) m.lens = tagLens(); ListenQueue.add(S, m, front); save(); toast(front ? 'Playing next' : 'Added to queue'); };
 const stdActs = `<button data-act="next" title="Play next">⤴</button><button data-act="q" title="Add to queue">＋</button>`;
 const stdHandlers = { play: ep => { playEpisode(ep); showTab('now'); }, q: ep => addQ(ep), next: ep => addQ(ep, true) };
 
