@@ -3,101 +3,101 @@
   "work": {
    "lens": "work",
    "title": "Work mix",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "open": {
-    "url": "m-7q4k/mix/2026-12-21-work/open.mp3",
+    "url": "m-7q4k/mix/2026-12-22-work/open.mp3",
     "dur": 9.6,
     "text": "Good morning, Jeanne. Here's your Daily Mix: five moments from this week's episodes, about thirty minutes. Tap Full episode on any one that grabs you."
    },
    "close": {
-    "url": "m-7q4k/mix/2026-12-21-work/close.mp3",
+    "url": "m-7q4k/mix/2026-12-22-work/close.mp3",
     "dur": 8.5,
     "text": "That's the mix. Anything worth keeping, say hark, save that, or add a note, and it goes into your learning log. See you tomorrow."
    },
    "segments": [
     {
      "ep": {
-      "id": "mx-1831534364-722385383",
-      "title": "SuperSONIC: One Shared Policy for Humanoid Loco-Manipulation",
+      "id": "mx-1831534364-496605205",
+      "title": "Ora: A 9B VLM for Real-Time Bimanual Manipulation",
       "show": "Embodied AI 101",
-      "url": "https://media.transistor.fm/2f6d86fb/a6e94f3b.mp3",
+      "url": "https://media.transistor.fm/7aac74a1/e534078d.mp3",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/06/9b/9d/069b9d36-0b9d-dc1e-3f68-273015a07ebf/mza_5052026513509423270.jpg/600x600bb.jpg",
-      "duration": 782,
-      "date": "2026-12-19",
-      "desc": "\n        Can one humanoid policy make walking, stair climbing, and manipulation parts of the same learning problem? This episode examines SuperSONIC through its control architecture, reported results, and the experiments needed to judge a shared foundation model. We cover three questions: how motion and intention differ, why complete stair flights are an informative evaluation unit, and what separates a common skill interface from measurable cross-task transfer. The discussion spans simulation training and real-world Unitree G1 loco-manipulation. ([nvlabs.github.io](https://nvlabs.github.io/Su"
+      "duration": 744,
+      "date": "2026-12-21",
+      "desc": "\n        Can an autoregressive vision-language model reason through a task while controlling two robot arms in real time? This episode explains Ora's architecture, training recipe, and evidence for interactive bimanual manipulation. Built on Qwen3.5-9B, Ora interleaves language and action tokens in one continuing interaction, with downloadable weights and inference code. We unpack three questions: how compact action chunks support real-time execution, how Agentic DAgger turns language coaching into recovery experience, and what the simulation and external robot evaluations actually establish. "
      },
-     "start": 318,
-     "end": 612,
+     "start": 30,
+     "end": 400,
      "tag": "humanoids",
      "intro": {
-      "url": "m-7q4k/mix/2026-12-21-work/i0.mp3",
-      "dur": 19.7,
-      "text": "First, Embodied AI 101 on SuperSONIC, NVIDIA's single shared policy for a humanoid that walks, climbs stairs and handles objects. This stretch covers the stair-climbing results and the experiment that would prove skills really transfer between tasks, a useful test to keep in mind for the robot tutor idea."
+      "url": "m-7q4k/mix/2026-12-22-work/i0.mp3",
+      "dur": 15.9,
+      "text": "First, Embodied AI 101 on Ora, a nine billion parameter model that lets a two-armed robot think and move in real time, including recovering when a grasp fails. It's a good look at how robots learn from their own mistakes, which matters for your robot tutor idea."
      }
     },
     {
      "ep": {
-      "id": "mx-315114957-10796313",
-      "title": "Software Will Be Built for Agents, Not People | E2376",
+      "id": "mx-315114957-14907050",
+      "title": "OpenAI Just Gave Your Boss A Way To REPLACE You | TWiAI 44",
       "show": "This Week in Startups",
-      "url": "https://pscrb.fm/rss/p/traffic.megaphone.fm/LTANT8031228363.mp3",
+      "url": "https://pscrb.fm/rss/p/traffic.megaphone.fm/LTANT9452970361.mp3",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/4f/42/0e/4f420e73-86a3-f96a-152c-c4387697d74d/mza_2451050393234505388.jpg/600x600bb.jpg",
-      "duration": 5360,
+      "duration": 4003,
       "date": "2026-12-17",
-      "desc": "This Week In Startups is made possible by:\n\nNetSuite: https://netsuite.ai/twist\n\nDeel: https://deel.com/twist\n\nBase44: https://base44.com/twist\n\nPlaud: https://plaud.ai/twist\n\nToday\u2019s show:\n\nOpenAI\u2019s Skydive lets ChatGPT operate your Mac via voice, and our VC panel has been putting it to work since Monday. Sheel Mohnot uses it as a real-time podcast producer, while JCal has it orchestrating six AI accounts at once, as part of his domain name research. Sheel cautions that an even bigger shift is coming: software will soon be built exclusively for agents, not people clicking through screens.\n\nOn"
+      "desc": "Thanks to our partner, PayPal! Pay zero processing fees on your first $100K in eligible PayPal payment volume. Learn more at https://paypal.launch.co/\n\n\n\nToday\u2019s show:\n\nOpenAI\u2019s Skydive lets ChatGPT take over your Mac. Bloomberg\u2019s Mark Gurman says it\u2019s the biggest new AI feature since the launch of ChatGPT. Our panel hasn\u2019t tried it, and Jason says it\u2019s frustratingly slow, and painful compared to just interacting with your agent. We all agree that voice interfaces and agents operating without apps and UI is the future, but apparently the labs need a bit more time to cook.\n\nThis week\u2019s panel fe"
      },
-     "start": 2255,
-     "end": 2555,
-     "tag": "founder strategy",
+     "start": 477,
+     "end": 858,
+     "tag": "agents",
      "intro": {
-      "url": "m-7q4k/mix/2026-12-21-work/i1.mp3",
+      "url": "m-7q4k/mix/2026-12-22-work/i1.mp3",
       "dur": 9.9,
-      "text": "Next, This Week in Startups, on why revenue per employee is a better brag than headcount. Five minutes on running lean as AI agents take on more of the work."
+      "text": "Next, This Week in Startups asks whether everything will have an M C P connection. It's a quick take on where AI agents and connectors are heading, close to what you're building."
      }
     },
     {
      "ep": {
-      "id": "mx-1471913550-45527899",
-      "title": "How Starkey Is Redefining Hearing Aid Technology",
-      "show": "The Hearing Matters Podcast: Hearing Aids, Hearing Technology and Tinnitus",
-      "url": "https://www.buzzsprout.com/421432/episodes/20291546-how-starkey-is-redefining-hearing-aid-technology.mp3",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e8/6f/73/e86f735d-80f0-7243-32e6-575f69f00bfb/mza_17863128833803192631.jpg/600x600bb.jpg",
-      "duration": 784,
-      "date": "2026-12-18",
-      "desc": "Send us Fan MailIn this Friday Audiogram, Blaise Delfino, M.S. - HIS, sits down with Dr. Dave Fabry to explore how artificial intelligence has transformed hearing aids from single-purpose devices into multipurpose technology that supports overall health and wellness.From the introduction of Starkey Livio AI to the advancements in Starkey Omega AI+, we discuss the evolution of hearing aid technology and why features such as fall detection, physical activity tracking, and balance risk assessment are so meaningful.Dr. Fabry shares insight into the relationship between hearing loss and overall hea"
+      "id": "mx-1516475320-719072779",
+      "title": "334. Plan your 2027 like a VC",
+      "show": "Tech for Non-Techies",
+      "url": "https://traffic.libsyn.com/secure/techfornontechies/334_final.mp3?dest-id=2120279",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9b/8f/3e/9b8f3e52-da92-ea23-a12a-0e37a5334c12/mza_17079557013605417476.png/600x600bb.jpg",
+      "duration": 1084,
+      "date": "2026-12-16",
+      "desc": "Do you want to have breakthrough change or incremental change in 2027? Breakthrough means a big radical jump: a big new role, radical new visibility or a new venture. Incremental change is doing what you're already doing, but more and better. If it's breakthrough change you're after, this is the episode for you. In\u00a0this episode,\u00a0Sophia Matveeva breaks down how to plan for a year of big change. You'll learn how to make bets strategically, mitigate risk and recover when a bet doesn't work out. Listen to learn:  What a University of Chicago economist found about why Einstein had his breakthrough "
      },
-     "start": 225,
-     "end": 638,
-     "tag": "hearing tech",
+     "start": 282,
+     "end": 711,
+     "tag": "startups",
      "intro": {
-      "url": "m-7q4k/mix/2026-12-21-work/i2.mp3",
-      "dur": 17.7,
-      "text": "Now The Hearing Matters Podcast, with Doctor Dave Fabry of Starkey. He covers the intelligent assistant people actually use in their hearing aids, the link between hearing loss and whole body health, and fall detection, a look at where hearing devices are heading, worth knowing for Whispr."
+      "url": "m-7q4k/mix/2026-12-22-work/i2.mp3",
+      "dur": 10.5,
+      "text": "From Tech for Non-Techies, a moment on the difference between goals and bets, and how many bets to make without spreading too thin. A useful lens for planning your next year of projects."
      }
     },
     {
      "ep": {
-      "id": "mx-967352832-61942326",
-      "title": "ADU 1415: Drone-in-a-Box vs. Drone Pilots: Are Automated Docks a Threat to Your Business?",
-      "show": "Ask Drone U",
-      "url": "https://media.blubrry.com/askdroneu/content.blubrry.com/askdroneu/ADU_1416_sound_FINAL.mp3",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/86/8f/0b/868f0b0a-1892-0a54-5e3c-dd47098189dd/mza_3577981665202295361.jpg/600x600bb.jpg",
-      "duration": 2384,
-      "date": "2026-12-15",
-      "desc": "Breaking down the real economics, limitations, and opportunities of autonomous drone docks like Skydio and Brinc compared to human drone service providers.\n\nIn this episode of Ask Drone U, Paul and Rob tackle a critical question from listener Dylan in North Carolina: Is \"drone-in-a-box\" technology the biggest threat to the future of drone service providers (DSPs)?\nWhile many pilots worry that autonomous docking systems like the Skydio X10 and F10 docks or the Brinc Guardian will replace human operators, Paul and Rob break down the harsh economic and operational realities behind the hype. From "
+      "id": "mx-1794175433-979263631",
+      "title": "Can Your Breath Help Calm the Brain Changes Linked to Alzheimer's? | Dr. Navaz Habib, DC #94",
+      "show": "Alzheimer\u2019s Breakthrough with Dr. Josh Helman, MD",
+      "url": "https://episodes.captivate.fm/episode/0a6f495c-a25f-4b73-a941-c538ae35949f.mp3",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/3a/f1/a4/3af1a469-fed3-8fd7-9ea5-2a334c1162e5/mza_4337984939446168450.jpg/600x600bb.jpg",
+      "duration": 2897,
+      "date": "2026-12-17",
+      "desc": "\ud83d\udc49 Get Dr. Josh's Top 10 Supplements for Alzheimer's at http://drjosh.com/gift.\ud83d\udc49 Get Dr. Josh's GreenBrainsMD\u2122 Supplements - custom-crafted to support brain health at every stage \u2014 from daily prevention to deeper cellular support.\ud83e\udde0 BrainEase\u2122 \u2014 Magnesium - Daily Brain Support for Cognitive Clarity & Healthy Aging\ud83d\udee1\ufe0f BrainGuard\u2122 \u2014 Curcumin - Advanced Neuro Support & Cellular Protection\u2728 BrainRevive\u2122 \u2014 Liposomal Glutathione for Brain & Antioxidant SupportWant to learn more? Head to http://drjosh.com/buyFor personalized guidance and support with reversing & preventing Alzheimer's, you can reach out"
      },
-     "start": 860,
-     "end": 1305,
-     "tag": "drones",
+     "start": 960,
+     "end": 1320,
+     "tag": "brain health",
      "intro": {
-      "url": "m-7q4k/mix/2026-12-21-work/i3.mp3",
-      "dur": 12.8,
-      "text": "Then Ask Drone U on drone in a box systems. They walk through the hidden limits of automated docks, like range, flight time and charging, and the math of a four hundred thousand dollar dock versus a mobile pilot."
+      "url": "m-7q4k/mix/2026-12-22-work/i3.mp3",
+      "dur": 10.6,
+      "text": "Now a break for brain health. Alzheimer's Breakthrough walks through breathing techniques that may activate the vagus nerve, part of a conversation on inflammation and the brain."
      }
     },
     {
      "ep": {
-      "id": "mx-1590490542-953376287",
+      "id": "mx-1590490542-229788570",
       "title": "Brain Health: Can Visual Memory and a Blood Test Flag Early Amyloid?",
       "show": "The Longevity Podcast: Alzheimer's and Brain Health Research",
       "url": "https://www.buzzsprout.com/1856796/episodes/20295556-brain-health-can-visual-memory-and-a-blood-test-flag-early-amyloid.mp3",
@@ -107,16 +107,16 @@
       "desc": "Send us Fan MailWhen someone notices subtle memory slips but still scores normally on standard exams\u2014a stage called subjective cognitive decline\u2014can simple, noninvasive tools help spot early amyloid buildup in the brain? In this episode we look at a cross-sectional study of 231 older adults (157 with subjective cognitive decline and 74 normal controls) who completed amyloid and tau PET scans, blood biomarker panels, and cognitive testing. Pairing a delayed visuospatial memory test with blood p-tau217 identified amyloid-PET positivity with an AUC of 0.94, matching a two-marker blood panel (p-ta"
      },
      "start": 182,
-     "end": 518,
+     "end": 622,
      "tag": "brain health",
      "intro": {
-      "url": "m-7q4k/mix/2026-12-21-work/i4.mp3",
-      "dur": 14.9,
-      "text": "Last, The Longevity Podcast on whether a visual memory test plus a blood test can flag early amyloid, the protein buildup tied to Alzheimer's. This part compares three prediction models and explains why sample handling changes everything."
+      "url": "m-7q4k/mix/2026-12-22-work/i4.mp3",
+      "dur": 11.6,
+      "text": "Last, The Longevity Podcast on Alzheimer's research looks at amyloid positivity, how three prediction models compare, and how visual memory tests might flag early decline."
      }
     }
    ]
   }
  },
- "updated": "2026-12-21T10:00"
+ "updated": "2026-12-22T10:02"
 }
