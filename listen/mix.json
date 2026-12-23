@@ -3,41 +3,41 @@
   "work": {
    "lens": "work",
    "title": "Work mix",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "open": {
-    "url": "m-7q4k/mix/2026-12-22-work/open.mp3",
+    "url": "m-7q4k/mix/2026-12-23-work/open.mp3",
     "dur": 9.6,
     "text": "Good morning, Jeanne. Here's your Daily Mix: five moments from this week's episodes, about thirty minutes. Tap Full episode on any one that grabs you."
    },
    "close": {
-    "url": "m-7q4k/mix/2026-12-22-work/close.mp3",
+    "url": "m-7q4k/mix/2026-12-23-work/close.mp3",
     "dur": 8.5,
     "text": "That's the mix. Anything worth keeping, say hark, save that, or add a note, and it goes into your learning log. See you tomorrow."
    },
    "segments": [
     {
      "ep": {
-      "id": "mx-1831534364-496605205",
-      "title": "Ora: A 9B VLM for Real-Time Bimanual Manipulation",
+      "id": "mx-1831534364-27196109",
+      "title": "TianYi 3.0: Can Pelican World Models Deliver Factory Autonomy?",
       "show": "Embodied AI 101",
-      "url": "https://media.transistor.fm/7aac74a1/e534078d.mp3",
+      "url": "https://media.transistor.fm/3cdadb5d/9b7db6e6.mp3",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/06/9b/9d/069b9d36-0b9d-dc1e-3f68-273015a07ebf/mza_5052026513509423270.jpg/600x600bb.jpg",
-      "duration": 744,
-      "date": "2026-12-21",
-      "desc": "\n        Can an autoregressive vision-language model reason through a task while controlling two robot arms in real time? This episode explains Ora's architecture, training recipe, and evidence for interactive bimanual manipulation. Built on Qwen3.5-9B, Ora interleaves language and action tokens in one continuing interaction, with downloadable weights and inference code. We unpack three questions: how compact action chunks support real-time execution, how Agentic DAgger turns language coaching into recovery experience, and what the simulation and external robot evaluations actually establish. "
+      "duration": 808,
+      "date": "2026-12-22",
+      "desc": "\n        Can TianYi 3.0's combination of vision-language models and world-model policies translate into useful factory autonomy? This episode separates X-Humanoid's hardware announcement from the architectures and experiments supporting its Pelican model family. We cover three questions: how Pelican-VL and TG-WGI divide reasoning from execution; how Pelican-Unify's grounding and visual-history mechanisms connect instructions to actions; and what the reported benchmarks actually measure. The technical story spans a wheeled humanoid aimed at manufacturing and inspection, generated robot videos, "
      },
-     "start": 30,
-     "end": 400,
+     "start": 25,
+     "end": 480,
      "tag": "humanoids",
      "intro": {
-      "url": "m-7q4k/mix/2026-12-22-work/i0.mp3",
-      "dur": 15.9,
-      "text": "First, Embodied AI 101 on Ora, a nine billion parameter model that lets a two-armed robot think and move in real time, including recovering when a grasp fails. It's a good look at how robots learn from their own mistakes, which matters for your robot tutor idea."
+      "url": "m-7q4k/mix/2026-12-23-work/i0.mp3",
+      "dur": 11.6,
+      "text": "First, Embodied AI 101 on a wheeled humanoid aimed at factory work. It asks what a robot should remember after a failed grasp, which bears directly on your robot tutor idea."
      }
     },
     {
      "ep": {
-      "id": "mx-315114957-14907050",
+      "id": "mx-315114957-929543262",
       "title": "OpenAI Just Gave Your Boss A Way To REPLACE You | TWiAI 44",
       "show": "This Week in Startups",
       "url": "https://pscrb.fm/rss/p/traffic.megaphone.fm/LTANT9452970361.mp3",
@@ -50,34 +50,34 @@
      "end": 858,
      "tag": "agents",
      "intro": {
-      "url": "m-7q4k/mix/2026-12-22-work/i1.mp3",
-      "dur": 9.9,
-      "text": "Next, This Week in Startups asks whether everything will have an M C P connection. It's a quick take on where AI agents and connectors are heading, close to what you're building."
+      "url": "m-7q4k/mix/2026-12-23-work/i1.mp3",
+      "dur": 9.7,
+      "text": "Next, This Week in Startups asks whether everything will end up with an M C P connector. That is a useful read on where your agent and connector work is heading."
      }
     },
     {
      "ep": {
-      "id": "mx-1516475320-719072779",
-      "title": "334. Plan your 2027 like a VC",
-      "show": "Tech for Non-Techies",
-      "url": "https://traffic.libsyn.com/secure/techfornontechies/334_final.mp3?dest-id=2120279",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9b/8f/3e/9b8f3e52-da92-ea23-a12a-0e37a5334c12/mza_17079557013605417476.png/600x600bb.jpg",
-      "duration": 1084,
-      "date": "2026-12-16",
-      "desc": "Do you want to have breakthrough change or incremental change in 2027? Breakthrough means a big radical jump: a big new role, radical new visibility or a new venture. Incremental change is doing what you're already doing, but more and better. If it's breakthrough change you're after, this is the episode for you. In\u00a0this episode,\u00a0Sophia Matveeva breaks down how to plan for a year of big change. You'll learn how to make bets strategically, mitigate risk and recover when a bet doesn't work out. Listen to learn:  What a University of Chicago economist found about why Einstein had his breakthrough "
+      "id": "mx-1590490542-599509672",
+      "title": "Brain Health: Are Brain-Health Phone Apps Worth the Cost?",
+      "show": "The Longevity Podcast: Alzheimer's and Brain Health Research",
+      "url": "https://www.buzzsprout.com/1856796/episodes/20307712-brain-health-are-brain-health-phone-apps-worth-the-cost.mp3",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9b/0c/d6/9b0cd672-3709-e403-a083-bb7a729b9279/mza_10152406030064887753.jpg/600x600bb.jpg",
+      "duration": 1260,
+      "date": "2026-12-22",
+      "desc": "Send us Fan MailCan a smartphone app paired with a human lifestyle coach help prevent dementia, and is it worth what it costs? In this episode we look at a health-economic study that used a computer simulation to project the 12-to-18-month results of a coach-supported mobile health program for adults aged 55 to 75 at increased risk of dementia into long-term effects on dementia, heart attack, stroke, quality of life, and care costs. In a simulated group of 100,000 people, the program avoided an estimated 140 to 206 dementia cases and gave each person about half a month more disease-free time, "
      },
-     "start": 282,
-     "end": 711,
-     "tag": "startups",
+     "start": 115,
+     "end": 590,
+     "tag": "brain health",
      "intro": {
-      "url": "m-7q4k/mix/2026-12-22-work/i2.mp3",
-      "dur": 10.5,
-      "text": "From Tech for Non-Techies, a moment on the difference between goals and bets, and how many bets to make without spreading too thin. A useful lens for planning your next year of projects."
+      "url": "m-7q4k/mix/2026-12-23-work/i2.mp3",
+      "dur": 11.0,
+      "text": "From the Longevity Podcast, a look at brain health phone apps paired with a human coach, and whether the cost makes sense at scale. It's a practical angle on prevention for Alzheimer's."
      }
     },
     {
      "ep": {
-      "id": "mx-1794175433-979263631",
+      "id": "mx-1794175433-10902166",
       "title": "Can Your Breath Help Calm the Brain Changes Linked to Alzheimer's? | Dr. Navaz Habib, DC #94",
       "show": "Alzheimer\u2019s Breakthrough with Dr. Josh Helman, MD",
       "url": "https://episodes.captivate.fm/episode/0a6f495c-a25f-4b73-a941-c538ae35949f.mp3",
@@ -90,33 +90,33 @@
      "end": 1320,
      "tag": "brain health",
      "intro": {
-      "url": "m-7q4k/mix/2026-12-22-work/i3.mp3",
-      "dur": 10.6,
-      "text": "Now a break for brain health. Alzheimer's Breakthrough walks through breathing techniques that may activate the vagus nerve, part of a conversation on inflammation and the brain."
+      "url": "m-7q4k/mix/2026-12-23-work/i3.mp3",
+      "dur": 8.9,
+      "text": "Now the Alzheimer's Breakthrough podcast, on breathing techniques that activate the vagus nerve, and how that connects to inflammation in the brain."
      }
     },
     {
      "ep": {
-      "id": "mx-1590490542-229788570",
-      "title": "Brain Health: Can Visual Memory and a Blood Test Flag Early Amyloid?",
-      "show": "The Longevity Podcast: Alzheimer's and Brain Health Research",
-      "url": "https://www.buzzsprout.com/1856796/episodes/20295556-brain-health-can-visual-memory-and-a-blood-test-flag-early-amyloid.mp3",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9b/0c/d6/9b0cd672-3709-e403-a083-bb7a729b9279/mza_10152406030064887753.jpg/600x600bb.jpg",
-      "duration": 722,
-      "date": "2026-12-19",
-      "desc": "Send us Fan MailWhen someone notices subtle memory slips but still scores normally on standard exams\u2014a stage called subjective cognitive decline\u2014can simple, noninvasive tools help spot early amyloid buildup in the brain? In this episode we look at a cross-sectional study of 231 older adults (157 with subjective cognitive decline and 74 normal controls) who completed amyloid and tau PET scans, blood biomarker panels, and cognitive testing. Pairing a delayed visuospatial memory test with blood p-tau217 identified amyloid-PET positivity with an AUC of 0.94, matching a two-marker blood panel (p-ta"
+      "id": "mx-1516475320-260756975",
+      "title": "335. The innovator's funnel: 6 steps, where are you?",
+      "show": "Tech for Non-Techies",
+      "url": "https://traffic.libsyn.com/secure/techfornontechies/335_final.mp3?dest-id=2120279",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9b/8f/3e/9b8f3e52-da92-ea23-a12a-0e37a5334c12/mza_17079557013605417476.png/600x600bb.jpg",
+      "duration": 1102,
+      "date": "2026-12-23",
+      "desc": "If you're working hard on something new (a venture, a product or a new initiative at work) and it feels like you're doing all the things but not moving forward, this is the episode for you. Sophia Matveeva calls it the innovator's funnel: six steps that innovators take, and very few professionals make it to the end. In this episode, Sophia walks through each step, so you can see where you are right now and what the journey ahead looks like. Listen to learn:  Why having an idea is the easiest step, and why so many talented professionals drop out right after it How one of Sophia's clients saw th"
      },
-     "start": 182,
-     "end": 622,
-     "tag": "brain health",
+     "start": 578,
+     "end": 866,
+     "tag": "founder strategy",
      "intro": {
-      "url": "m-7q4k/mix/2026-12-22-work/i4.mp3",
-      "dur": 11.6,
-      "text": "Last, The Longevity Podcast on Alzheimer's research looks at amyloid positivity, how three prediction models compare, and how visual memory tests might flag early decline."
+      "url": "m-7q4k/mix/2026-12-23-work/i4.mp3",
+      "dur": 9.4,
+      "text": "Last, Tech for Non Techies on why people get stuck when trying to innovate, then what you don't know and being clever when things go wrong. Good founder fuel for the new year."
      }
     }
    ]
   }
  },
- "updated": "2026-12-22T10:02"
+ "updated": "2026-12-23T10:01"
 }
