@@ -5,6 +5,16 @@
   "why": "Your weekday briefings from Hark",
   "episodes": [
    {
+    "id": "hark-morning-signal-2026-12-23",
+    "title": "Morning Signal \u00b7 Wed Dec 23",
+    "show": "Morning Signal",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/morning-signal-2026-12-23.mp3",
+    "date": "2026-12-23",
+    "duration": 1173,
+    "art": "art-morning-signal.png",
+    "desc": "Your weekday commute briefing from Hark."
+   },
+   {
     "id": "hark-morning-signal-2026-12-22",
     "title": "Morning Signal \u00b7 Tue Dec 22",
     "show": "Morning Signal",
@@ -101,26 +111,6 @@
     "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/morning-signal-2026-12-09.mp3",
     "date": "2026-12-09",
     "duration": 1183,
-    "art": "art-morning-signal.png",
-    "desc": "Your weekday commute briefing from Hark."
-   },
-   {
-    "id": "hark-morning-signal-2026-12-08",
-    "title": "Morning Signal \u00b7 Tue Dec 8",
-    "show": "Morning Signal",
-    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/morning-signal-2026-12-08.mp3",
-    "date": "2026-12-08",
-    "duration": 1184,
-    "art": "art-morning-signal.png",
-    "desc": "Your weekday commute briefing from Hark."
-   },
-   {
-    "id": "hark-morning-signal-catchup-2026-12-08",
-    "title": "Catch-up \u00b7 Morning Signal \u00b7 Tue Dec 8",
-    "show": "Morning Signal",
-    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/morning-signal-catchup-2026-12-08.mp3",
-    "date": "2026-12-08",
-    "duration": 1487,
     "art": "art-morning-signal.png",
     "desc": "Your weekday commute briefing from Hark."
    }
