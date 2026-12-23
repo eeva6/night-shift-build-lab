@@ -105,16 +105,12 @@ function touchHistory(ep) {
 function recordPos(force) {
   if (mixState && mixState.phase !== 'clip') return;
   if (!S.current || !isFinite(audio.currentTime)) return;
-  const now = Date.now(); if (!force && now - lastSaved < 4000) return; lastSaved = now;
-  const h = S.history[S.current.id] || { ep: S.current };
-  h.pos = audio.currentTime; h.dur = audio.duration || S.current.duration || 0; h.last = now;
-  if (h.dur && h.pos > h.dur - 30) h.done = true;
-  S.history[S.current.id] = h; save();
-  if ('mediaSession' in navigator && navigator.mediaSession.setPositionState && isFinite(audio.duration)) {
-    try { navigator.mediaSession.setPositionState({ duration: audio.duration, position: Math.min(audio.currentTime, audio.duration), playbackRate: audio.playbackRate }); } catch {}
-  }
+  const now = Date.now(); if (!ListenResume.shouldSave(force, now, lastSaved)) return; lastSaved = now;
+  S.history[S.current.id] = ListenResume.record(S.history[S.current.id] || { ep: S.current }, S.current, audio.currentTime, audio.duration, now); save();
+  const ps = ListenResume.positionState(audio.currentTime, audio.duration, audio.playbackRate);
+  if (ps && 'mediaSession' in navigator && navigator.mediaSession.setPositionState) { try { navigator.mediaSession.setPositionState(ps); } catch {} }
 }
-const skip = d => { if (!S.current) return; audio.currentTime = Math.max(0, Math.min((audio.duration || 1e9) - 1, audio.currentTime + d)); recordPos(true); };
+const skip = d => { if (!S.current) return; audio.currentTime = ListenResume.skipTarget(audio.currentTime, d, audio.duration); recordPos(true); };
 const togglePlay = () => { if (!S.current) return; if (audio.paused) { wantPlaying = true; audio.play().catch(e => toast('Tap play again: ' + e.message)); } else { wantPlaying = false; audio.pause(); } };
 function playNext() {
   if (mixState) return mixAdvance();
