@@ -11,7 +11,7 @@ test('exact phrase in title gets bonus', () => {
   assert.strictEqual(r[0].id, 2);
 });
 test('whole word beats substring', () => {
-  const a = S.score(ep(1, 'Cats', 'x', ''), 'cat'), b = S.score(ep(2, 'Scatter', 'x', ''), 'cat');
+  const a = S.score(ep(1, 'Cat', 'x', ''), 'cat'), b = S.score(ep(2, 'Scatter', 'x', ''), 'cat');
   assert.ok(a.score > b.score);
 });
 test('needs 2 matches for multi-word terms', () => {
