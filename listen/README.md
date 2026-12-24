@@ -11,10 +11,11 @@ cd listen && python3 -m http.server 8000   # open http://localhost:8000
 
 ## Tests
 ```
-node --test listen/test/sync.test.js listen/test/voice.test.js listen/test/queue.test.js
+node --test listen/test/sync.test.js listen/test/voice.test.js listen/test/queue.test.js listen/test/resume.test.js listen/test/search.test.js
 ```
 
 ## Changelog
+- **2026-12-24 v19: episode search ranking is testable; resume rewinds 3 s.** Episode-search scoring moved into `search.js` (pure): title words weigh more than show, then description; whole words beat substrings; an exact phrase in the title gets a bonus; duplicates dropped; ties newest first. Resuming an episode now starts 3 s before where you stopped (`startAt`, previously tested but unwired). Result: 8 new Node tests pass; sync 11/11, voice 7/7, queue 7/7, resume 6/6 still pass. Not run in a real browser; ranking quality on live Apple results not measured.
 - **2026-12-23 v18: progress/skip logic is testable.** Position recording, the finished-near-end rule, skip clamping and Media Session (lock screen) position state moved out of app.js into `resume.js` (pure functions). The position state is now skipped when duration is invalid. Result: 6 new Node tests pass; sync 11/11, voice 7/7, queue 7/7 still pass. `startAt` (3 s rewind) is tested but not wired in yet. Not exercised in a real browser or on a lock screen.
 - **2026-12-22 v16: queue/back logic is testable.** Add-to-queue, play-next, advance and Back moved out of app.js into `queue.js` (pure functions, same behavior). Result: 7 new Node tests pass (dedupe, front/back, advance marks done only near end, Back needs >5 s, cap 10, resume/restart); voice 7/7 and sync 11/11 still pass. Not exercised in a real browser.
 - **2026-12-21 v15: voice parsing is testable.** Wake-word and command parsing moved out of app.js into `voice.js` (pure functions; app executes the returned intent). Added soundalikes (hawke, haak). Result: 7/7 Node tests pass (`node --test listen/test/voice.test.js`) over soundalike wake words, arming, host-speech rejection, custom wake word, skip/speed/note/search/ask commands; sync tests still 11/11. Real microphone recognition is not tested here; this checks the text parsing only.

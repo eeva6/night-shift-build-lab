@@ -1,5 +1,5 @@
-const C='listen-v18';
-const SHELL=['./','index.html','app.css?v=18','sync.js?v=18','voice.js?v=18','queue.js?v=18','resume.js?v=18','app.js?v=18','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const C='listen-v19';
+const SHELL=['./','index.html','app.css?v=19','sync.js?v=19','voice.js?v=19','queue.js?v=19','resume.js?v=19','search.js?v=19','app.js?v=19','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim();});
 self.addEventListener('fetch',e=>{

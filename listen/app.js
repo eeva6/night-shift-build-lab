@@ -86,8 +86,7 @@ async function playEpisode(ep, opts = {}) {
   touchHistory(ep);
   save(); renderNow(); renderBack();
   try { audio.src = await srcFor(ep); } catch (e) { toast(e.message); return; }
-  const start = opts.at != null ? opts.at : posOf(ep);
-  const h = S.history[ep.id]; const resumeAt = opts.at != null ? opts.at : ((h && h.done) ? 0 : start);
+  const resumeAt = ListenResume.startAt(S.history[ep.id], opts.at);
   audio.defaultPlaybackRate = audio.playbackRate = S.settings.speed || 1;
   const go = () => { try { if (resumeAt > 1) audio.currentTime = resumeAt; } catch {} };
   audio.addEventListener('loadedmetadata', go, { once: true });
@@ -307,12 +306,7 @@ async function search() {
   try {
     const j = await (await fetch(u)).json();
     if (mode === 'episodes') {
-      const words = term.toLowerCase().split(/\s+/).filter(w => w.length > 2);
-      const seenIds = new Set();
-      const eps = j.results.filter(r => r.episodeUrl).map(itEp).filter(e => { if (seenIds.has(e.id) || seenIds.has(e.url)) return false; seenIds.add(e.id); seenIds.add(e.url); return true; })
-        .map(e => { const hay = (e.title + ' ' + e.show + ' ' + e.desc).toLowerCase(); e._score = words.filter(w => hay.includes(w)).length; return e; })
-        .filter(e => !words.length || e._score >= Math.min(2, words.length))
-        .sort((a, b) => b._score - a._score || b.date.localeCompare(a.date));
+      const eps = ListenSearch.rank(j.results.filter(r => r.episodeUrl).map(itEp), term);
       ul.innerHTML = eps.map(e => itemHTML(e, stdActs)).join('') || '<p class="empty">No episodes found.</p>';
       bindList(ul, eps, stdHandlers);
     } else {
