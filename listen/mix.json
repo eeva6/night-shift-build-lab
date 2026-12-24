@@ -3,120 +3,100 @@
   "work": {
    "lens": "work",
    "title": "Work mix",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "open": {
-    "url": "m-7q4k/mix/2026-12-23-work/open.mp3",
-    "dur": 9.6,
-    "text": "Good morning, Jeanne. Here's your Daily Mix: five moments from this week's episodes, about thirty minutes. Tap Full episode on any one that grabs you."
+    "url": "m-7q4k/mix/2026-12-24-work/open.mp3",
+    "dur": 9.1,
+    "text": "Good morning, Jeanne. Here's your Daily Mix: four moments from this week's episodes, about half an hour. Tap Full episode on any one that grabs you."
    },
    "close": {
-    "url": "m-7q4k/mix/2026-12-23-work/close.mp3",
+    "url": "m-7q4k/mix/2026-12-24-work/close.mp3",
     "dur": 8.5,
     "text": "That's the mix. Anything worth keeping, say hark, save that, or add a note, and it goes into your learning log. See you tomorrow."
    },
    "segments": [
     {
      "ep": {
-      "id": "mx-1831534364-27196109",
-      "title": "TianYi 3.0: Can Pelican World Models Deliver Factory Autonomy?",
+      "id": "mx-6846185337-531585910",
+      "title": "When the Person Teaching the Robot Isn\u2019t a Roboticist",
+      "show": "Robot Imitation Learning",
+      "url": "https://raw.githubusercontent.com/lukasiewiczzachary-svg/robot-radio-feed/main/audio/12030ff9-9ce6-5ac8-8624-7f87f3e6606f.mp3",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/95/8e/d9/958ed977-20f4-d533-77da-d9b9a74ed7ea/mza_9270815835449464846.jpg/600x600bb.jpg",
+      "duration": 322,
+      "date": "2026-12-24",
+      "desc": "Georgia Tech\u2019s seminar listing describes Yuchen Cui\u2019s research on learning from imperfect examples, clarifying questions, and ordinary feedback from people who aren\u2019t trained roboticists.Read the articlePrimary sourceA Robot Learns the Move With Limits Built InA Robot Learns to Balance a Pole by Watching a Person"
+     },
+     "start": 0,
+     "end": 305,
+     "tag": "robot learning",
+     "intro": {
+      "url": "m-7q4k/mix/2026-12-24-work/i0.mp3",
+      "dur": 12.9,
+      "text": "From Robot Imitation Learning: a short episode on teaching robots when the teacher isn't a roboticist. It's the heart of your robot tutor idea, since ordinary people have to be able to show a robot what to do."
+     }
+    },
+    {
+     "ep": {
+      "id": "mx-1831534364-974046462",
+      "title": "ProBE: VLA Adaptation Without New Robot Demonstrations",
       "show": "Embodied AI 101",
-      "url": "https://media.transistor.fm/3cdadb5d/9b7db6e6.mp3",
+      "url": "https://media.transistor.fm/c1af3b1e/cb3ec0ec.mp3",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/06/9b/9d/069b9d36-0b9d-dc1e-3f68-273015a07ebf/mza_5052026513509423270.jpg/600x600bb.jpg",
-      "duration": 808,
-      "date": "2026-12-22",
-      "desc": "\n        Can TianYi 3.0's combination of vision-language models and world-model policies translate into useful factory autonomy? This episode separates X-Humanoid's hardware announcement from the architectures and experiments supporting its Pelican model family. We cover three questions: how Pelican-VL and TG-WGI divide reasoning from execution; how Pelican-Unify's grounding and visual-history mechanisms connect instructions to actions; and what the reported benchmarks actually measure. The technical story spans a wheeled humanoid aimed at manufacturing and inspection, generated robot videos, "
-     },
-     "start": 25,
-     "end": 480,
-     "tag": "humanoids",
-     "intro": {
-      "url": "m-7q4k/mix/2026-12-23-work/i0.mp3",
-      "dur": 11.6,
-      "text": "First, Embodied AI 101 on a wheeled humanoid aimed at factory work. It asks what a robot should remember after a failed grasp, which bears directly on your robot tutor idea."
-     }
-    },
-    {
-     "ep": {
-      "id": "mx-315114957-929543262",
-      "title": "OpenAI Just Gave Your Boss A Way To REPLACE You | TWiAI 44",
-      "show": "This Week in Startups",
-      "url": "https://pscrb.fm/rss/p/traffic.megaphone.fm/LTANT9452970361.mp3",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/4f/42/0e/4f420e73-86a3-f96a-152c-c4387697d74d/mza_2451050393234505388.jpg/600x600bb.jpg",
-      "duration": 4003,
-      "date": "2026-12-17",
-      "desc": "Thanks to our partner, PayPal! Pay zero processing fees on your first $100K in eligible PayPal payment volume. Learn more at https://paypal.launch.co/\n\n\n\nToday\u2019s show:\n\nOpenAI\u2019s Skydive lets ChatGPT take over your Mac. Bloomberg\u2019s Mark Gurman says it\u2019s the biggest new AI feature since the launch of ChatGPT. Our panel hasn\u2019t tried it, and Jason says it\u2019s frustratingly slow, and painful compared to just interacting with your agent. We all agree that voice interfaces and agents operating without apps and UI is the future, but apparently the labs need a bit more time to cook.\n\nThis week\u2019s panel fe"
-     },
-     "start": 477,
-     "end": 858,
-     "tag": "agents",
-     "intro": {
-      "url": "m-7q4k/mix/2026-12-23-work/i1.mp3",
-      "dur": 9.7,
-      "text": "Next, This Week in Startups asks whether everything will end up with an M C P connector. That is a useful read on where your agent and connector work is heading."
-     }
-    },
-    {
-     "ep": {
-      "id": "mx-1590490542-599509672",
-      "title": "Brain Health: Are Brain-Health Phone Apps Worth the Cost?",
-      "show": "The Longevity Podcast: Alzheimer's and Brain Health Research",
-      "url": "https://www.buzzsprout.com/1856796/episodes/20307712-brain-health-are-brain-health-phone-apps-worth-the-cost.mp3",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9b/0c/d6/9b0cd672-3709-e403-a083-bb7a729b9279/mza_10152406030064887753.jpg/600x600bb.jpg",
-      "duration": 1260,
-      "date": "2026-12-22",
-      "desc": "Send us Fan MailCan a smartphone app paired with a human lifestyle coach help prevent dementia, and is it worth what it costs? In this episode we look at a health-economic study that used a computer simulation to project the 12-to-18-month results of a coach-supported mobile health program for adults aged 55 to 75 at increased risk of dementia into long-term effects on dementia, heart attack, stroke, quality of life, and care costs. In a simulated group of 100,000 people, the program avoided an estimated 140 to 206 dementia cases and gave each person about half a month more disease-free time, "
-     },
-     "start": 115,
-     "end": 590,
-     "tag": "brain health",
-     "intro": {
-      "url": "m-7q4k/mix/2026-12-23-work/i2.mp3",
-      "dur": 11.0,
-      "text": "From the Longevity Podcast, a look at brain health phone apps paired with a human coach, and whether the cost makes sense at scale. It's a practical angle on prevention for Alzheimer's."
-     }
-    },
-    {
-     "ep": {
-      "id": "mx-1794175433-10902166",
-      "title": "Can Your Breath Help Calm the Brain Changes Linked to Alzheimer's? | Dr. Navaz Habib, DC #94",
-      "show": "Alzheimer\u2019s Breakthrough with Dr. Josh Helman, MD",
-      "url": "https://episodes.captivate.fm/episode/0a6f495c-a25f-4b73-a941-c538ae35949f.mp3",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/3a/f1/a4/3af1a469-fed3-8fd7-9ea5-2a334c1162e5/mza_4337984939446168450.jpg/600x600bb.jpg",
-      "duration": 2897,
-      "date": "2026-12-17",
-      "desc": "\ud83d\udc49 Get Dr. Josh's Top 10 Supplements for Alzheimer's at http://drjosh.com/gift.\ud83d\udc49 Get Dr. Josh's GreenBrainsMD\u2122 Supplements - custom-crafted to support brain health at every stage \u2014 from daily prevention to deeper cellular support.\ud83e\udde0 BrainEase\u2122 \u2014 Magnesium - Daily Brain Support for Cognitive Clarity & Healthy Aging\ud83d\udee1\ufe0f BrainGuard\u2122 \u2014 Curcumin - Advanced Neuro Support & Cellular Protection\u2728 BrainRevive\u2122 \u2014 Liposomal Glutathione for Brain & Antioxidant SupportWant to learn more? Head to http://drjosh.com/buyFor personalized guidance and support with reversing & preventing Alzheimer's, you can reach out"
-     },
-     "start": 960,
-     "end": 1320,
-     "tag": "brain health",
-     "intro": {
-      "url": "m-7q4k/mix/2026-12-23-work/i3.mp3",
-      "dur": 8.9,
-      "text": "Now the Alzheimer's Breakthrough podcast, on breathing techniques that activate the vagus nerve, and how that connects to inflammation in the brain."
-     }
-    },
-    {
-     "ep": {
-      "id": "mx-1516475320-260756975",
-      "title": "335. The innovator's funnel: 6 steps, where are you?",
-      "show": "Tech for Non-Techies",
-      "url": "https://traffic.libsyn.com/secure/techfornontechies/335_final.mp3?dest-id=2120279",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9b/8f/3e/9b8f3e52-da92-ea23-a12a-0e37a5334c12/mza_17079557013605417476.png/600x600bb.jpg",
-      "duration": 1102,
+      "duration": 784,
       "date": "2026-12-23",
-      "desc": "If you're working hard on something new (a venture, a product or a new initiative at work) and it feels like you're doing all the things but not moving forward, this is the episode for you. Sophia Matveeva calls it the innovator's funnel: six steps that innovators take, and very few professionals make it to the end. In this episode, Sophia walks through each step, so you can see where you are right now and what the journey ahead looks like. Listen to learn:  Why having an idea is the easiest step, and why so many talented professionals drop out right after it How one of Sophia's clients saw th"
+      "desc": "\n        Can a robot recover its manipulation skills after a camera or action-frame change without another teleoperation session? This episode explains how ProBE turns autonomous motion into adaptation data for an already trained vision-language-action policy. We cover three questions: why inverse dynamics uses the policy's existing action expert; how layer-sharing measurements guide skill-preserving updates; and why completed manipulation tasks are the decisive test of transfer. The architecture connects motion prediction directly to the controller used for execution. ([raw.githubusercontent."
      },
-     "start": 578,
-     "end": 866,
-     "tag": "founder strategy",
+     "start": 37,
+     "end": 422,
+     "tag": "robot learning",
      "intro": {
-      "url": "m-7q4k/mix/2026-12-23-work/i4.mp3",
-      "dur": 9.4,
-      "text": "Last, Tech for Non Techies on why people get stuck when trying to innovate, then what you don't know and being clever when things go wrong. Good founder fuel for the new year."
+      "url": "m-7q4k/mix/2026-12-24-work/i1.mp3",
+      "dur": 12.9,
+      "text": "From Embodied AI 101: how a robot can recover its skills after its camera is moved, without anyone demonstrating the task again. Useful for thinking about robots that have to keep working in the real world."
+     }
+    },
+    {
+     "ep": {
+      "id": "mx-315114957-927536197",
+      "title": "Phantom Neuro\u2019s Implant Lets You Control a Robot by Thinking | E2379",
+      "show": "This Week in Startups",
+      "url": "https://pscrb.fm/rss/p/traffic.megaphone.fm/LTANT4130582105.mp3",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/4f/42/0e/4f420e73-86a3-f96a-152c-c4387697d74d/mza_2451050393234505388.jpg/600x600bb.jpg",
+      "duration": 3286,
+      "date": "2026-12-23",
+      "desc": "This Week In Startups is made possible by:\n\nNorthwest Registered Agent: https://www.northwestregisteredagent.com/twistdomain\n\nG2i: https://g2i.co/twist\n\nDeel: https://deel.com/twist\n\nToday\u2019s show:\n\nAn amputee just has to think about moving the hand that they lost, and a drone flies. Or a robotic hand closes. Or a laptop keyboard enters the words \u201cHello world.\u201d And Phantom Neuro can make this happen without touching the actual brain.\n\nDr. Connor Glass, founder and CEO of Phantom Neuro, joins Jason to showcase his Phantom X sensor, which sits just under the users\u2019 forearm skin, and reads the mus"
+     },
+     "start": 2113,
+     "end": 2476,
+     "tag": "startups",
+     "intro": {
+      "url": "m-7q4k/mix/2026-12-24-work/i2.mp3",
+      "dur": 10.3,
+      "text": "From This Week in Startups: the founders discuss reading The Mom Test, and how to get useful customer interviews. It's a good fit as you test ideas with real customers."
+     }
+    },
+    {
+     "ep": {
+      "id": "mx-1590490542-560756690",
+      "title": "Brain Health: Do Dementia Risk Scores Predict Cognitive Decline?",
+      "show": "The Longevity Podcast: Alzheimer's and Brain Health Research",
+      "url": "https://www.buzzsprout.com/1856796/episodes/20313511-brain-health-do-dementia-risk-scores-predict-cognitive-decline.mp3",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9b/0c/d6/9b0cd672-3709-e403-a083-bb7a729b9279/mza_10152406030064887753.jpg/600x600bb.jpg",
+      "duration": 1290,
+      "date": "2026-12-23",
+      "desc": "Send us Fan MailCan a lifestyle and health risk score actually predict who will experience cognitive decline? In this deep dive, we examine a 15-year Norwegian HUNT study of 7,221 dementia-free older adults comparing eight major dementia risk scores\u2014including ANU-ADRI, CAIDE, CogDrisk, LIBRA, LIBRA2, UKBDRS, UKBDRS-APOE, and a Lancet Commission-based score. While all eight scores tracked meaningful group-level differences in cognitive function and decline, none outperformed age and education alone at predicting who would experience a significant drop in cognition\u2014highlighting why risk scores a"
+     },
+     "start": 660,
+     "end": 1115,
+     "tag": "brain health",
+     "intro": {
+      "url": "m-7q4k/mix/2026-12-24-work/i3.mp3",
+      "dur": 11.9,
+      "text": "From The Longevity Podcast on Alzheimer's and brain health: why a dementia risk score can describe a group well but still struggle to predict one person, and what age and education add."
      }
     }
    ]
   }
  },
- "updated": "2026-12-23T10:01"
+ "updated": "2026-12-24T10:02"
 }
