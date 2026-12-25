@@ -3,100 +3,120 @@
   "work": {
    "lens": "work",
    "title": "Work mix",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "open": {
-    "url": "m-7q4k/mix/2026-12-24-work/open.mp3",
-    "dur": 9.1,
-    "text": "Good morning, Jeanne. Here's your Daily Mix: four moments from this week's episodes, about half an hour. Tap Full episode on any one that grabs you."
+    "url": "m-7q4k/mix/2026-12-25-work/open.mp3",
+    "dur": 9.3,
+    "text": "Good morning, Jeanne. Here's your Daily Mix: five moments from this week's episodes, about half an hour. Tap Full episode on any one that grabs you."
    },
    "close": {
-    "url": "m-7q4k/mix/2026-12-24-work/close.mp3",
+    "url": "m-7q4k/mix/2026-12-25-work/close.mp3",
     "dur": 8.5,
     "text": "That's the mix. Anything worth keeping, say hark, save that, or add a note, and it goes into your learning log. See you tomorrow."
    },
    "segments": [
     {
      "ep": {
-      "id": "mx-6846185337-531585910",
-      "title": "When the Person Teaching the Robot Isn\u2019t a Roboticist",
-      "show": "Robot Imitation Learning",
-      "url": "https://raw.githubusercontent.com/lukasiewiczzachary-svg/robot-radio-feed/main/audio/12030ff9-9ce6-5ac8-8624-7f87f3e6606f.mp3",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/95/8e/d9/958ed977-20f4-d533-77da-d9b9a74ed7ea/mza_9270815835449464846.jpg/600x600bb.jpg",
-      "duration": 322,
-      "date": "2026-12-24",
-      "desc": "Georgia Tech\u2019s seminar listing describes Yuchen Cui\u2019s research on learning from imperfect examples, clarifying questions, and ordinary feedback from people who aren\u2019t trained roboticists.Read the articlePrimary sourceA Robot Learns the Move With Limits Built InA Robot Learns to Balance a Pole by Watching a Person"
-     },
-     "start": 0,
-     "end": 305,
-     "tag": "robot learning",
-     "intro": {
-      "url": "m-7q4k/mix/2026-12-24-work/i0.mp3",
-      "dur": 12.9,
-      "text": "From Robot Imitation Learning: a short episode on teaching robots when the teacher isn't a roboticist. It's the heart of your robot tutor idea, since ordinary people have to be able to show a robot what to do."
-     }
-    },
-    {
-     "ep": {
-      "id": "mx-1831534364-974046462",
-      "title": "ProBE: VLA Adaptation Without New Robot Demonstrations",
+      "id": "mx-1831534364-745980805",
+      "title": "Omni: Can World-Model RL Scale Generalist Robot Manipulation?",
       "show": "Embodied AI 101",
-      "url": "https://media.transistor.fm/c1af3b1e/cb3ec0ec.mp3",
+      "url": "https://media.transistor.fm/2f9056f4/597aa9ae.mp3",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/06/9b/9d/069b9d36-0b9d-dc1e-3f68-273015a07ebf/mza_5052026513509423270.jpg/600x600bb.jpg",
-      "duration": 784,
-      "date": "2026-12-23",
-      "desc": "\n        Can a robot recover its manipulation skills after a camera or action-frame change without another teleoperation session? This episode explains how ProBE turns autonomous motion into adaptation data for an already trained vision-language-action policy. We cover three questions: why inverse dynamics uses the policy's existing action expert; how layer-sharing measurements guide skill-preserving updates; and why completed manipulation tasks are the decisive test of transfer. The architecture connects motion prediction directly to the controller used for execution. ([raw.githubusercontent."
+      "duration": 760,
+      "date": "2026-12-24",
+      "desc": "\n        Can a robot become a better generalist by practicing inside a generated world instead of collecting additional training rollouts on hardware? This episode explains how *Scaling Reinforcement Learning in World Models for Generalist Embodied Agents* combines visual simulation, VLM rewards, and PPO-based policy improvement. We cover three questions: how a world model becomes an interactive training environment, what the improvement from 41.6% to 70.7% success on 228 unseen real-robot tasks demonstrates, and why the organization of practice matters for generalist manipulation. The trainin"
      },
-     "start": 37,
-     "end": 422,
+     "start": 59,
+     "end": 440,
      "tag": "robot learning",
      "intro": {
-      "url": "m-7q4k/mix/2026-12-24-work/i1.mp3",
-      "dur": 12.9,
-      "text": "From Embodied AI 101: how a robot can recover its skills after its camera is moved, without anyone demonstrating the task again. Useful for thinking about robots that have to keep working in the real world."
+      "url": "m-7q4k/mix/2026-12-25-work/i0.mp3",
+      "dur": 14.9,
+      "text": "From Embodied AI 101: how a robot can practice inside a generated world instead of on real hardware, and what that did to success on unseen tasks. It's a close cousin of your robot tutor thinking about how machines learn from people."
      }
     },
     {
      "ep": {
-      "id": "mx-315114957-927536197",
-      "title": "Phantom Neuro\u2019s Implant Lets You Control a Robot by Thinking | E2379",
+      "id": "mx-315114957-785778057",
+      "title": "Vast CEO Max Haot is Building a Space Station to Replace the ISS | E2378",
       "show": "This Week in Startups",
-      "url": "https://pscrb.fm/rss/p/traffic.megaphone.fm/LTANT4130582105.mp3",
+      "url": "https://pscrb.fm/rss/p/traffic.megaphone.fm/LTANT2392235587.mp3",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/4f/42/0e/4f420e73-86a3-f96a-152c-c4387697d74d/mza_2451050393234505388.jpg/600x600bb.jpg",
-      "duration": 3286,
-      "date": "2026-12-23",
-      "desc": "This Week In Startups is made possible by:\n\nNorthwest Registered Agent: https://www.northwestregisteredagent.com/twistdomain\n\nG2i: https://g2i.co/twist\n\nDeel: https://deel.com/twist\n\nToday\u2019s show:\n\nAn amputee just has to think about moving the hand that they lost, and a drone flies. Or a robotic hand closes. Or a laptop keyboard enters the words \u201cHello world.\u201d And Phantom Neuro can make this happen without touching the actual brain.\n\nDr. Connor Glass, founder and CEO of Phantom Neuro, joins Jason to showcase his Phantom X sensor, which sits just under the users\u2019 forearm skin, and reads the mus"
+      "duration": 2906,
+      "date": "2026-12-21",
+      "desc": "This Week In Startups is made possible by:\n\nVanta: https://www.vanta.com/twist\n\nOdoo: https://www.odoo.com/twist\n\nHostinger: https://www.hostinger.com/twist\n\n\n\nToday\u2019s show:\n\nThe International Space Station will likely be retired by the end of 2030, and if nothing replaces it, Vast CEO Max Haot cautions that this hands control over low-Earth orbit to China. Their Tiangong station is permanently crewed, and courting other countries to join as partners.\n\nVast\u2019s answer is Haven-1, a complete single-module space station launching via SpaceX\u2019s Falcon 9. On a special 1-on-1 interview TWiST, Max tell"
      },
-     "start": 2113,
-     "end": 2476,
+     "start": 2092,
+     "end": 2531,
      "tag": "startups",
      "intro": {
-      "url": "m-7q4k/mix/2026-12-24-work/i2.mp3",
-      "dur": 10.3,
-      "text": "From This Week in Startups: the founders discuss reading The Mom Test, and how to get useful customer interviews. It's a good fit as you test ideas with real customers."
+      "url": "m-7q4k/mix/2026-12-25-work/i1.mp3",
+      "dur": 9.0,
+      "text": "From This Week in Startups, with the CEO of Vast: what the best engineers look for in a company. A useful lens for anyone building a team."
      }
     },
     {
      "ep": {
-      "id": "mx-1590490542-560756690",
-      "title": "Brain Health: Do Dementia Risk Scores Predict Cognitive Decline?",
+      "id": "mx-1590490542-355715370",
+      "title": "Brain Health: Mapping Amyloid Spread to Spot Early Alzheimer's",
       "show": "The Longevity Podcast: Alzheimer's and Brain Health Research",
-      "url": "https://www.buzzsprout.com/1856796/episodes/20313511-brain-health-do-dementia-risk-scores-predict-cognitive-decline.mp3",
+      "url": "https://www.buzzsprout.com/1856796/episodes/20318698-brain-health-mapping-amyloid-spread-to-spot-early-alzheimer-s.mp3",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9b/0c/d6/9b0cd672-3709-e403-a083-bb7a729b9279/mza_10152406030064887753.jpg/600x600bb.jpg",
-      "duration": 1290,
-      "date": "2026-12-23",
-      "desc": "Send us Fan MailCan a lifestyle and health risk score actually predict who will experience cognitive decline? In this deep dive, we examine a 15-year Norwegian HUNT study of 7,221 dementia-free older adults comparing eight major dementia risk scores\u2014including ANU-ADRI, CAIDE, CogDrisk, LIBRA, LIBRA2, UKBDRS, UKBDRS-APOE, and a Lancet Commission-based score. While all eight scores tracked meaningful group-level differences in cognitive function and decline, none outperformed age and education alone at predicting who would experience a significant drop in cognition\u2014highlighting why risk scores a"
+      "duration": 1129,
+      "date": "2026-12-24",
+      "desc": "Send us Fan MailStandard amyloid PET scans average amyloid levels across the whole brain, which can miss early, localized deposits. In a 5.5-year study of 1,118 cognitively unimpaired older adults, researchers tested a new spatial extent metric (EXT) that measures how much of the cortex shows elevated amyloid. EXT reclassified 21.4% of people who initially tested negative on standard scans and predicted who would cross the standard threshold years later with 83% sensitivity and 94% specificity. It also outperformed global averages in tracking early tau spread and subtle cognitive changes, poin"
      },
-     "start": 660,
-     "end": 1115,
+     "start": 330,
+     "end": 792,
      "tag": "brain health",
      "intro": {
-      "url": "m-7q4k/mix/2026-12-24-work/i3.mp3",
-      "dur": 11.9,
-      "text": "From The Longevity Podcast on Alzheimer's and brain health: why a dementia risk score can describe a group well but still struggle to predict one person, and what age and education add."
+      "url": "m-7q4k/mix/2026-12-25-work/i2.mp3",
+      "dur": 12.2,
+      "text": "From The Longevity Podcast on Alzheimer's research: the hidden group reclassified as amyloid positive, and how a blood test timeline finally fits. It's early detection science worth knowing."
+     }
+    },
+    {
+     "ep": {
+      "id": "mx-1516475320-567988609",
+      "title": "335. The innovator's funnel: 6 steps, where are you?",
+      "show": "Tech for Non-Techies",
+      "url": "https://traffic.libsyn.com/secure/techfornontechies/335_final.mp3?dest-id=2120279",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9b/8f/3e/9b8f3e52-da92-ea23-a12a-0e37a5334c12/mza_17079557013605417476.png/600x600bb.jpg",
+      "duration": 1102,
+      "date": "2026-12-23",
+      "desc": "If you're working hard on something new (a venture, a product or a new initiative at work) and it feels like you're doing all the things but not moving forward, this is the episode for you. Sophia Matveeva calls it the innovator's funnel: six steps that innovators take, and very few professionals make it to the end. In this episode, Sophia walks through each step, so you can see where you are right now and what the journey ahead looks like. Listen to learn:  Why having an idea is the easiest step, and why so many talented professionals drop out right after it How one of Sophia's clients saw th"
+     },
+     "start": 291,
+     "end": 722,
+     "tag": "founder strategy",
+     "intro": {
+      "url": "m-7q4k/mix/2026-12-25-work/i3.mp3",
+      "dur": 12.6,
+      "text": "From Tech for Non-Techies: the first four steps of the innovation funnel, from spotting an opportunity to getting seen doing the work, and why people get stuck. It's a handy check on where a project of yours sits."
+     }
+    },
+    {
+     "ep": {
+      "id": "mx-6846185337-790175708",
+      "title": "When a Hint Helps a Robot Reuse a Skill",
+      "show": "Robot Imitation Learning",
+      "url": "https://raw.githubusercontent.com/lukasiewiczzachary-svg/robot-radio-feed/main/audio/abc9e09f-a900-5d5a-b909-ce90afccad21.mp3",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/95/8e/d9/958ed977-20f4-d533-77da-d9b9a74ed7ea/mza_9270815835449464846.jpg/600x600bb.jpg",
+      "duration": 290,
+      "date": "2026-12-25",
+      "desc": "Carnegie Mellon advertised an Andrea Thomaz seminar on how people\u2019s hints and corrections can help robots reuse learned tasks.Read the articlePrimary sourceCarnegie Mellon\u2019s seminar calendar archiveTeaching a Robot by Taking Over Only When It Needs HelpWhat the Robot Had to Change About the Demonstration"
+     },
+     "start": 0,
+     "end": 290,
+     "tag": "robot learning",
+     "intro": {
+      "url": "m-7q4k/mix/2026-12-25-work/i4.mp3",
+      "dur": 9.6,
+      "text": "From Robot Imitation Learning: a short one on how a person's hints can help a robot reuse a skill it already learned. A nice follow on from the first segment."
      }
     }
    ]
   }
  },
- "updated": "2026-12-24T10:02"
+ "updated": "2026-12-25T10:01"
 }
