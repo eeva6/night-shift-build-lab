@@ -11,10 +11,11 @@ cd listen && python3 -m http.server 8000   # open http://localhost:8000
 
 ## Tests
 ```
-node --test listen/test/sync.test.js listen/test/voice.test.js listen/test/queue.test.js listen/test/resume.test.js listen/test/search.test.js
+node --test listen/test/sync.test.js listen/test/voice.test.js listen/test/queue.test.js listen/test/resume.test.js listen/test/search.test.js listen/test/wiring.test.js
 ```
 
 ## Changelog
+- **2026-12-25 tests: wiring checks (no app change).** `wiring.test.js` checks, without a browser, that every local file index.html references exists, all `?v=` versions match each other and sw.js, every versioned asset is in the service-worker cache, every static `$('#id')` in app.js exists in index.html, and the pure modules parse. Result: 5 new tests, 44/44 total pass. Catches the easy-to-make mistake of bumping one version and not the other; does not run app.js in a browser.
 - **2026-12-24 v19: episode search ranking is testable; resume rewinds 3 s.** Episode-search scoring moved into `search.js` (pure): title words weigh more than show, then description; whole words beat substrings; an exact phrase in the title gets a bonus; duplicates dropped; ties newest first. Resuming an episode now starts 3 s before where you stopped (`startAt`, previously tested but unwired). Result: 8 new Node tests pass; sync 11/11, voice 7/7, queue 7/7, resume 6/6 still pass. Not run in a real browser; ranking quality on live Apple results not measured.
 - **2026-12-23 v18: progress/skip logic is testable.** Position recording, the finished-near-end rule, skip clamping and Media Session (lock screen) position state moved out of app.js into `resume.js` (pure functions). The position state is now skipped when duration is invalid. Result: 6 new Node tests pass; sync 11/11, voice 7/7, queue 7/7 still pass. `startAt` (3 s rewind) is tested but not wired in yet. Not exercised in a real browser or on a lock screen.
 - **2026-12-22 v16: queue/back logic is testable.** Add-to-queue, play-next, advance and Back moved out of app.js into `queue.js` (pure functions, same behavior). Result: 7 new Node tests pass (dedupe, front/back, advance marks done only near end, Back needs >5 s, cap 10, resume/restart); voice 7/7 and sync 11/11 still pass. Not exercised in a real browser.
