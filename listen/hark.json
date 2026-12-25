@@ -5,6 +5,16 @@
   "why": "Your weekday briefings from Hark",
   "episodes": [
    {
+    "id": "hark-morning-signal-2026-12-25",
+    "title": "Morning Signal \u00b7 Fri Dec 25",
+    "show": "Morning Signal",
+    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/morning-signal-2026-12-25.mp3",
+    "date": "2026-12-25",
+    "duration": 1113,
+    "art": "art-morning-signal.png",
+    "desc": "Your weekday commute briefing from Hark."
+   },
+   {
     "id": "hark-morning-signal-2026-12-24",
     "title": "Morning Signal \u00b7 Thu Dec 24",
     "show": "Morning Signal",
@@ -101,16 +111,6 @@
     "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/morning-signal-2026-12-11.mp3",
     "date": "2026-12-11",
     "duration": 1167,
-    "art": "art-morning-signal.png",
-    "desc": "Your weekday commute briefing from Hark."
-   },
-   {
-    "id": "hark-morning-signal-2026-12-10",
-    "title": "Morning Signal \u00b7 Thu Dec 10",
-    "show": "Morning Signal",
-    "url": "https://eeva6.github.io/night-shift-build-lab/listen/m-7q4k/morning-signal-2026-12-10.mp3",
-    "date": "2026-12-10",
-    "duration": 779,
     "art": "art-morning-signal.png",
     "desc": "Your weekday commute briefing from Hark."
    }
