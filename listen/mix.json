@@ -3,81 +3,81 @@
   "work": {
    "lens": "work",
    "title": "Work mix",
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "open": {
-    "url": "m-7q4k/mix/2026-12-25-work/open.mp3",
+    "url": "m-7q4k/mix/2026-12-26-work/open.mp3",
     "dur": 9.3,
     "text": "Good morning, Jeanne. Here's your Daily Mix: five moments from this week's episodes, about half an hour. Tap Full episode on any one that grabs you."
    },
    "close": {
-    "url": "m-7q4k/mix/2026-12-25-work/close.mp3",
+    "url": "m-7q4k/mix/2026-12-26-work/close.mp3",
     "dur": 8.5,
     "text": "That's the mix. Anything worth keeping, say hark, save that, or add a note, and it goes into your learning log. See you tomorrow."
    },
    "segments": [
     {
      "ep": {
-      "id": "mx-1831534364-745980805",
-      "title": "Omni: Can World-Model RL Scale Generalist Robot Manipulation?",
-      "show": "Embodied AI 101",
-      "url": "https://media.transistor.fm/2f9056f4/597aa9ae.mp3",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/06/9b/9d/069b9d36-0b9d-dc1e-3f68-273015a07ebf/mza_5052026513509423270.jpg/600x600bb.jpg",
-      "duration": 760,
+      "id": "mx-6846185337-501879835",
+      "title": "Teaching a Robot by Taking Over Only When It Needs Help",
+      "show": "Robot Imitation Learning",
+      "url": "https://raw.githubusercontent.com/lukasiewiczzachary-svg/robot-radio-feed/main/audio/c64bdc79-b185-5728-a78c-bf7b1a86756e.mp3",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/95/8e/d9/958ed977-20f4-d533-77da-d9b9a74ed7ea/mza_9270815835449464846.jpg/600x600bb.jpg",
+      "duration": 322,
       "date": "2026-12-24",
-      "desc": "\n        Can a robot become a better generalist by practicing inside a generated world instead of collecting additional training rollouts on hardware? This episode explains how *Scaling Reinforcement Learning in World Models for Generalist Embodied Agents* combines visual simulation, VLM rewards, and PPO-based policy improvement. We cover three questions: how a world model becomes an interactive training environment, what the improvement from 41.6% to 70.7% success on 228 unseen real-robot tasks demonstrates, and why the organization of practice matters for generalist manipulation. The trainin"
+      "desc": "RoboCopilot collected demonstrations when a person took over after the robot\u2019s policy struggled, then used those corrections to train the policy.Read the articlePrimary sourceSupporting original sourceWhat the Robot Had to Change About the DemonstrationWhen the Person Teaching the Robot Isn\u2019t a Roboticist"
      },
-     "start": 59,
-     "end": 440,
-     "tag": "robot learning",
+     "start": 0,
+     "end": 322,
+     "tag": "robots",
      "intro": {
-      "url": "m-7q4k/mix/2026-12-25-work/i0.mp3",
-      "dur": 14.9,
-      "text": "From Embodied AI 101: how a robot can practice inside a generated world instead of on real hardware, and what that did to success on unseen tasks. It's a close cousin of your robot tutor thinking about how machines learn from people."
+      "url": "m-7q4k/mix/2026-12-26-work/i0.mp3",
+      "dur": 12.8,
+      "text": "This is Robot Imitation Learning, with a short one on teaching a robot by taking over only when it needs help. It fits your robot tutor idea, since it is about how a person can coach a machine without doing every step."
      }
     },
     {
      "ep": {
-      "id": "mx-315114957-785778057",
-      "title": "Vast CEO Max Haot is Building a Space Station to Replace the ISS | E2378",
-      "show": "This Week in Startups",
-      "url": "https://pscrb.fm/rss/p/traffic.megaphone.fm/LTANT2392235587.mp3",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/4f/42/0e/4f420e73-86a3-f96a-152c-c4387697d74d/mza_2451050393234505388.jpg/600x600bb.jpg",
-      "duration": 2906,
-      "date": "2026-12-21",
-      "desc": "This Week In Startups is made possible by:\n\nVanta: https://www.vanta.com/twist\n\nOdoo: https://www.odoo.com/twist\n\nHostinger: https://www.hostinger.com/twist\n\n\n\nToday\u2019s show:\n\nThe International Space Station will likely be retired by the end of 2030, and if nothing replaces it, Vast CEO Max Haot cautions that this hands control over low-Earth orbit to China. Their Tiangong station is permanently crewed, and courting other countries to join as partners.\n\nVast\u2019s answer is Haven-1, a complete single-module space station launching via SpaceX\u2019s Falcon 9. On a special 1-on-1 interview TWiST, Max tell"
+      "id": "mx-1831534364-818103009",
+      "title": "Neural Fidelity Calibration: Can Residuals Improve Sim-to-Real RL?",
+      "show": "Embodied AI 101",
+      "url": "https://media.transistor.fm/4dedec31/c42164e1.mp3",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/06/9b/9d/069b9d36-0b9d-dc1e-3f68-273015a07ebf/mza_5052026513509423270.jpg/600x600bb.jpg",
+      "duration": 752,
+      "date": "2026-12-25",
+      "desc": "\n        Can a robot's execution tell us how to rebuild its training simulator? This episode explains Neural Fidelity Calibration, Youwei Yu and Lantao Liu's approach to execution-driven simulator adaptation and policy fine-tuning. We cover three questions: why infer physical parameters and residual corrections together; how conditional flow matching and uncertainty-aware sampling organize simulated practice; and what the residual ablation contributes to navigation success. Full NFC reaches 70 percent rough-terrain success, compared with 52 percent for physical calibration alone. (youwei-yu.co"
      },
-     "start": 2092,
-     "end": 2531,
+     "start": 11,
+     "end": 434,
+     "tag": "robots",
+     "intro": {
+      "url": "m-7q4k/mix/2026-12-26-work/i1.mp3",
+      "dur": 15.8,
+      "text": "From Embodied AI 101, a look at neural fidelity calibration, which uses a failed robot maneuver as evidence for building a better simulation. It matters for your robot tutor work because it is about closing the gap between simulation and the real world."
+     }
+    },
+    {
+     "ep": {
+      "id": "mx-315114957-474531600",
+      "title": "Phantom Neuro\u2019s Implant Lets You Control a Robot by Thinking | E2379",
+      "show": "This Week in Startups",
+      "url": "https://pscrb.fm/rss/p/traffic.megaphone.fm/LTANT4130582105.mp3",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/4f/42/0e/4f420e73-86a3-f96a-152c-c4387697d74d/mza_2451050393234505388.jpg/600x600bb.jpg",
+      "duration": 3286,
+      "date": "2026-12-23",
+      "desc": "This Week In Startups is made possible by:\n\nNorthwest Registered Agent: https://www.northwestregisteredagent.com/twistdomain\n\nG2i: https://g2i.co/twist\n\nDeel: https://deel.com/twist\n\nToday\u2019s show:\n\nAn amputee just has to think about moving the hand that they lost, and a drone flies. Or a robotic hand closes. Or a laptop keyboard enters the words \u201cHello world.\u201d And Phantom Neuro can make this happen without touching the actual brain.\n\nDr. Connor Glass, founder and CEO of Phantom Neuro, joins Jason to showcase his Phantom X sensor, which sits just under the users\u2019 forearm skin, and reads the mus"
+     },
+     "start": 0,
+     "end": 430,
      "tag": "startups",
      "intro": {
-      "url": "m-7q4k/mix/2026-12-25-work/i1.mp3",
-      "dur": 9.0,
-      "text": "From This Week in Startups, with the CEO of Vast: what the best engineers look for in a company. A useful lens for anyone building a team."
+      "url": "m-7q4k/mix/2026-12-26-work/i2.mp3",
+      "dur": 10.9,
+      "text": "This Week in Startups talks with the team behind Phantom Neuro, an implant that lets you control a robot by thought. You get a live demo and the story of the first patient in their trial."
      }
     },
     {
      "ep": {
-      "id": "mx-1590490542-355715370",
-      "title": "Brain Health: Mapping Amyloid Spread to Spot Early Alzheimer's",
-      "show": "The Longevity Podcast: Alzheimer's and Brain Health Research",
-      "url": "https://www.buzzsprout.com/1856796/episodes/20318698-brain-health-mapping-amyloid-spread-to-spot-early-alzheimer-s.mp3",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9b/0c/d6/9b0cd672-3709-e403-a083-bb7a729b9279/mza_10152406030064887753.jpg/600x600bb.jpg",
-      "duration": 1129,
-      "date": "2026-12-24",
-      "desc": "Send us Fan MailStandard amyloid PET scans average amyloid levels across the whole brain, which can miss early, localized deposits. In a 5.5-year study of 1,118 cognitively unimpaired older adults, researchers tested a new spatial extent metric (EXT) that measures how much of the cortex shows elevated amyloid. EXT reclassified 21.4% of people who initially tested negative on standard scans and predicted who would cross the standard threshold years later with 83% sensitivity and 94% specificity. It also outperformed global averages in tracking early tau spread and subtle cognitive changes, poin"
-     },
-     "start": 330,
-     "end": 792,
-     "tag": "brain health",
-     "intro": {
-      "url": "m-7q4k/mix/2026-12-25-work/i2.mp3",
-      "dur": 12.2,
-      "text": "From The Longevity Podcast on Alzheimer's research: the hidden group reclassified as amyloid positive, and how a blood test timeline finally fits. It's early detection science worth knowing."
-     }
-    },
-    {
-     "ep": {
-      "id": "mx-1516475320-567988609",
+      "id": "mx-1516475320-642170015",
       "title": "335. The innovator's funnel: 6 steps, where are you?",
       "show": "Tech for Non-Techies",
       "url": "https://traffic.libsyn.com/secure/techfornontechies/335_final.mp3?dest-id=2120279",
@@ -88,35 +88,35 @@
      },
      "start": 291,
      "end": 722,
-     "tag": "founder strategy",
+     "tag": "startups",
      "intro": {
-      "url": "m-7q4k/mix/2026-12-25-work/i3.mp3",
-      "dur": 12.6,
-      "text": "From Tech for Non-Techies: the first four steps of the innovation funnel, from spotting an opportunity to getting seen doing the work, and why people get stuck. It's a handy check on where a project of yours sits."
+      "url": "m-7q4k/mix/2026-12-26-work/i3.mp3",
+      "dur": 11.5,
+      "text": "From Tech for Non-Techies, the middle of the six step innovation funnel, from spotting an opportunity to getting seen doing the work. It is a useful lens on why people get stuck when they build something new."
      }
     },
     {
      "ep": {
-      "id": "mx-6846185337-790175708",
-      "title": "When a Hint Helps a Robot Reuse a Skill",
-      "show": "Robot Imitation Learning",
-      "url": "https://raw.githubusercontent.com/lukasiewiczzachary-svg/robot-radio-feed/main/audio/abc9e09f-a900-5d5a-b909-ce90afccad21.mp3",
-      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/95/8e/d9/958ed977-20f4-d533-77da-d9b9a74ed7ea/mza_9270815835449464846.jpg/600x600bb.jpg",
-      "duration": 290,
-      "date": "2026-12-25",
-      "desc": "Carnegie Mellon advertised an Andrea Thomaz seminar on how people\u2019s hints and corrections can help robots reuse learned tasks.Read the articlePrimary sourceCarnegie Mellon\u2019s seminar calendar archiveTeaching a Robot by Taking Over Only When It Needs HelpWhat the Robot Had to Change About the Demonstration"
+      "id": "mx-1794175433-534387624",
+      "title": "Why Your Brain Runs Out of Energy and What to Do About It, Dr. Patrick K. Porter, Ph.D. #95",
+      "show": "Alzheimer\u2019s Breakthrough with Dr. Josh Helman, MD",
+      "url": "https://episodes.captivate.fm/episode/39596661-78b0-4fd0-bca9-9a097d8a1997.mp3",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/3a/f1/a4/3af1a469-fed3-8fd7-9ea5-2a334c1162e5/mza_4337984939446168450.jpg/600x600bb.jpg",
+      "duration": 4108,
+      "date": "2026-12-24",
+      "desc": "\ud83d\udc49 Get Dr. Josh's Top 10 Supplements for Alzheimer's at http://drjosh.com/gift.\ud83d\udc49 Get Dr. Josh's GreenBrainsMD\u2122 Supplements - custom-crafted to support brain health at every stage \u2014 from daily prevention to deeper cellular support.\ud83e\udde0 BrainEase\u2122 \u2014 Magnesium - Daily Brain Support for Cognitive Clarity & Healthy Aging\ud83d\udee1\ufe0f BrainGuard\u2122 \u2014 Curcumin - Advanced Neuro Support & Cellular Protection\u2728 BrainRevive\u2122 \u2014 Liposomal Glutathione for Brain & Antioxidant SupportWant to learn more? Head to http://drjosh.com/buyFor personalized guidance and support with reversing & preventing Alzheimer's, you can reach out"
      },
-     "start": 0,
-     "end": 290,
-     "tag": "robot learning",
+     "start": 120,
+     "end": 480,
+     "tag": "brain health",
      "intro": {
-      "url": "m-7q4k/mix/2026-12-25-work/i4.mp3",
-      "dur": 9.6,
-      "text": "From Robot Imitation Learning: a short one on how a person's hints can help a robot reuse a skill it already learned. A nice follow on from the first segment."
+      "url": "m-7q4k/mix/2026-12-26-work/i4.mp3",
+      "dur": 12.1,
+      "text": "From the Alzheimer's Breakthrough show, a clear explanation of photobiomodulation, and how light and sound might influence Alzheimer's biology. It speaks to your interest in brain health."
      }
     }
    ]
   }
  },
- "updated": "2026-12-25T10:01"
+ "updated": "2026-12-26T10:02"
 }
