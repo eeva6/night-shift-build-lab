@@ -29,7 +29,7 @@ test('every static $("#id") in app.js exists in index.html', () => {
   assert.deepEqual(missing, []);
 });
 test('pure modules parse (syntax check)', () => {
-  for (const f of ['sync', 'voice', 'queue', 'resume', 'search']) {
+  for (const f of ['sync', 'voice', 'queue', 'resume', 'search', 'ask']) {
     new Function('window', 'self', 'module', read(f + '.js'));
     assert.ok(true);
   }

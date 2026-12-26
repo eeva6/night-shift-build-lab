@@ -395,11 +395,9 @@ async function ask(question) {
   if (!key) { addNote(question, 'question', ''); toast('Saved. Hark will answer it in your notes.'); speak('Got it. I saved your question.', () => resume(wasPlaying)); return; }
   toast('Thinking…');
   try {
-    const sys = 'You are a knowledgeable co-listener. The user is listening to a podcast, often while driving. Answer in 2 to 4 short spoken sentences, plain words, no lists. If you are unsure, say so. Do not pretend to be the podcast hosts.';
-    const ctx = ep ? `Show: ${ep.show}\nEpisode: ${ep.title}\nPosition: ${fmt(at)}\nEpisode notes: ${strip(ep.desc).slice(0, 2500)}` : 'No episode playing.';
     const r = await fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
-      body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'system', content: sys }, { role: 'user', content: ctx + '\n\nQuestion: ' + question }] }) });
-    const j = await r.json(); const a = j.choices?.[0]?.message?.content?.trim() || ('Sorry, ' + (j.error?.message || 'no answer.'));
+      body: JSON.stringify(ListenAsk.buildRequest(question, ep, at, masked(ep) || (ep && isPrivate(ep.lens)))) });
+    const a = ListenAsk.parseAnswer(await r.json()).text;
     addNote(question, 'question', a); speak(a, () => resume(wasPlaying));
   } catch (e) { addNote(question, 'question', ''); speak("I couldn't reach the answer service. I saved your question.", () => resume(wasPlaying)); }
 }
